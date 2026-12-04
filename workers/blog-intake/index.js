@@ -157,6 +157,11 @@ async function handleRequest(request, env) {
         return json({ error: 'Invalid slug: use lower-case letters, numbers and single hyphens' }, 400);
     }
 
+    // Automation tools often send tags as "one, two" instead of a list.
+    const tags = (Array.isArray(input.tags) ? input.tags : String(input.tags || '').split(','))
+        .map(tag => String(tag).trim())
+        .filter(Boolean);
+
     // Never trust bodyHtml as-is — this is the only one of three writers
     // to blog_posts that isn't a human using admin.html's own DOMPurify
     // pass, so it must sanitise itself rather than assume the caller did.
@@ -199,7 +204,7 @@ async function handleRequest(request, env) {
         excerpt:        { stringValue:  input.excerpt },
         body:           { stringValue:  input.body },
         bodyHtml:       { stringValue:  cleanBodyHtml },
-        tags:           { arrayValue:   { values: (input.tags || []).map(t => ({ stringValue: t })) } },
+        tags:           { arrayValue:   { values: tags.map(t => ({ stringValue: t })) } },
         ctaType:        { stringValue:  input.ctaType        || 'quickscan' },
         seoTitle:       { stringValue:  input.seoTitle       || input.title },
         seoDescription: { stringValue:  input.seoDescription || input.excerpt },
