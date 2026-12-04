@@ -774,7 +774,7 @@ function renderClientTable(clients) {
             </td>
             <td class="text-sm">${escHtml(c.destination||'—')}</td>
             <td class="text-sm hidden md:table-cell">${escHtml(c.packagePurchased||'—')}</td>
-            <td><span class="badge ${badgeCls}">${statusLabel}</span></td>
+            <td><span class="badge ${badgeCls}">${escHtml(statusLabel)}</span></td>
             <td>
                 <div class="flex items-center gap-2 min-w-[80px]">
                     <div class="mini-bar flex-1"><div class="mini-fill" style="width:${docPct}%"></div></div>
