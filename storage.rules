@@ -19,9 +19,25 @@ service firebase.storage {
     // else nested under their own uid.
     match /clients/{userId}/{allUserPaths=**} {
       // Email-and-password logins only: old anonymous accounts are locked out.
-      allow read, write: if request.auth != null
+      allow read: if isThisClient(userId);
+      // New files and replacements must pass the limits. Clients cannot delete.
+      allow create, update: if isThisClient(userId) && isAllowedUpload();
+    }
+
+    // Signed in as this client with an email and password.
+    function isThisClient(userId) {
+      return request.auth != null
         && request.auth.uid == userId
         && request.auth.token.firebase.sign_in_provider == 'password';
+    }
+
+    // At most 10 MB, and declared as a PDF or photo. This checks the declared
+    // type only, not what is really inside the file. Keep these limits the same
+    // as the ones in portal.html.
+    function isAllowedUpload() {
+      return request.resource.size <= 10 * 1024 * 1024
+        && request.resource.contentType in
+          ['application/pdf', 'image/jpeg', 'image/jpg', 'image/png', 'image/heic', 'image/heif'];
     }
 
     // Everything else is denied by Storage's own default — no match

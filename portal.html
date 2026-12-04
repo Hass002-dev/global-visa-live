@@ -920,8 +920,8 @@ document.getElementById('file-input-global').addEventListener('change', async (e
     // upload started — file type/size validated above
 
     // Validate type and size before touching the UI
-    const allowed = ['application/pdf','image/jpeg','image/png','image/heic','image/jpg'];
-    if (!allowed.includes(file.type)) {
+    const contentType = uploadTypeFor(file);
+    if (!contentType) {
         showUploadError(catId, 'Invalid file type. Please upload a PDF or image (JPG, PNG, HEIC).');
         return;
     }
@@ -946,25 +946,26 @@ document.getElementById('file-input-global').addEventListener('change', async (e
     const storagePath  = `clients/${uid}/${catId}/${safeFilename}`;
 
     const storageRef = ref(storage, storagePath);
-    const uploadTask = uploadBytesResumable(storageRef, file);
+    const uploadTask = uploadBytesResumable(storageRef, file, { contentType });
 
     let timedOut = false;
-    const timeoutHandle = setTimeout(() => {
+    const watchdog = stallTimer(60000, () => {
         timedOut = true;
         uploadTask.cancel();
         showUploadError(catId, 'Upload timed out. Please check your connection and try again.');
-        console.error(`[GVJ Upload] ERROR — category "${catId}": timed out after 30s`);
-    }, 30000);
+        console.error(`[GVJ Upload] ERROR — category "${catId}": no progress for 60s`);
+    });
 
     uploadTask.on('state_changed',
         (snap) => {
             if (timedOut) return;
+            watchdog.restart();
             const progress = Math.round((snap.bytesTransferred / snap.totalBytes) * 100);
             if (bar) bar.style.width = progress + '%';
             if (pct) pct.textContent = `Uploading… ${progress}%`;
         },
         (err) => {
-            clearTimeout(timeoutHandle);
+            watchdog.stop();
             if (timedOut) return;
             let userMsg = 'Upload failed. Please try again.';
             if (err.code === 'storage/unauthorized')     userMsg = 'Upload failed: permission denied. Please contact support.';
@@ -975,7 +976,7 @@ document.getElementById('file-input-global').addEventListener('change', async (e
             console.error(`[GVJ Upload] ERROR — category "${catId}": ${err.code} — ${err.message}`);
         },
         async () => {
-            clearTimeout(timeoutHandle);
+            watchdog.stop();
             if (timedOut) return;
 
             console.log(`[GVJ Upload] Upload complete — ${catId}`);
@@ -1118,6 +1119,31 @@ function formatDate(iso) {
     catch { return iso; }
 }
 
+/* ── UPLOAD HELPERS (used by both upload areas) ── */
+
+// Returns the file type to upload with, or null if the file is not allowed.
+// Some phones send HEIC photos with no type at all, so fall back to the file
+// ending in that one case. storage.rules enforces the same list.
+function uploadTypeFor(file) {
+    const types = {
+        'application/pdf': 'application/pdf', 'image/jpeg': 'image/jpeg', 'image/jpg': 'image/jpeg',
+        'image/png': 'image/png', 'image/heic': 'image/heic', 'image/heif': 'image/heif',
+    };
+    if (file.type) return types[file.type] || null;
+    const endings = { pdf: 'application/pdf', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', heic: 'image/heic', heif: 'image/heif' };
+    return endings[file.name.split('.').pop().toLowerCase()] || null;
+}
+
+// Calls onStall if nothing happens for the given time. Each progress update
+// restarts the clock, so a slow but moving upload is never cut off.
+function stallTimer(milliseconds, onStall) {
+    let handle = setTimeout(onStall, milliseconds);
+    return {
+        restart() { clearTimeout(handle); handle = setTimeout(onStall, milliseconds); },
+        stop()    { clearTimeout(handle); },
+    };
+}
+
 /* ── ADDITIONAL DOCUMENTS ── */
 
 // Shows the extra documents already saved on the client's record.
@@ -1241,8 +1267,8 @@ async function handleAdditionalFileChange(e, cardId) {
     const cardEl      = document.getElementById(cardId);
     const label       = labelEl ? labelEl.value.trim() : '';
 
-    const allowed = ['application/pdf','image/jpeg','image/png','image/heic','image/jpg'];
-    if (!allowed.includes(file.type)) {
+    const contentType = uploadTypeFor(file);
+    if (!contentType) {
         if (statusEl) { statusEl.textContent = 'Invalid file type. PDF or image (JPG, PNG, HEIC) only.'; statusEl.style.color = '#ef4444'; statusEl.style.fontWeight = '700'; }
         if (progDiv)  progDiv.classList.remove('hidden');
         return;
@@ -1265,26 +1291,27 @@ async function handleAdditionalFileChange(e, cardId) {
     const storagePath  = `clients/${uid}/additional/${Date.now()}-${safeFilename}`;
 
     const storageRef = ref(storage, storagePath);
-    const uploadTask = uploadBytesResumable(storageRef, file);
+    const uploadTask = uploadBytesResumable(storageRef, file, { contentType });
 
     let timedOut = false;
-    const timeoutHandle = setTimeout(() => {
+    const watchdog = stallTimer(60000, () => {
         timedOut = true;
         uploadTask.cancel();
         if (statusEl) { statusEl.textContent = 'Upload timed out. Please check your connection.'; statusEl.style.color = '#ef4444'; statusEl.style.fontWeight = '700'; }
         if (btn)      { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up mr-1"></i>Retry'; }
         console.error('[GVJ Additional] Timed out — cardId:', cardId);
-    }, 30000);
+    });
 
     uploadTask.on('state_changed',
         (snap) => {
             if (timedOut) return;
+            watchdog.restart();
             const pct = Math.round((snap.bytesTransferred / snap.totalBytes) * 100);
             if (bar)      bar.style.width = pct + '%';
             if (statusEl) statusEl.textContent = `Uploading… ${pct}%`;
         },
         (err) => {
-            clearTimeout(timeoutHandle);
+            watchdog.stop();
             if (timedOut) return;
             let msg = 'Upload failed. Please try again.';
             if (err.code === 'storage/unauthorized') msg = 'Permission denied. Please contact support.';
@@ -1294,7 +1321,7 @@ async function handleAdditionalFileChange(e, cardId) {
             console.error('[GVJ Additional] Storage error:', err.code, err.message);
         },
         async () => {
-            clearTimeout(timeoutHandle);
+            watchdog.stop();
             if (timedOut) return;
             try {
                 const downloadURL = await getDownloadURL(uploadTask.snapshot.ref);
