@@ -362,7 +362,7 @@
             </div>
 
             <p id="docs-all-done" class="hidden mt-5 text-center text-green-400 text-sm font-bold">
-                <i class="fa-solid fa-circle-check mr-2"></i>All required documents uploaded. Status updated automatically.
+                <i class="fa-solid fa-circle-check mr-2"></i>All required documents uploaded. Our team will check them and update your status.
             </p>
         </div>
 
@@ -553,7 +553,7 @@ import { getAuth, signInWithEmailAndPassword,
          signOut, sendPasswordResetEmail,
          onAuthStateChanged,
          setPersistence, browserLocalPersistence }    from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-import { getFirestore, doc, getDoc,
+import { getFirestore, doc,
          setDoc, updateDoc, onSnapshot, arrayUnion }  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import { getStorage, ref, uploadBytesResumable,
          getDownloadURL }                             from "https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js";
@@ -863,7 +863,7 @@ function renderDocGrid() {
     document.getElementById('doc-progress-text').textContent = `${uploadedRequired} of ${total} required`;
     document.getElementById('doc-progress-bar').style.width = `${Math.round((uploadedRequired / total) * 100)}%`;
 
-    // All docs done? (auto-advance happens in checkAndAdvanceStatus after each upload)
+    // All docs done? Show a note. Only the admin changes the case status.
     if (uploadedRequired >= total) {
         document.getElementById('docs-all-done').classList.remove('hidden');
     } else {
@@ -995,8 +995,6 @@ document.getElementById('file-input-global').addEventListener('change', async (e
                 });
                 console.log(`[GVJ Upload] Firestore updated — documents.${catId}`);
 
-                await checkAndAdvanceStatus(uid);
-
                 // Success UI
                 if (pct) { pct.textContent = 'Uploaded successfully!'; pct.style.color = '#22c55e'; pct.style.fontWeight = '700'; }
                 if (btn) btn.innerHTML = '<i class="fa-solid fa-check mr-1"></i>Uploaded';
@@ -1016,33 +1014,6 @@ document.getElementById('file-input-global').addEventListener('change', async (e
         }
     );
 });
-
-/* ── Bug 3 fix: Check all 8 required docs, auto-advance status ── */
-async function checkAndAdvanceStatus(uid) {
-    try {
-        const clientDocRef = doc(db, 'clients', uid);
-        const snap = await getDoc(clientDocRef);
-        if (!snap.exists()) return;
-
-        const data = snap.data();
-        const docs = data.documents || {};
-        const requiredIds = DOC_CATEGORIES.filter(c => c.required).map(c => c.id);
-        const allUploaded = requiredIds.every(id => !!docs[id]);
-
-        console.log('[GVJ Upload] Required docs check:', requiredIds.map(id => `${id}:${!!docs[id]}`).join(', '));
-
-        if (allUploaded && data.status === 'payment_confirmed') {
-            await updateDoc(clientDocRef, {
-                status:              'documents_uploaded',
-                statusUpdatedAt:     new Date().toISOString(),
-                documentsUploadedAt: new Date().toISOString(),
-            });
-            console.log('[GVJ Upload] All required docs uploaded — status auto-advanced to documents_uploaded');
-        }
-    } catch (err) {
-        console.error('[GVJ Upload] checkAndAdvanceStatus error:', err);
-    }
-}
 
 /* ── PROFILE COMPLETION CARD ── */
 function renderProfileCard() {

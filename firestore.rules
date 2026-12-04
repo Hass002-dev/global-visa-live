@@ -8,10 +8,92 @@ service cloud.firestore {
         && request.auth.token.email == "office@globalvisajourneys.com";
     }
 
-    // Clients can only access their own document
+    // ---- Client records ----
+    // A client may read their own record, create it once with the normal
+    // starting values, and change only their profile and document lists.
+    // Status, dates and purchased package are set by the admin only
+    // (through the admin rule above). Clients cannot delete a record.
+
+    // Signed in as this client with an email and password.
+    // Anonymous accounts do not count.
+    function isThisClient(userId) {
+      return request.auth != null
+        && request.auth.uid == userId
+        && request.auth.token.firebase.sign_in_provider == 'password';
+    }
+
+    // True when the field was not changed, or the new value is short text.
+    function textOk(changed, field, maxLength) {
+      return !(field in changed)
+        || (request.resource.data[field] is string
+            && request.resource.data[field].size() <= maxLength);
+    }
+
+    // The record portal.html creates at a client's first login.
+    function isNewClientRecord(data) {
+      return data.keys().hasOnly(['email', 'firstName', 'lastName', 'status', 'statusUpdatedAt', 'documents'])
+        && data.email == request.auth.token.email
+        && data.status == 'payment_confirmed'
+        && data.firstName is string && data.firstName.size() <= 100
+        && data.lastName == ''
+        && data.statusUpdatedAt is string && data.statusUpdatedAt.size() <= 40
+        && data.documents == {};
+    }
+
+    // One uploaded document: must be absent, or point at a file in the
+    // client's own folder in our own Storage bucket.
+    function documentOk(docs, category, userId) {
+      return !(category in docs)
+        || (docs[category].keys().hasOnly(['filename', 'url', 'uploadedAt', 'path'])
+            && docs[category].filename is string && docs[category].filename.size() <= 300
+            && docs[category].uploadedAt is string && docs[category].uploadedAt.size() <= 40
+            && docs[category].url.matches('https://firebasestorage[.]googleapis[.]com/v0/b/global-visa-journeys[.]firebasestorage[.]app/o/.*')
+            && docs[category].path.matches('clients/' + userId + '/.*'));
+    }
+
+    // The document list may gain or replace entries, never lose them.
+    function documentsOk(userId) {
+      let docs = request.resource.data.documents;
+      let before = resource.data.get('documents', {});
+      let categories = ['passport', 'bank', 'employment', 'payslips', 'accommodation', 'itinerary', 'ties', 'insurance', 'supporting'];
+      return docs is map
+        && docs.keys().hasOnly(categories)
+        && docs.keys().hasAll(before.keys())
+        && documentOk(docs, 'passport', userId)
+        && documentOk(docs, 'bank', userId)
+        && documentOk(docs, 'employment', userId)
+        && documentOk(docs, 'payslips', userId)
+        && documentOk(docs, 'accommodation', userId)
+        && documentOk(docs, 'itinerary', userId)
+        && documentOk(docs, 'ties', userId)
+        && documentOk(docs, 'insurance', userId)
+        && documentOk(docs, 'supporting', userId);
+    }
+
+    // The extra-documents list may only grow, up to 50 entries.
+    function extraDocumentsOk() {
+      let list = request.resource.data.additionalDocuments;
+      return list is list
+        && list.size() <= 50
+        && list.hasAll(resource.data.get('additionalDocuments', []));
+    }
+
+    function isAllowedClientChange(userId) {
+      let changed = request.resource.data.diff(resource.data).affectedKeys();
+      return changed.hasOnly(['firstName', 'lastName', 'phone', 'destination', 'package', 'documents', 'additionalDocuments'])
+        && textOk(changed, 'firstName', 100)
+        && textOk(changed, 'lastName', 100)
+        && textOk(changed, 'phone', 40)
+        && textOk(changed, 'destination', 100)
+        && textOk(changed, 'package', 150)
+        && (!('documents' in changed) || documentsOk(userId))
+        && (!('additionalDocuments' in changed) || extraDocumentsOk());
+    }
+
     match /clients/{userId} {
-      allow read, write: if request.auth != null
-        && request.auth.uid == userId;
+      allow read: if isThisClient(userId);
+      allow create: if isThisClient(userId) && isNewClientRecord(request.resource.data);
+      allow update: if isThisClient(userId) && isAllowedClientChange(userId);
     }
 
     // Assessments — anyone can submit, admin can read all.
