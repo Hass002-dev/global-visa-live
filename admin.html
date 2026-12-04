@@ -762,6 +762,7 @@ function renderClientTable(clients) {
         const badgeCls    = STATUS_BADGE[c.status] || 'badge-blue';
         const statusLabel = STATUS_LABELS[c.status] || c.status;
         const docs        = c.documents || {};
+        const extraCount  = additionalDocsOf(c).length;
         const uploaded    = DOC_CATEGORIES_IDS.filter(id => docs[id]).length;
         const docPct      = Math.round((uploaded / DOC_REQUIRED_COUNT) * 100);
         const updatedAt   = c.statusUpdatedAt ? formatDate(c.statusUpdatedAt) : '—';
@@ -773,13 +774,14 @@ function renderClientTable(clients) {
                 <div class="text-[#7a8899] text-xs mt-0.5">${escHtml(c.email||'')}</div>
             </td>
             <td class="text-sm">${escHtml(c.destination||'—')}</td>
-            <td class="text-sm hidden md:table-cell">${escHtml(c.packagePurchased||'—')}</td>
+            <td class="text-sm hidden md:table-cell">${escHtml(packageText(c))}</td>
             <td><span class="badge ${badgeCls}">${escHtml(statusLabel)}</span></td>
             <td>
                 <div class="flex items-center gap-2 min-w-[80px]">
                     <div class="mini-bar flex-1"><div class="mini-fill" style="width:${docPct}%"></div></div>
                     <span class="text-xs text-[#7a8899] font-medium whitespace-nowrap">${uploaded}/${DOC_REQUIRED_COUNT}</span>
                 </div>
+                ${extraCount ? `<div class="text-xs mt-1" style="color:var(--brand-gold)">+${extraCount} additional</div>` : ''}
             </td>
             <td class="text-[#7a8899] text-xs hidden lg:table-cell">${updatedAt}</td>
             <td>
@@ -801,7 +803,7 @@ function renderClientTable(clients) {
                         <div><p class="text-[#7a8899] text-xs font-bold uppercase tracking-widest mb-1">Email</p><p class="text-white">${escHtml(c.email||'—')}</p></div>
                         <div><p class="text-[#7a8899] text-xs font-bold uppercase tracking-widest mb-1">WhatsApp</p><p class="text-white">${escHtml(c.whatsapp||'—')}</p></div>
                         <div><p class="text-[#7a8899] text-xs font-bold uppercase tracking-widest mb-1">Destination</p><p class="text-white">${escHtml(c.destination||'—')}</p></div>
-                        <div><p class="text-[#7a8899] text-xs font-bold uppercase tracking-widest mb-1">Package</p><p class="text-white">${escHtml(c.packagePurchased||'—')}</p></div>
+                        <div><p class="text-[#7a8899] text-xs font-bold uppercase tracking-widest mb-1">Package</p><p class="text-white">${escHtml(packageText(c))}</p></div>
                         <div><p class="text-[#7a8899] text-xs font-bold uppercase tracking-widest mb-1">Payment Date</p><p class="text-white">${formatDate(c.paymentDate)||'—'}</p></div>
                     </div>
                     <div class="mt-4 pt-4 border-t border-[#1e2730]">
@@ -859,10 +861,42 @@ window.openDocsModal = (uid) => {
                     ? `<span class="text-xs text-[#4a5568] font-medium">Link unavailable</span>`
                     : `<span class="text-xs text-[#4a5568] font-medium">Not uploaded</span>`}
         </div>`;
-    }).join('');
+    }).join('') + additionalDocsHtml(client);
 
     openModal('modal-docs');
 };
+
+/* ── ADDITIONAL DOCUMENTS (uploaded by the client) ── */
+// The database rules cannot check each entry in this list, so every value is
+// treated as untrusted: text is escaped, and a download link is only offered
+// for a file in this client's own folder in our Storage.
+function additionalDocsHtml(client) {
+    const entries = additionalDocsOf(client);
+    if (!entries.length) return '';
+
+    const rows = entries.map(entry => {
+        const label    = textOrEmpty(entry.label) || 'Additional document';
+        const filename = textOrEmpty(entry.filename);
+        const uploaded = textOrEmpty(entry.uploadedAt);
+        const link     = isOwnFileUrl(entry.fileURL, client.uid)
+            ? `<a href="${escHtml(entry.fileURL)}" target="_blank" rel="noopener noreferrer"
+                  class="flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg transition flex-shrink-0"
+                  style="color:var(--brand-gold); border:1px solid rgba(201,168,76,0.3); background:rgba(201,168,76,0.06)">
+                   <i class="fa-solid fa-download text-xs"></i> Download
+               </a>`
+            : `<span class="text-xs text-[#4a5568] font-medium flex-shrink-0">Link unavailable</span>`;
+
+        return `<div class="flex items-center justify-between gap-3 py-2.5 border-b border-[#1e2730] last:border-0">
+            <div class="min-w-0">
+                <p class="text-sm font-semibold text-white break-words">${escHtml(label)}</p>
+                <p class="text-xs text-[#7a8899] break-all">${escHtml(filename)}${uploaded ? ' · ' + escHtml(formatDate(uploaded)) : ''}</p>
+            </div>
+            ${link}
+        </div>`;
+    }).join('');
+
+    return `<p class="text-[#7a8899] text-xs font-bold uppercase tracking-widest pt-4 pb-1">Additional Documents</p>${rows}`;
+}
 
 /* ── STATUS MODAL ── */
 window.openStatusModal = (uid) => {
@@ -945,6 +979,26 @@ function formatDate(iso) {
 }
 function escHtml(str) {
     return String(str||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function textOrEmpty(value) {
+    return typeof value === 'string' ? value : '';
+}
+function additionalDocsOf(client) {
+    const list = Array.isArray(client.additionalDocuments) ? client.additionalDocuments : [];
+    return list.filter(entry => entry && typeof entry === 'object');
+}
+// packagePurchased is the confirmed one. "package" is only what the client picked
+// in their profile, so it is labelled and is not proof of payment.
+function packageText(client) {
+    if (textOrEmpty(client.packagePurchased)) return client.packagePurchased;
+    if (textOrEmpty(client.package)) return `${client.package} (client's choice)`;
+    return '—';
+}
+// True only for a download link to a file inside this client's own Storage folder.
+function isOwnFileUrl(url, uid) {
+    const ownFolder = 'https://firebasestorage.googleapis.com/v0/b/global-visa-journeys.firebasestorage.app/o/clients%2F'
+        + encodeURIComponent(uid) + '%2F';
+    return textOrEmpty(url).startsWith(ownFolder);
 }
 function isSafeHttpUrl(url) {
     try {
