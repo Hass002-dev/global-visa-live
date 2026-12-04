@@ -371,6 +371,7 @@
             <h2 class="text-2xl font-bold text-white mb-1">Additional Documents</h2>
             <p class="text-[#7a8899] text-sm mb-5 font-medium">Have other supporting documents? Upload them here — label each one so we know what it is.</p>
 
+            <div id="additional-doc-saved" class="grid md:grid-cols-3 gap-4 mb-4"></div>
             <div id="additional-doc-cards" class="grid md:grid-cols-3 gap-4"></div>
 
             <button type="button" onclick="addAdditionalDocCard()"
@@ -767,6 +768,7 @@ function renderDashboard() {
     renderProfileCard();
     renderStageTracker(clientData.status || 'payment_confirmed');
     renderDocGrid();
+    renderSavedAdditionalDocs();
 }
 
 /* ── STAGE TRACKER ── */
@@ -1055,6 +1057,19 @@ window.saveProfile = async () => {
 
         await updateDoc(doc(db, 'clients', user.uid), updates);
         // onSnapshot fires → renderDashboard() → renderProfileCard() hides the card
+        // once the profile is complete. If it is not complete the card stays, so
+        // reset the button and say what is still missing.
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-floppy-disk mr-1"></i> Save Profile';
+        const saved = { ...clientData, ...updates };
+        const missing = [['firstName', 'first name'], ['lastName', 'last name'], ['phone', 'WhatsApp number']]
+            .filter(([field]) => !saved[field])
+            .map(([, name]) => name);
+        if (missing.length) {
+            msgEl.textContent = 'Saved. To finish your profile, please add your ' + missing.join(' and ') + '.';
+            msgEl.style.color = '#22c55e';
+            msgEl.classList.remove('hidden');
+        }
     } catch (err) {
         btn.disabled = false;
         btn.innerHTML = '<i class="fa-solid fa-floppy-disk mr-1"></i> Save Profile';
@@ -1104,6 +1119,28 @@ function formatDate(iso) {
 }
 
 /* ── ADDITIONAL DOCUMENTS ── */
+
+// Shows the extra documents already saved on the client's record.
+// textContent is used throughout, so labels and filenames are always plain text.
+function renderSavedAdditionalDocs() {
+    const list = document.getElementById('additional-doc-saved');
+    const saved = Array.isArray(clientData.additionalDocuments) ? clientData.additionalDocuments : [];
+
+    list.replaceChildren(...saved.map((entry) => {
+        const card = document.createElement('div');
+        card.className = 'doc-card uploaded';
+        const addLine = (text, classes) => {
+            const line = document.createElement('p');
+            line.className = classes;
+            line.textContent = text;
+            card.appendChild(line);
+        };
+        addLine(String(entry.label || 'Additional document'), 'text-white text-sm font-bold truncate');
+        addLine(String(entry.filename || ''), 'text-[#7a8899] text-xs font-medium truncate mt-1');
+        addLine('Uploaded ' + formatDate(entry.uploadedAt), 'text-green-400 text-xs font-bold mt-2');
+        return card;
+    }));
+}
 
 window.addAdditionalDocCard = function() {
     const container = document.getElementById('additional-doc-cards');
@@ -1276,15 +1313,8 @@ async function handleAdditionalFileChange(e, cardId) {
                 await updateDoc(clientDocRef, { additionalDocuments: arrayUnion(uploadData) });
                 console.log('[GVJ Additional] Firestore updated successfully.');
 
-                // Success UI — every access is null-checked
-                if (progDiv)      progDiv.classList.add('hidden');
-                if (successDiv)   successDiv.classList.remove('hidden');
-                if (successName)  successName.textContent = file.name;
-                if (successDate)  successDate.textContent = formatDate(uploadData.uploadedAt);
-                if (btn)          { btn.innerHTML = '<i class="fa-solid fa-check mr-1"></i>Uploaded'; btn.style.cssText = 'width:100%;padding:10px;border-radius:8px;background:transparent;border:1px solid rgba(34,197,94,0.3);color:#22c55e;font-size:12px;font-weight:700;cursor:default;'; btn.disabled = true; }
-                if (labelEl)      { labelEl.disabled = true; labelEl.style.opacity = '0.6'; }
-                if (cardEl)       cardEl.classList.add('uploaded');
-                console.log('[GVJ Additional] UI updated to success state.');
+                // The saved list above now shows this file, so remove the upload card.
+                if (cardEl) cardEl.remove();
             } catch (firestoreErr) {
                 console.error('[GVJ Additional] Firestore update failed:', firestoreErr);
                 if (statusEl) { statusEl.textContent = 'File uploaded but save failed. Please contact support.'; statusEl.style.color = '#ef4444'; statusEl.style.fontWeight = '700'; }
