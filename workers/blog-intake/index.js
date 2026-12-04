@@ -17,8 +17,8 @@
  * Environment variables (set via: wrangler secret put <NAME>):
  *   INTAKE_SECRET      — shared secret the co-work agent sends in Authorization header
  *   FIREBASE_API_KEY   — Firebase Web API key (public, already in codebase)
- *   FIREBASE_EMAIL     — office@globalvisajourneys.com
- *   FIREBASE_PASSWORD  — (set via wrangler secret, not stored here)
+ *   FIREBASE_EMAIL     — blog-bot@globalvisajourneys.com (limited account, never the admin)
+ *   FIREBASE_PASSWORD  — that account's password (set as a secret, not stored here)
  *   FIREBASE_PROJECT   — global-visa-journeys
  *
  * Deploy:
@@ -27,7 +27,7 @@
  */
 
 const CORS = {
-    'Access-Control-Allow-Origin':  '*',
+    'Access-Control-Allow-Origin':  'https://www.globalvisajourneys.com',
     'Access-Control-Allow-Methods': 'POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Authorization, Content-Type',
 };
@@ -85,13 +85,42 @@ async function sanitizeBodyHtml(html) {
     return (await rewriter.transform(wrapped).text()).trim();
 }
 
+// Lower-case words and numbers joined by single hyphens, e.g. "visa-fees-2026".
+// The slug becomes a filename, so nothing else is accepted.
+const SAFE_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const MIN_SECRET_LENGTH = 16;
+
+async function sha256(text) {
+    return new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)));
+}
+
+// Refuses everyone if the secret is missing or too short. The two values are
+// compared as hashes, looking at every byte, so timing reveals nothing.
+async function isAuthorised(request, secret) {
+    if (typeof secret !== 'string' || secret.length < MIN_SECRET_LENGTH) {
+        console.error('INTAKE_SECRET is missing or too short; refusing all requests.');
+        return false;
+    }
+    const given    = await sha256(request.headers.get('Authorization') || '');
+    const expected = await sha256(`Bearer ${secret}`);
+    let difference = 0;
+    for (let i = 0; i < expected.length; i++) difference |= given[i] ^ expected[i];
+    return difference === 0;
+}
+
+// Details go to the Worker's own log. The caller only learns which step failed.
+function failure(step, detail) {
+    console.error(step, detail);
+    return json({ error: step }, 500);
+}
+
 export default {
     async fetch(request, env) {
         // Top-level catch: always return JSON, never let Cloudflare serve its error page
         try {
             return await handleRequest(request, env);
         } catch (err) {
-            return json({ error: 'Worker error', detail: err.message ?? String(err) }, 500);
+            return failure('Worker error', err);
         }
     }
 };
@@ -106,8 +135,7 @@ async function handleRequest(request, env) {
     }
 
     // Auth
-    const auth = request.headers.get('Authorization') || '';
-    if (auth !== `Bearer ${env.INTAKE_SECRET}`) {
+    if (!(await isAuthorised(request, env.INTAKE_SECRET))) {
         return json({ error: 'Unauthorised' }, 401);
     }
 
@@ -122,6 +150,11 @@ async function handleRequest(request, env) {
     const missing  = required.filter(f => !input[f]);
     if (missing.length) {
         return json({ error: 'Missing required fields', missing }, 400);
+    }
+
+    const slug = String(input.slug).toLowerCase().trim();
+    if (slug.length > 120 || !SAFE_SLUG.test(slug)) {
+        return json({ error: 'Invalid slug: use lower-case letters, numbers and single hyphens' }, 400);
     }
 
     // Never trust bodyHtml as-is — this is the only one of three writers
@@ -149,17 +182,17 @@ async function handleRequest(request, env) {
         ]);
         authData = await authRes.json();
     } catch (err) {
-        return json({ error: 'Firebase auth failed', detail: err.message }, 500);
+        return failure('Firebase auth failed', err);
     }
 
     if (!authData.idToken) {
-        return json({ error: 'Firebase auth failed', detail: authData?.error?.message }, 500);
+        return failure('Firebase auth failed', authData?.error?.message);
     }
 
     const now  = new Date().toISOString();
     const data = {
         title:          { stringValue:  input.title },
-        slug:           { stringValue:  input.slug.toLowerCase().trim() },
+        slug:           { stringValue:  slug },
         category:       { stringValue:  input.category },
         author:         { stringValue:  input.author || 'GV&J Strategy Team' },
         heroImage:      { stringValue:  input.heroImage },
@@ -196,15 +229,15 @@ async function handleRequest(request, env) {
         ]);
         fsData = await fsRes.json();
     } catch (err) {
-        return json({ error: 'Firestore write failed', detail: err.message }, 500);
+        return failure('Firestore write failed', err);
     }
 
     if (fsRes.status !== 200) {
-        return json({ error: 'Firestore write failed', detail: fsData }, 500);
+        return failure('Firestore write failed', fsData);
     }
 
     const id = fsData.name.split('/').pop();
-    return json({ success: true, id, slug: input.slug.toLowerCase().trim() }, 201, CORS);
+    return json({ success: true, id, slug }, 201);
 }
 
 function json(body, status = 200, extraHeaders = {}) {

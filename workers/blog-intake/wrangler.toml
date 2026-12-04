@@ -12,6 +12,6 @@ compatibility_date = "2024-01-01"
 # Required:
 #   INTAKE_SECRET      (secret)  — a random string you choose; give this to the co-work agent
 #   FIREBASE_API_KEY   (text)    — the Firebase Web API key (public by design, already in the site's client JS)
-#   FIREBASE_EMAIL     (text)    — office@globalvisajourneys.com
+#   FIREBASE_EMAIL     (secret)  — blog-bot@globalvisajourneys.com (limited account, never the admin)
 #   FIREBASE_PASSWORD  (secret)  — the Firebase account password for FIREBASE_EMAIL
 #   FIREBASE_PROJECT   (text)    — global-visa-journeys
