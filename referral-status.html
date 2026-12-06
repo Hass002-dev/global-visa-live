@@ -99,7 +99,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
                     <i class="fa-solid fa-chart-bar"></i> <span id="form-badge-text">Referral Earnings</span>
                 </span>
                 <h1 class="text-4xl font-black text-white" style="font-family:'Cormorant Garamond',serif;">Check Your Earnings</h1>
-                <p class="text-[#7a8899] mt-3 text-sm font-medium leading-relaxed" id="form-description">Enter the code you received and the WhatsApp number you registered with.</p>
+                <p class="text-[#7a8899] mt-3 text-sm font-medium leading-relaxed" id="form-description">Enter your code, the WhatsApp number you registered with and your secret PIN.</p>
             </div>
 
             <div class="bg-[#0f1419] border border-[#1e2730] rounded-2xl p-8">
@@ -113,9 +113,14 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
                         <input id="lookup-whatsapp" type="tel" autocomplete="tel" placeholder="e.g. +44 7700 900123" class="status-input" maxlength="30">
                         <p class="text-[#4a5568] text-xs mt-1.5 font-medium">The same number you used when you signed up.</p>
                     </div>
+                    <div>
+                        <label for="lookup-pin" class="block text-white text-sm font-bold mb-2">Your Secret PIN</label>
+                        <input id="lookup-pin" type="password" inputmode="numeric" autocomplete="off" placeholder="6 digits" class="status-input" maxlength="12">
+                        <p class="text-[#4a5568] text-xs mt-1.5 font-medium">No PIN, or forgotten it? <a href="https://wa.me/447511219482?text=Hi%2C%20please%20send%20me%20my%20PIN%20for%20checking%20my%20earnings." onclick="gtag('event','whatsapp_click',{'page_location':window.location.href,'page_title':document.title,'button_location':'referral_status_pin'})" target="_blank" rel="noopener noreferrer" class="text-gold hover:underline font-semibold">Ask us on WhatsApp</a></p>
+                    </div>
                     <div id="lookup-error" class="hidden bg-[#131920] border border-[#1e2730] rounded-lg p-4 text-center">
                         <i class="fa-solid fa-circle-info text-[#7a8899] mb-2 block text-lg"></i>
-                        <p class="text-[#adb8c4] text-sm font-medium" id="lookup-error-text">No matching record found. Please check your code and the WhatsApp number you registered with.</p>
+                        <p class="text-[#adb8c4] text-sm font-medium" id="lookup-error-text">No match. Please check your code, WhatsApp number and PIN. After 5 wrong PINs, checking pauses for 1 hour.</p>
                     </div>
                     <button id="lookup-btn" type="button" onclick="submitLookup()" class="btn-gold w-full py-4 rounded-xl text-sm flex items-center justify-center gap-2">
                         <i class="fa-solid fa-magnifying-glass"></i> Check My Earnings
@@ -254,12 +259,12 @@ function applyMode(){
     document.getElementById('form-badge-text').textContent = isPartner ? 'Partner Earnings' : 'Referral Earnings';
     document.getElementById('results-badge-text').textContent = isPartner ? 'Partner Earnings' : 'Referral Earnings';
     document.getElementById('form-description').textContent = isPartner
-        ? 'Enter the partner code GVJ gave you.'
-        : 'Enter the code you received and the WhatsApp number you registered with.';
+        ? 'Enter your partner code and your secret PIN.'
+        : 'Enter your code, the WhatsApp number you registered with and your secret PIN.';
     document.getElementById('code-label').textContent = isPartner ? 'Your Partner Code' : 'Your Referral Code';
     document.getElementById('lookup-error-text').textContent = isPartner
-        ? 'No matching partner code found. Please check the code GVJ gave you.'
-        : 'No matching record found. Please check your code and the WhatsApp number you registered with.';
+        ? 'No match. Please check your partner code and PIN. After 5 wrong PINs, checking pauses for 1 hour.'
+        : 'No match. Please check your code, WhatsApp number and PIN. After 5 wrong PINs, checking pauses for 1 hour.';
     document.getElementById('stat-count-label').textContent = isPartner ? 'Cases' : 'Referrals';
 
     document.getElementById('whatsapp-field-wrap').classList.toggle('hidden', isPartner);
@@ -270,6 +275,7 @@ function applyMode(){
 async function submitLookup(){
     const code = document.getElementById('lookup-code').value.trim().toUpperCase();
     const whatsapp = document.getElementById('lookup-whatsapp').value.trim();
+    const pin = document.getElementById('lookup-pin').value.replace(/\s/g, '');
     const btn = document.getElementById('lookup-btn');
     const errEl = document.getElementById('lookup-error');
     const isPartner = currentMode === 'partner';
@@ -285,6 +291,11 @@ async function submitLookup(){
         return;
     }
 
+    if(!/^\d{6}$/.test(pin)){
+        showLookupError();
+        return;
+    }
+
     btn.disabled = true;
     btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Checking…';
 
@@ -292,7 +303,7 @@ async function submitLookup(){
         const res = await fetch(isPartner ? GVJ_PARTNER_LOOKUP_URL : GVJ_LOOKUP_URL, {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
-            body: JSON.stringify(isPartner ? {code} : {code, whatsapp})
+            body: JSON.stringify(isPartner ? {code, pin} : {code, whatsapp, pin})
         });
         const data = await res.json();
 
@@ -338,6 +349,7 @@ function resetLookup(){
     document.getElementById('lookup-error').classList.add('hidden');
     document.getElementById('lookup-code').value = '';
     document.getElementById('lookup-whatsapp').value = '';
+    document.getElementById('lookup-pin').value = '';
 }
 
 applyMode();
