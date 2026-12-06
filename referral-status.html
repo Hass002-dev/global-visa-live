@@ -122,6 +122,12 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
                         <i class="fa-solid fa-circle-info text-[#7a8899] mb-2 block text-lg"></i>
                         <p class="text-[#adb8c4] text-sm font-medium" id="lookup-error-text">No match. Please check your code, WhatsApp number and PIN. After 5 wrong PINs, checking pauses for 1 hour.</p>
                     </div>
+                    <div id="lookup-paused" role="alert" class="hidden bg-[#0f1419] border border-[#c9a84c] rounded-lg p-5 text-center">
+                        <i class="fa-solid fa-lock text-gold mb-2 block text-xl"></i>
+                        <p class="text-white text-sm font-bold mb-2">Your earnings check is locked</p>
+                        <p class="text-[#adb8c4] text-sm font-medium mb-4">Too many wrong PINs were entered. Message us on WhatsApp and we will unlock it, or try again in 1 hour.</p>
+                        <a href="https://wa.me/447511219482" id="paused-help-btn" onclick="gtag('event','whatsapp_click',{'page_location':window.location.href,'page_title':document.title,'button_location':'referral_status_locked'})" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#128C7E] text-white py-3 px-6 rounded-full font-bold text-sm transition"><i class="fa-brands fa-whatsapp text-lg"></i> Contact Us on WhatsApp</a>
+                    </div>
                     <button id="lookup-btn" type="button" onclick="submitLookup()" class="btn-gold w-full py-4 rounded-xl text-sm flex items-center justify-center gap-2">
                         <i class="fa-solid fa-magnifying-glass"></i> Check My Earnings
                     </button>
@@ -246,7 +252,7 @@ window.addEventListener('scroll',()=>{document.getElementById('main-nav').classL
 
 function setMode(mode){
     currentMode = mode;
-    document.getElementById('lookup-error').classList.add('hidden');
+    hideMessages();
     applyMode();
 }
 
@@ -277,10 +283,9 @@ async function submitLookup(){
     const whatsapp = document.getElementById('lookup-whatsapp').value.trim();
     const pin = document.getElementById('lookup-pin').value.replace(/\s/g, '');
     const btn = document.getElementById('lookup-btn');
-    const errEl = document.getElementById('lookup-error');
     const isPartner = currentMode === 'partner';
 
-    errEl.classList.add('hidden');
+    hideMessages();
 
     if(!code || code.length < 5){
         showLookupError();
@@ -307,6 +312,12 @@ async function submitLookup(){
         });
         const data = await res.json();
 
+        // Check this first: a locked reply is also marked as not found
+        if(data.paused){
+            showLocked(code);
+            return;
+        }
+
         if(data.notFound || !res.ok){
             showLookupError();
             return;
@@ -323,6 +334,18 @@ async function submitLookup(){
 
 function showLookupError(){
     document.getElementById('lookup-error').classList.remove('hidden');
+}
+
+// Too many wrong PINs: say so, and offer a message to us that carries the code
+function showLocked(code){
+    const message = 'Hi, my earnings check is locked after too many wrong PINs. My code is ' + code + '.';
+    document.getElementById('paused-help-btn').href = 'https://wa.me/447511219482?text=' + encodeURIComponent(message);
+    document.getElementById('lookup-paused').classList.remove('hidden');
+}
+
+function hideMessages(){
+    document.getElementById('lookup-error').classList.add('hidden');
+    document.getElementById('lookup-paused').classList.add('hidden');
 }
 
 function formatCurrency(val){
@@ -346,7 +369,7 @@ function showResults(code, data){
 function resetLookup(){
     document.getElementById('status-results-wrap').classList.add('hidden');
     document.getElementById('status-form-wrap').classList.remove('hidden');
-    document.getElementById('lookup-error').classList.add('hidden');
+    hideMessages();
     document.getElementById('lookup-code').value = '';
     document.getElementById('lookup-whatsapp').value = '';
     document.getElementById('lookup-pin').value = '';
