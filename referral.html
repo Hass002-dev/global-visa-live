@@ -83,10 +83,6 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 .referral-input:focus{border-color:var(--brand-gold);box-shadow:0 0 0 3px rgba(201,168,76,0.1);}
 .referral-input::placeholder{color:var(--text-muted);}
 .referral-code-display{background:linear-gradient(135deg,var(--bg-card) 0%,#0c1118 100%);border:1px solid var(--brand-gold);border-radius:16px;padding:32px;text-align:center;}
-.code-block{display:inline-flex;align-items:center;gap:12px;background:#080c10;border:1px solid var(--border-surface);border-radius:10px;padding:12px 20px;margin:16px 0;}
-.code-text{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--brand-gold-light);letter-spacing:0.12em;}
-.copy-btn{background:transparent;border:1px solid var(--brand-gold-dim);color:var(--brand-gold);padding:6px 14px;border-radius:6px;font-size:0.75rem;font-weight:700;cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif;text-transform:uppercase;letter-spacing:0.05em;}
-.copy-btn:hover{background:rgba(201,168,76,0.1);border-color:var(--brand-gold);}
 /* ── MOBILE NAV ── */
 #mobile-bottom-nav{display:none;}
 @media(max-width:767px){#mobile-bottom-nav{display:block;}.whatsapp-float{bottom:90px!important;}body{padding-bottom:80px;}}
@@ -205,7 +201,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
                                     <i class="fa-solid fa-tag text-gold text-lg"></i>
                                     <p class="text-white text-sm font-bold">What happens at this stage</p>
                                 </div>
-                                <p class="text-[#7a8899] text-sm leading-relaxed">You'll receive your own unique referral code the moment you sign up below. Share it however you like — WhatsApp, in person, social media, wherever your friend will actually see it.</p>
+                                <p class="text-[#7a8899] text-sm leading-relaxed">Sign up below, then message us on WhatsApp from the same number and we'll send you your own unique referral code. Share it however you like — WhatsApp, in person, social media, wherever your friend will actually see it.</p>
                             </div>
                         </div>
                     </div>
@@ -434,7 +430,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
                         <input id="ref-name" type="text" autocomplete="name" placeholder="e.g. Amina Diallo" class="referral-input" maxlength="80">
                     </div>
                     <div>
-                        <label for="ref-whatsapp" class="block text-white text-sm font-bold mb-2">WhatsApp Number <span class="text-[#7a8899] font-normal">(used to verify your account)</span></label>
+                        <label for="ref-whatsapp" class="block text-white text-sm font-bold mb-2">WhatsApp Number <span class="text-[#7a8899] font-normal">(we send your code to this number)</span></label>
                         <input id="ref-whatsapp" type="tel" autocomplete="tel" placeholder="e.g. +44 7700 900123" class="referral-input" maxlength="30">
                         <p class="text-[#4a5568] text-xs mt-1.5 font-medium">Include your country code. This is your second verification factor for checking earnings.</p>
                     </div>
@@ -447,20 +443,16 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
             </div>
         </div>
 
-        <!-- Success state (hidden until code generated) -->
+        <!-- Success state: the code is never shown here. We send it on WhatsApp
+             after checking the message comes from the registered number. -->
         <div id="referral-success-wrap" class="hidden">
             <div class="referral-code-display">
-                <i class="fa-solid fa-party-horn text-gold text-3xl mb-4 block"></i>
-                <h3 class="text-2xl font-bold text-white mb-2" style="font-family:'Cormorant Garamond',serif;">Your referral code is ready</h3>
-                <p class="text-[#7a8899] text-sm mb-4 font-medium">Share this code with anyone who needs visa help.</p>
-                <div class="code-block">
-                    <span id="generated-code" class="code-text"></span>
-                    <button class="copy-btn" id="copy-btn" onclick="copyCode()">Copy</button>
-                </div>
-                <p class="text-[#7a8899] text-xs mt-4 font-medium leading-relaxed max-w-sm mx-auto">When they contact GVJ, they just need to mention this code. You'll be paid once their case is confirmed and signed.</p>
-                <div class="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
-                    <a href="referral-status.html" class="btn-outline-gold px-6 py-3 rounded-full text-sm flex items-center justify-center gap-2"><i class="fa-solid fa-chart-bar text-xs"></i> Check My Earnings</a>
-                    <a href="https://wa.me/?text=I%27ve%20got%20a%20referral%20code%20for%20Global%20Visa%20%26%20Journeys%20%E2%80%94%20use%20it%20when%20you%20contact%20them%3A%20" id="whatsapp-share-btn" onclick="gtag('event','whatsapp_click',{'page_location':window.location.href,'page_title':document.title,'button_location':'referral_code_share'})" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-[#25D366] hover:bg-[#128C7E] text-white py-3 px-6 rounded-full font-bold text-sm text-center transition flex items-center justify-center gap-2"><i class="fa-brands fa-whatsapp text-lg"></i> Share on WhatsApp</a>
+                <i class="fa-brands fa-whatsapp text-gold text-3xl mb-4 block"></i>
+                <h3 class="text-2xl font-bold text-white mb-2" style="font-family:'Cormorant Garamond',serif;">One last step</h3>
+                <p class="text-[#adb8c4] text-sm mb-6 font-medium leading-relaxed max-w-sm mx-auto">Message us on WhatsApp and we will send you your referral code. <strong class="text-white">Send it from the same number you entered</strong>, so we know it is really you.</p>
+                <a href="https://wa.me/447511219482?text=Hi%2C%20please%20send%20me%20my%20referral%20code." id="get-code-btn" onclick="gtag('event','whatsapp_click',{'page_location':window.location.href,'page_title':document.title,'button_location':'referral_get_code'})" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#128C7E] text-white py-3 px-6 rounded-full font-bold text-sm transition"><i class="fa-brands fa-whatsapp text-lg"></i> Get My Code on WhatsApp</a>
+                <div class="mt-6">
+                    <a href="referral-status.html" class="text-gold hover:underline text-sm font-semibold">Already have your code? Check your earnings →</a>
                 </div>
             </div>
         </div>
@@ -469,7 +461,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
         <div id="referral-fallback-wrap" class="hidden mt-6 bg-[#0f1419] border border-[#1e2730] rounded-xl p-6 text-center">
             <i class="fa-solid fa-triangle-exclamation text-gold text-2xl mb-3 block"></i>
             <p class="text-white text-sm font-bold mb-2">Something went wrong</p>
-            <p class="text-[#7a8899] text-sm mb-5 font-medium">We couldn't generate your code automatically. Message us on WhatsApp and we'll set it up for you directly.</p>
+            <p class="text-[#7a8899] text-sm mb-5 font-medium">We couldn't complete your sign-up. Message us on WhatsApp and we'll set it up for you directly.</p>
             <a href="https://wa.me/447511219482?text=Hi%2C%20I%27d%20like%20to%20join%20the%20GVJ%20referral%20programme%20and%20get%20my%20referral%20code"
                onclick="gtag('event','whatsapp_click',{'page_location':window.location.href,'page_title':document.title,'button_location':'referral_signup_fallback'})"
                target="_blank" rel="noopener noreferrer"
@@ -500,7 +492,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 <section class="py-20 bg-[#080c10] relative z-10">
     <div class="max-w-xl mx-auto px-4 text-center">
         <h2 class="text-4xl font-black text-white mb-4 fade-in-up" style="font-family:'Cormorant Garamond',serif;">Ready to Start?</h2>
-        <p class="text-[#7a8899] mb-8 text-sm font-medium fade-in-up" style="transition-delay:0.1s;">Sign up above to get your code in seconds — or message us directly on WhatsApp.</p>
+        <p class="text-[#7a8899] mb-8 text-sm font-medium fade-in-up" style="transition-delay:0.1s;">Sign up above, then get your code from us on WhatsApp.</p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center fade-in-up" style="transition-delay:0.2s;">
             <a href="#signup" class="btn-gold px-10 py-4 rounded-full text-sm flex items-center justify-center gap-2 shadow-[0_0_30px_rgba(201,168,76,0.2)]">
                 <i class="fa-solid fa-gift"></i> Get My Referral Code
@@ -649,7 +641,7 @@ async function submitReferralSignup(){
     if(!whatsapp||whatsapp.replace(/\D/g,'').length<7){showRefError('Please enter a valid WhatsApp number including country code.');return;}
 
     btn.disabled=true;
-    btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Generating your code…';
+    btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Signing you up…';
 
     try{
         const res=await fetch(GVJ_GEN_URL,{
@@ -659,7 +651,7 @@ async function submitReferralSignup(){
         });
         const data=await res.json();
         if(!res.ok||data.error){throw new Error(data.error||'Server error');}
-        showReferralCode(data.code,name);
+        showWhatsAppStep(name);
     }catch(err){
         showRefFallback();
     }finally{
@@ -674,45 +666,18 @@ function showRefError(msg){
     el.classList.remove('hidden');
 }
 
-function showReferralCode(code,name){
-    document.getElementById('generated-code').textContent=code;
-    const shareBtn=document.getElementById('whatsapp-share-btn');
-    const base='https://wa.me/?text='+encodeURIComponent('I\'ve got a referral code for Global Visa & Journeys — use it when you contact them: ');
-    shareBtn.href=base+encodeURIComponent(code);
+// Sign-up saved: offer the WhatsApp message that asks us for the code
+function showWhatsAppStep(name){
+    const message='Hi, please send me my referral code. My name is '+name+'.';
+    document.getElementById('get-code-btn').href='https://wa.me/447511219482?text='+encodeURIComponent(message);
     document.getElementById('referral-form-wrap').classList.add('hidden');
     document.getElementById('referral-success-wrap').classList.remove('hidden');
-    try{localStorage.setItem('gvj_referral_code',code);}catch(e){}
-    gtag('event','referral_code_generated',{'referral_code':code});
+    gtag('event','referral_signup_completed');
 }
-
-// Restore code from a previous session
-(function(){
-    try{
-        const saved=localStorage.getItem('gvj_referral_code');
-        if(saved) showReferralCode(saved);
-    }catch(e){}
-})();
 
 function showRefFallback(){
     document.getElementById('referral-form-wrap').classList.add('hidden');
     document.getElementById('referral-fallback-wrap').classList.remove('hidden');
-}
-
-function copyCode(){
-    const code=document.getElementById('generated-code').textContent;
-    const btn=document.getElementById('copy-btn');
-    navigator.clipboard.writeText(code).then(()=>{
-        btn.textContent='Copied!';
-        setTimeout(()=>{btn.textContent='Copy';},2000);
-    }).catch(()=>{
-        // Fallback: select the text visually
-        const range=document.createRange();
-        range.selectNode(document.getElementById('generated-code'));
-        window.getSelection().removeAllRanges();
-        window.getSelection().addRange(range);
-        btn.textContent='Selected!';
-        setTimeout(()=>{btn.textContent='Copy';},2000);
-    });
 }
 
 // Newsletter
