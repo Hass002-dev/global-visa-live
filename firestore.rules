@@ -40,14 +40,16 @@ service cloud.firestore {
         && data.documents == {};
     }
 
-    // One uploaded document: must be absent, or point at a file in the
-    // client's own folder in our own Storage bucket.
+    // One uploaded document: must be absent, or name a file in the client's own
+    // folder. A download link is no longer saved; older entries may still have
+    // one, and it must point at our own Storage bucket.
     function documentOk(docs, category, userId) {
       return !(category in docs)
         || (docs[category].keys().hasOnly(['filename', 'url', 'uploadedAt', 'path'])
             && docs[category].filename is string && docs[category].filename.size() <= 300
             && docs[category].uploadedAt is string && docs[category].uploadedAt.size() <= 40
-            && docs[category].url.matches('https://firebasestorage[.]googleapis[.]com/v0/b/global-visa-journeys[.]firebasestorage[.]app/o/.*')
+            && (!('url' in docs[category])
+                || docs[category].url.matches('https://firebasestorage[.]googleapis[.]com/v0/b/global-visa-journeys[.]firebasestorage[.]app/o/.*'))
             && docs[category].path.matches('clients/' + userId + '/.*'));
     }
 

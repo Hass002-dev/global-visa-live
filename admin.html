@@ -534,6 +534,7 @@ import { getAuth, signInWithEmailAndPassword,
 import { getFirestore, collection, getDocs, addDoc, deleteDoc,
          doc, updateDoc, onSnapshot,
          query, where, orderBy, serverTimestamp }   from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getStorage, ref, getBlob }               from "https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js";
 
 const firebaseConfig = {
     apiKey:            "AIzaSyCcoyBXRITTblrH0XcaLGMjftUttXYLtj4",
@@ -567,6 +568,8 @@ const STATUS_BADGE = {
 const app  = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db   = getFirestore(app);
+const storage = getStorage(app);
+storage.maxOperationRetryTime = 20000; // show a failed download within 20 seconds
 
 let allClients   = [];
 let unsubClients = null;
@@ -851,25 +854,73 @@ window.openDocsModal = (uid) => {
                 <span class="text-sm font-semibold text-white">${label}</span>
                 ${d ? `<span class="text-xs text-[#7a8899] hidden sm:inline">${formatDate(d.uploadedAt)}</span>` : ''}
             </div>
-            ${d && d.url && isSafeHttpUrl(d.url)
-                ? `<a href="${escHtml(d.url)}" target="_blank" rel="noopener noreferrer"
-                      class="flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg transition"
-                      style="color:var(--brand-gold); border:1px solid rgba(201,168,76,0.3); background:rgba(201,168,76,0.06)">
-                       <i class="fa-solid fa-download text-xs"></i> Download
-                   </a>`
-                : d
-                    ? `<span class="text-xs text-[#4a5568] font-medium">Link unavailable</span>`
-                    : `<span class="text-xs text-[#4a5568] font-medium">Not uploaded</span>`}
+            ${d
+                ? downloadButtonHtml(d, client.uid)
+                : `<span class="text-xs text-[#4a5568] font-medium">Not uploaded</span>`}
         </div>`;
     }).join('') + additionalDocsHtml(client);
 
     openModal('modal-docs');
 };
 
+/* ── CLIENT FILES ── */
+// Files are fetched with the admin's own sign-in, only when Download is pressed.
+// No link that opens without signing in is saved or shown.
+
+const FILE_ENDINGS = {
+    'application/pdf': '.pdf', 'image/jpeg': '.jpg', 'image/jpg': '.jpg',
+    'image/png': '.png', 'image/heic': '.heic', 'image/heif': '.heif',
+};
+
+// The database rules cannot check every entry, so only accept a file that sits
+// in this client's own folder.
+function ownFilePath(entry, uid) {
+    const path = textOrEmpty(entry && entry.path);
+    return path.startsWith(`clients/${uid}/`) && !path.split('/').includes('..') ? path : '';
+}
+
+// The client chose the name, so the ending comes from the kind of file instead.
+// This stops a document being saved as a program.
+function safeFileName(name, type) {
+    const base = name.replace(/\.[^.]*$/, '').replace(/[^\w ()-]+/g, '_').slice(0, 80) || 'document';
+    return base + (FILE_ENDINGS[type] || '.bin');
+}
+
+function downloadButtonHtml(entry, uid) {
+    const path = ownFilePath(entry, uid);
+    if (!path) return `<span class="text-xs text-[#4a5568] font-medium flex-shrink-0">File unavailable</span>`;
+    const name = textOrEmpty(entry.filename) || path.split('/').pop();
+    return `<button type="button" data-path="${escHtml(path)}" data-filename="${escHtml(name)}" onclick="downloadClientFile(this)"
+                class="flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg transition flex-shrink-0"
+                style="color:var(--brand-gold); border:1px solid rgba(201,168,76,0.3); background:rgba(201,168,76,0.06)">
+                <i class="fa-solid fa-download text-xs"></i> Download
+            </button>`;
+}
+
+window.downloadClientFile = async (button) => {
+    const label = button.innerHTML;
+    button.disabled = true;
+    button.textContent = 'Downloading…';
+    try {
+        const file = await getBlob(ref(storage, button.dataset.path));
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(file); // works only in this browser tab
+        link.download = safeFileName(button.dataset.filename, file.type);
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+        button.innerHTML = label;
+    } catch (e) {
+        console.error('[GVJ Admin] File download failed:', e.code);
+        button.textContent = 'Could not download. Try again';
+    } finally {
+        button.disabled = false;
+    }
+};
+
 /* ── ADDITIONAL DOCUMENTS (uploaded by the client) ── */
 // The database rules cannot check each entry in this list, so every value is
-// treated as untrusted: text is escaped, and a download link is only offered
-// for a file in this client's own folder in our Storage.
+// treated as untrusted: text is escaped, and a file is only offered from this
+// client's own folder.
 function additionalDocsHtml(client) {
     const entries = additionalDocsOf(client);
     if (!entries.length) return '';
@@ -878,20 +929,13 @@ function additionalDocsHtml(client) {
         const label    = textOrEmpty(entry.label) || 'Additional document';
         const filename = textOrEmpty(entry.filename);
         const uploaded = textOrEmpty(entry.uploadedAt);
-        const link     = isOwnFileUrl(entry.fileURL, client.uid)
-            ? `<a href="${escHtml(entry.fileURL)}" target="_blank" rel="noopener noreferrer"
-                  class="flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg transition flex-shrink-0"
-                  style="color:var(--brand-gold); border:1px solid rgba(201,168,76,0.3); background:rgba(201,168,76,0.06)">
-                   <i class="fa-solid fa-download text-xs"></i> Download
-               </a>`
-            : `<span class="text-xs text-[#4a5568] font-medium flex-shrink-0">Link unavailable</span>`;
 
         return `<div class="flex items-center justify-between gap-3 py-2.5 border-b border-[#1e2730] last:border-0">
             <div class="min-w-0">
                 <p class="text-sm font-semibold text-white break-words">${escHtml(label)}</p>
                 <p class="text-xs text-[#7a8899] break-all">${escHtml(filename)}${uploaded ? ' · ' + escHtml(formatDate(uploaded)) : ''}</p>
             </div>
-            ${link}
+            ${downloadButtonHtml(entry, client.uid)}
         </div>`;
     }).join('');
 
@@ -993,12 +1037,6 @@ function packageText(client) {
     if (textOrEmpty(client.packagePurchased)) return client.packagePurchased;
     if (textOrEmpty(client.package)) return `${client.package} (client's choice)`;
     return '—';
-}
-// True only for a download link to a file inside this client's own Storage folder.
-function isOwnFileUrl(url, uid) {
-    const ownFolder = 'https://firebasestorage.googleapis.com/v0/b/global-visa-journeys.firebasestorage.app/o/clients%2F'
-        + encodeURIComponent(uid) + '%2F';
-    return textOrEmpty(url).startsWith(ownFolder);
 }
 function isSafeHttpUrl(url) {
     try {

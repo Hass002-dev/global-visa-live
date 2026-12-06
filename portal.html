@@ -556,8 +556,7 @@ import { getAuth, signInWithEmailAndPassword,
          setPersistence, browserLocalPersistence }    from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import { getFirestore, doc,
          setDoc, updateDoc, onSnapshot, arrayUnion }  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-import { getStorage, ref, uploadBytesResumable,
-         getDownloadURL }                             from "https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js";
+import { getStorage, ref, uploadBytesResumable }     from "https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js";
 
 const firebaseConfig = {
     apiKey:            "AIzaSyCcoyBXRITTblrH0XcaLGMjftUttXYLtj4",
@@ -982,12 +981,10 @@ document.getElementById('file-input-global').addEventListener('change', async (e
             console.log(`[GVJ Upload] Upload complete — ${catId}`);
 
             try {
-                const downloadURL = await getDownloadURL(uploadTask.snapshot.ref);
-                console.log(`[GVJ Upload] Download URL obtained — ${catId}:`, downloadURL);
-
+                // No download link is saved or printed: such a link opens the file
+                // without signing in. The admin fetches the file by its path instead.
                 const uploadData = {
                     filename:   file.name,
-                    url:        downloadURL,
                     uploadedAt: new Date().toISOString(),
                     path:       storagePath,
                 };
@@ -1324,14 +1321,11 @@ async function handleAdditionalFileChange(e, cardId) {
             watchdog.stop();
             if (timedOut) return;
             try {
-                const downloadURL = await getDownloadURL(uploadTask.snapshot.ref);
                 console.log('[GVJ Additional] Storage upload complete.');
-                console.log('[GVJ Additional] Download URL obtained:', downloadURL);
 
                 const uploadData = {
                     label,
                     filename:   file.name,
-                    fileURL:    downloadURL,
                     uploadedAt: new Date().toISOString(),
                     path:       storagePath,
                 };
