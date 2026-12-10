@@ -428,6 +428,8 @@ NOTE: blog/post.html is kept as a redirect file only — it forwards
 ══════════════════════════════════════════════════════════ -->
 <script type="module">
 import { initializeApp }                              from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app-check.js";
+import { withTimeLimit } from "../app-check-time-limit.js";
 import { getFirestore, collection, query, where,
          getDocs }                                    from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
@@ -441,6 +443,13 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
+
+// App Check: shows Firebase that requests come from our real website in a real
+// browser. It has to start before the database is used.
+initializeAppCheck(app, {
+    provider: withTimeLimit(new ReCaptchaEnterpriseProvider("6Ld9cxUuAAAAALF5abZc2XIaDLc1jCXmUqt-lE4P")),
+    isTokenAutoRefreshEnabled: true
+});
 const db  = getFirestore(app);
 
 /* ── STATE ── */

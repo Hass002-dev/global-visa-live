@@ -1057,6 +1057,7 @@ window.subscribeNewsletter = async () => {
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
     import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app-check.js";
+    import { withTimeLimit } from "./app-check-time-limit.js";
     import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -1076,7 +1077,7 @@ window.subscribeNewsletter = async () => {
     // pages that write here. The Firebase App Check SDK loads and calls
     // reCAPTCHA itself — no separate enterprise.js script tag needed.
     initializeAppCheck(app, {
-        provider: new ReCaptchaEnterpriseProvider("6Ld9cxUuAAAAALF5abZc2XIaDLc1jCXmUqt-lE4P"),
+        provider: withTimeLimit(new ReCaptchaEnterpriseProvider("6Ld9cxUuAAAAALF5abZc2XIaDLc1jCXmUqt-lE4P")),
         isTokenAutoRefreshEnabled: true
     });
 
