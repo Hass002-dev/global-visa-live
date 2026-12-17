@@ -237,6 +237,20 @@
 
     <div class="max-w-5xl mx-auto px-4 py-10 space-y-8">
 
+        <!-- ── SHOWN WHEN THE DATABASE REFUSES TO LOAD THE CLIENT'S CASE ── -->
+        <div id="load-error-card" class="hidden rounded-2xl p-6 md:p-8" style="background:#0f1419; border:1.5px solid #ef4444;">
+            <h2 class="text-2xl font-bold text-white">We couldn't load your case</h2>
+            <p class="text-[#adb8c4] text-sm mt-2 font-medium">This can happen when a browser blocks our security check, for example an ad blocker or strict privacy settings. Nothing has been lost. Please turn the blocker off for this page, try another browser or your phone, or message us and we will help.</p>
+            <div class="flex flex-wrap items-center gap-3 mt-5">
+                <button type="button" onclick="location.reload()" class="btn-gold px-6 py-3 rounded-full text-sm">Try again</button>
+                <a href="https://wa.me/447511219482?text=Hi%2C%20my%20portal%20will%20not%20load" target="_blank" rel="noopener noreferrer"
+                   class="flex-shrink-0 flex items-center gap-2 font-bold px-6 py-3 rounded-full text-sm transition"
+                   style="background:#25D366; color:#fff;">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> Message us on WhatsApp
+                </a>
+            </div>
+        </div>
+
         <!-- ── PROFILE COMPLETION PROMPT ── -->
         <div id="profile-card" class="hidden rounded-2xl p-6 md:p-8" style="background:#0f1419; border:1.5px solid var(--brand-gold);">
             <div class="flex items-start gap-4 mb-5">
@@ -750,22 +764,34 @@ async function loadClientDashboard(user) {
     // Real-time listener so admin status changes reflect immediately
     if (unsubSnapshot) unsubSnapshot();
     unsubSnapshot = onSnapshot(docRef, async (snap) => {
-        if (snap.exists()) {
-            clientData = snap.data();
-        } else {
-            // Create skeleton document on first login
-            clientData = {
-                email: user.email,
-                firstName: user.email.split('@')[0],
-                lastName: '',
-                status: 'payment_confirmed',
-                statusUpdatedAt: new Date().toISOString(),
-                documents: {},
-            };
-            await setDoc(docRef, clientData);
+        try {
+            if (snap.exists()) {
+                clientData = snap.data();
+            } else {
+                // Create skeleton document on first login
+                clientData = {
+                    email: user.email,
+                    firstName: user.email.split('@')[0],
+                    lastName: '',
+                    status: 'payment_confirmed',
+                    statusUpdatedAt: new Date().toISOString(),
+                    documents: {},
+                };
+                await setDoc(docRef, clientData);
+            }
+        } catch (err) {
+            showLoadError(err);
+            return;
         }
         renderDashboard();
-    });
+    }, showLoadError);
+}
+
+// The database turned the client away (for example, their browser blocked our
+// security check). Say so, instead of leaving the page on "Loading…".
+function showLoadError(err) {
+    console.error('[GVJ Dashboard] Could not load the client record:', err.code, err.message);
+    document.getElementById('load-error-card').classList.remove('hidden');
 }
 
 /* ── RENDER DASHBOARD ── */
