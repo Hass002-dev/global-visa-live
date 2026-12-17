@@ -20,6 +20,7 @@ const fs       = require('fs');
 const path     = require('path');
 const readline = require('readline');
 const { sanitizeBodyHtml } = require('./lib/sanitize-blog-html');
+const { getAppCheckPass, appCheckHeader } = require('./lib/app-check-pass');
 
 const PROJECT_ID  = 'global-visa-journeys';
 const API_KEY     = 'AIzaSyCcoyBXRITTblrH0XcaLGMjftUttXYLtj4';
@@ -85,7 +86,7 @@ function toFirestoreFields(obj) {
     return fields;
 }
 
-async function createDocument(token, data) {
+async function createDocument(token, data, pass) {
     const body = JSON.stringify({ fields: toFirestoreFields(data) });
     const res = await httpRequest({
         hostname: 'firestore.googleapis.com',
@@ -94,7 +95,8 @@ async function createDocument(token, data) {
         headers:  {
             'Content-Type':  'application/json',
             'Content-Length': Buffer.byteLength(body),
-            'Authorization': `Bearer ${token}`
+            'Authorization': `Bearer ${token}`,
+            ...appCheckHeader(pass)
         }
     }, body);
     if (res.status !== 200) {
@@ -151,7 +153,8 @@ async function main() {
 
     const password = loadPassword();
     const token    = await signIn(password);
-    const id       = await createDocument(token, data);
+    const pass     = await getAppCheckPass();
+    const id       = await createDocument(token, data, pass);
 
     process.stdout.write(JSON.stringify({ success: true, id, slug: data.slug }) + '\n');
 }

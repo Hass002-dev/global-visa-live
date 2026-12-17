@@ -29,6 +29,7 @@
 const https = require('https');
 const fs = require('fs');
 const path = require('path');
+const { getAppCheckPass, appCheckHeader } = require('./lib/app-check-pass');
 
 const PROJECT_ID = 'global-visa-journeys';
 const API_KEY = 'AIzaSyCcoyBXRITTblrH0XcaLGMjftUttXYLtj4'; // public web API key, same one the website and sync-blog.js use
@@ -102,7 +103,7 @@ async function signIn(password) {
 }
 
 // Reads every record in a collection, page by page (reading only, no changes).
-async function readWholeCollection(collectionName, idToken) {
+async function readWholeCollection(collectionName, idToken, pass) {
     const records = [];
     let pageToken = '';
     do {
@@ -111,7 +112,7 @@ async function readWholeCollection(collectionName, idToken) {
             hostname: 'firestore.googleapis.com',
             path: `/v1/projects/${PROJECT_ID}/databases/(default)/documents/${collectionName}?${query}`,
             method: 'GET',
-            headers: { Authorization: `Bearer ${idToken}` },
+            headers: { Authorization: `Bearer ${idToken}`, ...appCheckHeader(pass) },
         });
         if (result.status !== 200) {
             console.error(`Could not read "${collectionName}" (HTTP ${result.status}).`);
@@ -156,12 +157,13 @@ async function main() {
     cutoff.setMonth(cutoff.getMonth() - months);
 
     const idToken = await signIn(readPasswordFromEnvFile());
+    const pass = await getAppCheckPass();
 
     console.log(`RETENTION REPORT (read-only, nothing is deleted)`);
     console.log(`Today: ${formatDate(new Date())}   Age limit: ${months} months   Older than: ${formatDate(cutoff)}\n`);
 
     for (const name of ENQUIRY_COLLECTIONS) {
-        const records = await readWholeCollection(name, idToken);
+        const records = await readWholeCollection(name, idToken, pass);
         const oldRecords = [];
         const undatedRecords = [];
         records.forEach((doc) => {
@@ -179,7 +181,7 @@ async function main() {
     }
 
     for (const name of REVIEW_BY_HAND_COLLECTIONS) {
-        const records = await readWholeCollection(name, idToken);
+        const records = await readWholeCollection(name, idToken, pass);
         console.log(`== ${name}: ${records.length} client files (review by hand)`);
         console.log('   Keep each file for the engagement plus 6 years.');
         console.log('   Delete passport scans and bank statements 12 months after that client\'s case closed.');

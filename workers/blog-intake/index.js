@@ -20,6 +20,8 @@
  *   FIREBASE_EMAIL     — blog-bot@globalvisajourneys.com (limited account, never the admin)
  *   FIREBASE_PASSWORD  — that account's password (set as a secret, not stored here)
  *   FIREBASE_PROJECT   — global-visa-journeys
+ *   APP_CHECK_DEBUG_TOKEN — (secret, optional until Enforce is on) a debug token made for this bot in
+ *                        Firebase > App Check > Apps > GVJ-Website > Manage debug tokens
  *
  * Deploy:
  *   wrangler deploy   (from workers/blog-intake/)
@@ -106,6 +108,34 @@ async function isAuthorised(request, secret) {
     let difference = 0;
     for (let i = 0; i < expected.length; i++) difference |= given[i] ^ expected[i];
     return difference === 0;
+}
+
+// App Check: a pass that shows Firebase this robot is ours, so the database still
+// accepts it once Enforce is switched on. The bot swaps its debug token for a pass.
+// With no token, or if Google refuses it, the bot carries on without a pass.
+const APP_CHECK_APP_ID = '1:381217766164:web:1cb70fbc26332f5a8d6001'; // public: also in the website's code
+
+async function getAppCheckPass(env) {
+    if (!env.APP_CHECK_DEBUG_TOKEN) return '';
+    try {
+        const answer = await Promise.race([
+            fetch(
+                `https://firebaseappcheck.googleapis.com/v1/projects/${env.FIREBASE_PROJECT}/apps/${APP_CHECK_APP_ID}:exchangeDebugToken?key=${env.FIREBASE_API_KEY}`,
+                {
+                    method:  'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body:    JSON.stringify({ debugToken: env.APP_CHECK_DEBUG_TOKEN }),
+                }
+            ),
+            new Promise((_, reject) => setTimeout(() => reject(new Error('App Check timeout')), 10000)),
+        ]);
+        const reply = await answer.json();
+        if (answer.status === 200 && reply.token) return reply.token;
+        console.error('App Check: Google refused the debug token, carrying on without a pass. HTTP', answer.status);
+    } catch (err) {
+        console.error('App Check: could not get a pass, carrying on without one.', err.message);
+    }
+    return '';
 }
 
 // Details go to the Worker's own log. The caller only learns which step failed.
@@ -215,6 +245,8 @@ async function handleRequest(request, env) {
         publishedAt:    { stringValue:  input.publishedAt || now },
     };
 
+    const appCheckPass = await getAppCheckPass(env);
+
     // Write to Firestore (with timeout protection)
     let fsRes, fsData;
     try {
@@ -226,6 +258,7 @@ async function handleRequest(request, env) {
                     headers: {
                         'Content-Type':  'application/json',
                         'Authorization': `Bearer ${authData.idToken}`,
+                        ...(appCheckPass ? { 'X-Firebase-AppCheck': appCheckPass } : {}),
                     },
                     body: JSON.stringify({ fields: data }),
                 }

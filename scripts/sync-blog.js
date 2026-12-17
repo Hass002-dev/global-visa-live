@@ -19,6 +19,7 @@ const https = require('https');
 const fs    = require('fs');
 const path  = require('path');
 const { sanitizeBodyHtml } = require('./lib/sanitize-blog-html');
+const { getAppCheckPass, appCheckHeader } = require('./lib/app-check-pass');
 
 const PROJECT_ID  = 'global-visa-journeys';
 const API_KEY     = 'AIzaSyCcoyBXRITTblrH0XcaLGMjftUttXYLtj4';
@@ -70,7 +71,7 @@ async function signIn(password) {
     return res.body.idToken;
 }
 
-async function queryPublishedPosts() {
+async function queryPublishedPosts(pass) {
     const body = JSON.stringify({
         structuredQuery: {
             from: [{ collectionId: 'blog_posts' }],
@@ -88,7 +89,7 @@ async function queryPublishedPosts() {
         hostname: 'firestore.googleapis.com',
         path:     `/v1/projects/${PROJECT_ID}/databases/(default)/documents:runQuery`,
         method:   'POST',
-        headers:  { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body) }
+        headers:  { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body), ...appCheckHeader(pass) }
     }, body);
 
     const posts = [];
@@ -122,7 +123,7 @@ async function queryPublishedPosts() {
     return posts;
 }
 
-async function markLive(token, id) {
+async function markLive(token, id, pass) {
     const body = JSON.stringify({
         fields: {
             live:      { booleanValue: true },
@@ -133,7 +134,7 @@ async function markLive(token, id) {
         hostname: 'firestore.googleapis.com',
         path:     `/v1/projects/${PROJECT_ID}/databases/(default)/documents/blog_posts/${id}?updateMask.fieldPaths=live&updateMask.fieldPaths=updatedAt`,
         method:   'PATCH',
-        headers:  { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body), 'Authorization': `Bearer ${token}` }
+        headers:  { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body), 'Authorization': `Bearer ${token}`, ...appCheckHeader(pass) }
     }, body);
     if (res.status !== 200) {
         console.error('[sync-blog] Failed to mark live:', id, res.body);
@@ -145,18 +146,19 @@ async function main() {
     const args       = process.argv.slice(2);
     const markIdx    = args.indexOf('--mark-live');
     const markLiveId = markIdx >= 0 ? args[markIdx + 1] : null;
+    const pass       = await getAppCheckPass();
 
     if (markLiveId) {
         // markLive requires auth — sign in first
         const password = loadPassword();
         const token    = await signIn(password);
-        await markLive(token, markLiveId);
+        await markLive(token, markLiveId, pass);
         process.stdout.write(JSON.stringify({ success: true, id: markLiveId }) + '\n');
         return;
     }
 
     // Query is public — no sign-in needed
-    const posts = await queryPublishedPosts();
+    const posts = await queryPublishedPosts(pass);
     process.stdout.write(JSON.stringify(posts, null, 2) + '\n');
 }
 
