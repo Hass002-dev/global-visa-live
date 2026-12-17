@@ -634,6 +634,7 @@
             </div>
             <p id="quiz-lead-success" class="hidden text-green-400 text-xs mt-2"><i class="fa-solid fa-circle-check mr-1"></i> Saved — thank you.</p>
             <p id="quiz-lead-error" class="hidden text-red-400 text-xs mt-2">Please enter a valid email.</p>
+            <p id="quiz-lead-save-error" class="hidden text-red-400 text-xs mt-2">We couldn't save your email just now. Please <a href="https://wa.me/447511219482" target="_blank" rel="noopener noreferrer" class="underline font-bold">message us on WhatsApp</a> and we'll send your results.</p>
         </div>
 
     </div>
@@ -1337,12 +1338,20 @@
             source: 'quiz_lead'
         };
         var done = function() { btn.textContent = 'Save My Results'; btn.disabled = false; };
+        var saveErrorEl = document.getElementById('quiz-lead-save-error');
+        saveErrorEl.classList.add('hidden');
+        successEl.classList.add('hidden');
         if (window._fbSaveQuizLead) {
-            window._fbSaveQuizLead(payload).then(function() {
-                successEl.classList.remove('hidden');
-                emailInput.value = '';
+            window._fbSaveQuizLead(payload).then(function(saved) {
+                if (saved) {
+                    successEl.classList.remove('hidden');
+                    emailInput.value = '';
+                } else {
+                    saveErrorEl.classList.remove('hidden');
+                }
             }).finally(done);
         } else {
+            saveErrorEl.classList.remove('hidden');
             done();
         }
     }
@@ -1477,8 +1486,8 @@
 
     // Shared collection for both student.html and work.html quiz leads
     window._fbSaveQuizLead = async (data) => {
-        try { await addDoc(collection(db, "quiz_leads"), data); }
-        catch(e) { console.error("FB quiz lead:", e); }
+        try { await addDoc(collection(db, "quiz_leads"), data); return true; }
+        catch(e) { console.error("FB quiz lead:", e); return false; }
     };
 </script>
 

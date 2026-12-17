@@ -584,37 +584,6 @@
                     <div id="calc-result-output"></div>
                 </div>
 
-                <!-- ── STEP 4: Email capture — AFTER result ── -->
-                <div class="calc-step" data-step="4">
-                    <div class="text-center mb-6">
-                        <div class="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4" style="background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.3)">
-                            <i class="fa-solid fa-envelope text-xl" style="color:var(--brand-gold)"></i>
-                        </div>
-                        <h3 class="text-xl font-bold text-white">Get Your Full Report by Email</h3>
-                        <p class="text-[#7a8899] text-sm mt-2 font-medium">We'll send a detailed breakdown of every check to your inbox.</p>
-                    </div>
-                    <div class="space-y-3 mb-5">
-                        <div>
-                            <label class="input-label">Your Name</label>
-                            <input type="text" id="c_name_capture" class="gvj-input" placeholder="First name">
-                        </div>
-                        <div>
-                            <label class="input-label">Email Address</label>
-                            <input type="email" id="c_email_capture" class="gvj-input" placeholder="name@example.com">
-                        </div>
-                    </div>
-                    <button onclick="submitEmailCapture()" id="email-capture-btn" class="w-full btn-gold py-4 rounded-xl text-sm mb-3">
-                        Send My Report <i class="fa-solid fa-paper-plane"></i>
-                    </button>
-                    <button onclick="window.location.href='index.html'" class="w-full text-[#7a8899] hover:text-white text-xs py-2 transition font-medium">
-                        No thanks — return to homepage
-                    </button>
-                    <div id="email-capture-success" class="hidden mt-4 bg-green-900/20 border border-green-700/40 rounded-xl p-4 text-center">
-                        <i class="fa-solid fa-circle-check text-green-400 mr-2"></i>
-                        <span class="text-green-400 text-sm font-bold">Report on its way — check your inbox.</span>
-                    </div>
-                </div>
-
             </div><!-- /tool-automated -->
 
             <!-- ══════════════════════════════════════════════
@@ -1476,7 +1445,7 @@ window.subscribeNewsletter = async () => {
        INIT ON LOAD
     ═══════════════════════════════════════════════════════ */
     window.addEventListener('DOMContentLoaded', () => {
-        buildStepUI('auto-step-indicators',   ['Destination', 'Finances', 'Flags', 'Results', 'Report']);
+        buildStepUI('auto-step-indicators',   ['Destination', 'Finances', 'Flags', 'Results']);
         buildStepUI('manual-step-indicators', ['Personal', 'Trip', 'Finances', 'History', 'Done']);
         populateCountryDatalist();
         populateDialSelect();
@@ -1501,7 +1470,7 @@ window.subscribeNewsletter = async () => {
        TOOL 1 — CALCULATOR STEP NAVIGATION
     ═══════════════════════════════════════════════════════ */
     let calcStep = 0;
-    const CALC_STEPS_TOTAL = 5;
+    const CALC_STEPS_TOTAL = 4;
 
     function getCalcPanels() { return document.querySelectorAll('.calc-step'); }
 
@@ -1806,27 +1775,7 @@ window.subscribeNewsletter = async () => {
             </div>
 
             ${ctaHtml}
-
-            <button onclick="calcNext(4)" class="w-full mt-5 btn-outline-gold py-3 rounded-xl text-xs">
-                <i class="fa-solid fa-envelope mr-2"></i> Email Me This Report
-            </button>
         `;
-    }
-
-    /* ─── Email capture ─── */
-    async function submitEmailCapture() {
-        const name  = document.getElementById('c_name_capture').value.trim();
-        const email = document.getElementById('c_email_capture').value.trim();
-        if (!email || !email.includes('@')) { document.getElementById('c_email_capture').classList.add('error'); return; }
-        document.getElementById('c_email_capture').classList.remove('error');
-        const btn = document.getElementById('email-capture-btn');
-        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
-        btn.disabled = true;
-        if (window._fbSaveAutomated) {
-            await window._fbSaveAutomated({ name, email, source: 'email_capture', timestamp: new Date().toISOString() });
-        }
-        document.getElementById('email-capture-success').classList.remove('hidden');
-        btn.innerHTML = '<i class="fa-solid fa-check"></i> Sent!';
     }
 
     /* ═══════════════════════════════════════════════════════
