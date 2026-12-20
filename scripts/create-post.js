@@ -21,9 +21,10 @@ const path     = require('path');
 const readline = require('readline');
 const { sanitizeBodyHtml } = require('./lib/sanitize-blog-html');
 const { getAppCheckPass, appCheckHeader } = require('./lib/app-check-pass');
+const { requireToolsApiKey } = require('./lib/tools-key');
 
 const PROJECT_ID  = 'global-visa-journeys';
-const API_KEY     = 'AIzaSyCcoyBXRITTblrH0XcaLGMjftUttXYLtj4';
+const API_KEY     = requireToolsApiKey('create-post'); // the tools' own key, from .env.local
 const ADMIN_EMAIL = 'office@globalvisajourneys.com';
 
 function loadPassword() {

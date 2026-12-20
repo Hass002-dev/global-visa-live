@@ -18,10 +18,10 @@
 const https = require('https');
 const fs    = require('fs');
 const path  = require('path');
+const { readToolsApiKey } = require('./tools-key');
 
 const PROJECT_ID = 'global-visa-journeys';
 const APP_ID     = '1:381217766164:web:1cb70fbc26332f5a8d6001'; // public: it is also in the website's code
-const API_KEY    = 'AIzaSyCcoyBXRITTblrH0XcaLGMjftUttXYLtj4';   // public web key, the same one the website uses
 const SECONDS_TO_WAIT = 10;
 
 function say(message) {
@@ -41,12 +41,12 @@ function readDebugToken() {
 }
 
 // Hands the debug token to Google and returns what Google answers.
-function swapForPass(debugToken) {
+function swapForPass(debugToken, apiKey) {
     const body = JSON.stringify({ debugToken });
     return new Promise((resolve, reject) => {
         const request = https.request({
             hostname: 'firebaseappcheck.googleapis.com',
-            path:     `/v1/projects/${PROJECT_ID}/apps/${APP_ID}:exchangeDebugToken?key=${API_KEY}`,
+            path:     `/v1/projects/${PROJECT_ID}/apps/${APP_ID}:exchangeDebugToken?key=${apiKey}`,
             method:   'POST',
             headers:  { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body) }
         }, (response) => {
@@ -71,8 +71,13 @@ async function getAppCheckPass() {
         say('No APP_CHECK_DEBUG_TOKEN in .env.local, carrying on without a pass.');
         return '';
     }
+    const apiKey = readToolsApiKey();
+    if (!apiKey) {
+        say('No GVJ_TOOLS_API_KEY in .env.local, carrying on without a pass.');
+        return '';
+    }
     try {
-        const { status, reply } = await swapForPass(debugToken);
+        const { status, reply } = await swapForPass(debugToken, apiKey);
         if (status === 200 && reply.token) return reply.token;
         say(`Google refused the debug token (HTTP ${status}), carrying on without a pass.`);
     } catch (error) {

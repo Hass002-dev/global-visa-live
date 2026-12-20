@@ -30,9 +30,10 @@ const https = require('https');
 const fs = require('fs');
 const path = require('path');
 const { getAppCheckPass, appCheckHeader } = require('./lib/app-check-pass');
+const { requireToolsApiKey } = require('./lib/tools-key');
 
 const PROJECT_ID = 'global-visa-journeys';
-const API_KEY = 'AIzaSyCcoyBXRITTblrH0XcaLGMjftUttXYLtj4'; // public web API key, same one the website and sync-blog.js use
+const API_KEY = requireToolsApiKey('retention-report'); // the tools' own key, from .env.local
 const ADMIN_EMAIL = 'office@globalvisajourneys.com';
 
 // Collections where every record has a date and the 12-month rule applies.

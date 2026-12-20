@@ -16,7 +16,8 @@
  *
  * Environment variables (set via: wrangler secret put <NAME>):
  *   INTAKE_SECRET      — shared secret the co-work agent sends in Authorization header
- *   FIREBASE_API_KEY   — Firebase Web API key (public, already in codebase)
+ *   FIREBASE_API_KEY   — (secret) the separate GVJ tools key, limited to the sign-in and App Check services.
+ *                        NOT the website's public key.
  *   FIREBASE_EMAIL     — blog-bot@globalvisajourneys.com (limited account, never the admin)
  *   FIREBASE_PASSWORD  — that account's password (set as a secret, not stored here)
  *   FIREBASE_PROJECT   — global-visa-journeys
