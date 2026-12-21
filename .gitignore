@@ -20,3 +20,7 @@ sherpa-study.*
 _private/
 tests/practice/firestore.rules
 tests/practice/storage.rules
+
+tests/browser/*.png
+tests/practice/*.log
+*-debug.log
