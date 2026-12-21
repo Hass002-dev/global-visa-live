@@ -22,6 +22,7 @@ const readline = require('readline');
 const { sanitizeBodyHtml } = require('./lib/sanitize-blog-html');
 const { getAppCheckPass, appCheckHeader } = require('./lib/app-check-pass');
 const { requireToolsApiKey } = require('./lib/tools-key');
+const { isSafeSlug } = require('./lib/safe-slug');
 
 const PROJECT_ID  = 'global-visa-journeys';
 const API_KEY     = requireToolsApiKey('create-post'); // the tools' own key, from .env.local
@@ -131,10 +132,17 @@ async function main() {
         process.exit(1);
     }
 
+    // The slug becomes a file name, so it may only use lower-case letters, numbers and single hyphens.
+    const slug = input.slug.toLowerCase().trim();
+    if (!isSafeSlug(slug)) {
+        console.error('[create-post] ERROR: Invalid slug. Use lower-case letters, numbers and single hyphens only (for example visa-fees-2026), up to 120 characters.');
+        process.exit(1);
+    }
+
     const now  = new Date().toISOString();
     const data = {
         title:          input.title,
-        slug:           input.slug.toLowerCase().trim(),
+        slug:           slug,
         category:       input.category,
         author:         input.author         || 'GV&J Strategy Team',
         heroImage:      input.heroImage,

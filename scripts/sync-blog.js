@@ -21,6 +21,7 @@ const path  = require('path');
 const { sanitizeBodyHtml } = require('./lib/sanitize-blog-html');
 const { getAppCheckPass, appCheckHeader } = require('./lib/app-check-pass');
 const { requireToolsApiKey } = require('./lib/tools-key');
+const { isSafeSlug } = require('./lib/safe-slug');
 
 const PROJECT_ID  = 'global-visa-journeys';
 const API_KEY     = requireToolsApiKey('sync-blog'); // the tools' own key, from .env.local
@@ -99,6 +100,12 @@ async function queryPublishedPosts(pass) {
         const fields = item.document.fields || {};
         const live   = fields.live?.booleanValue === true;
         if (!live) {
+            // The slug becomes a file name. A bad one could write a file in the wrong place, so skip the post.
+            const slug = fields.slug?.stringValue || '';
+            if (!isSafeSlug(slug)) {
+                console.error(`[sync-blog] Skipped post ${item.document.name.split('/').pop()}: its slug ${JSON.stringify(slug)} is not allowed (lower-case letters, numbers and single hyphens only).`);
+                continue;
+            }
             posts.push({
                 id:             item.document.name.split('/').pop(),
                 slug:           fields.slug?.stringValue           || '',

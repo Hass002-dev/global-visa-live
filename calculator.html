@@ -1052,11 +1052,6 @@ window.subscribeNewsletter = async () => {
 
     const db  = getFirestore(app);
 
-    window._fbSaveAutomated = async (data) => {
-        try { await addDoc(collection(db, "automated_checks"), data); }
-        catch(e) { console.error("FB automated:", e); }
-    };
-
     // Manual assessment saves to "assessments" collection per spec
     window._fbSaveAssessment = async (data) => {
         try { await addDoc(collection(db, "assessments"), data); }
@@ -1678,20 +1673,6 @@ window.subscribeNewsletter = async () => {
         } else {
             checks.push({ s:'pass', title:'Previous Visa Refusal',
                 desc:'No prior refusals declared. A clean record strengthens the credibility of your application file.' });
-        }
-
-        // ── SAVE TO FIREBASE (silently) ──
-        if (window._fbSaveAutomated) {
-            window._fbSaveAutomated({
-                destination: dest, days, income, balance,
-                statHistory: statHist, employment,
-                bigDeposit, prevRefusal,
-                rag: ['GREEN','AMBER','RED'][ragScore],
-                passCount: checks.filter(c => c.s === 'pass').length,
-                flagCount: checks.filter(c => c.s !== 'pass').length,
-                timestamp: new Date().toISOString(),
-                source: 'automated_calculator_v3'
-            });
         }
 
         renderResult(checks, ragScore, T, dest, days);
