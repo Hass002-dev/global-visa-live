@@ -127,6 +127,10 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
                         <i class="fa-solid fa-circle-info text-[#7a8899] mb-2 block text-lg"></i>
                         <p class="text-[#adb8c4] text-sm font-medium" id="lookup-error-text">No match. Please check your code, WhatsApp number and PIN. After 5 wrong PINs, checking pauses for 1 hour.</p>
                     </div>
+                    <div id="lookup-slow" role="alert" class="hidden bg-[#131920] border border-[#1e2730] rounded-lg p-4 text-center">
+                        <i class="fa-solid fa-hourglass-half text-[#7a8899] mb-2 block text-lg"></i>
+                        <p class="text-[#adb8c4] text-sm font-medium">Too many tries from this connection. Please wait a few minutes (about 10) and try again.</p>
+                    </div>
                     <div id="lookup-paused" role="alert" class="hidden bg-[#0f1419] border border-[#c9a84c] rounded-lg p-5 text-center">
                         <i class="fa-solid fa-lock text-gold mb-2 block text-xl"></i>
                         <p class="text-white text-sm font-bold mb-2">Your earnings check is locked</p>
@@ -317,7 +321,12 @@ async function submitLookup(){
         });
         const data = await res.json();
 
-        // Check this first: a locked reply is also marked as not found
+        // Check these first: a slow-down reply and a locked reply are also marked as not found
+        if(data.tooManyRequests){
+            showSlowDown();
+            return;
+        }
+
         if(data.paused){
             showLocked(code);
             return;
@@ -337,6 +346,11 @@ async function submitLookup(){
     }
 }
 
+// Too many tries from one internet connection: ask them to wait (not the same as wrong details)
+function showSlowDown(){
+    document.getElementById('lookup-slow').classList.remove('hidden');
+}
+
 function showLookupError(){
     document.getElementById('lookup-error').classList.remove('hidden');
 }
@@ -351,6 +365,7 @@ function showLocked(code){
 function hideMessages(){
     document.getElementById('lookup-error').classList.add('hidden');
     document.getElementById('lookup-paused').classList.add('hidden');
+    document.getElementById('lookup-slow').classList.add('hidden');
 }
 
 function formatCurrency(val){
