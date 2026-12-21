@@ -132,6 +132,16 @@ For each new post whose file was created in Step 2, add an entry inside the blog
 
 Before adding, grep `sitemap.xml` for `{slug}.html` to confirm the entry doesn't already exist.
 
+### Add the browser-protection tags (job C5)
+
+Every page carries a Content-Security-Policy tag block. After creating the new post file(s), run:
+
+```
+node scripts/apply-security-tags.js
+```
+
+It is safe to run repeatedly: it adds the block to any page that lacks it and leaves the others unchanged. Do not copy or edit the block by hand. The rules live in `scripts/lib/security-policy.js`.
+
 ---
 
 ## Step 4 — Mark each synced post as live in Firestore
