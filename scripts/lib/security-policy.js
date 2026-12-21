@@ -22,6 +22,7 @@ const FIREBASE = [
     'https://identitytoolkit.googleapis.com',
     'https://securetoken.googleapis.com',
     'https://firebaseappcheck.googleapis.com',
+    'https://content-firebaseappcheck.googleapis.com',   // swaps the reCAPTCHA result for an App Check pass
     'https://firebasestorage.googleapis.com',
     'https://www.google.com',                    // reCAPTCHA (the App Check bot check)
     'https://recaptchaenterprise.googleapis.com',
