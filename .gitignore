@@ -18,3 +18,5 @@ pw-reset-helper.html
 sherpa-study.*
 # Internal working notes — NEVER commit (repo is public).
 _private/
+tests/practice/firestore.rules
+tests/practice/storage.rules
