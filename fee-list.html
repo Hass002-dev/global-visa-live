@@ -497,7 +497,7 @@
                 <div class="flex flex-col gap-2">
                     <input id="newsletter-email" type="email" placeholder="Email Address" class="bg-[#0f1419] border border-[#1e2730] text-white px-3 py-2.5 rounded-lg text-sm focus:outline-none focus:border-gold transition placeholder:text-[#4a5568] font-medium">
                     <button id="newsletter-btn" type="button" class="btn-gold px-4 py-2.5 rounded-lg text-xs text-[#080c10]">Subscribe</button>
-                    <p id="newsletter-success" class="hidden text-green-400 text-xs font-bold"><i class="fa-solid fa-circle-check mr-1"></i> You're on the list.</p>
+                    <p id="newsletter-success" class="hidden text-green-400 text-xs font-bold"><i class="fa-solid fa-circle-check mr-1"></i> Almost done! Check your inbox and click the confirm button.</p>
                 </div>
             </div>
 
@@ -567,7 +567,7 @@ window.addEventListener('scroll', () => {
             newsBtn.textContent = 'Joining'; newsBtn.disabled = true;
             try {
                 var res = await fetch('https://gvj-mailchimp.office-c5d.workers.dev/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email }) });
-                if (res.ok) { newsSuccess.innerHTML = '<i class="fa-solid fa-circle-check mr-1"></i> You are on the list.'; newsSuccess.classList.remove('hidden'); newsInput.value = ''; }
+                if (res.ok) { newsSuccess.innerHTML = '<i class="fa-solid fa-circle-check mr-1"></i> Almost done! Check your inbox and click the confirm button.'; newsSuccess.classList.remove('hidden'); newsInput.value = ''; }
                 else { showNewsError('Something went wrong. Please try again.'); }
             } catch (e) { showNewsError('Something went wrong. Please try again.'); }
             finally { newsBtn.textContent = 'Subscribe'; newsBtn.disabled = false; }

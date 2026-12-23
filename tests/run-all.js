@@ -22,6 +22,8 @@ const PRACTICE_PROJECT = 'demo-gvj' // must start with "demo-": that is what mak
 const TESTS = [
   { name: 'C5  every page carries the protection tags',        file: 'tests/static/security-tags-test.js', emulator: false },
   { name: 'C6/C7 portal and admin: no chat, sign-in box',      file: 'tests/static/portal-admin-static-test.js', emulator: false },
+  { name: 'C12 newsletter boxes on the pages (confirm by email)', file: 'tests/static/newsletter-pages-test.js', emulator: false },
+  { name: 'C12 newsletter Worker (pretend Mailchimp)',         file: 'tests/worker/newsletter-test.mjs', emulator: false },
   { name: 'C7  "keep me signed in" in a real browser',         file: 'tests/browser/signin-memory-test.mjs', emulator: true },
   { name: 'B5  client file uploads and downloads in a browser', file: 'tests/browser/uploads-test.mjs', emulator: true },
 ]

@@ -1,0 +1,34 @@
+name = "gvj-mailchimp"
+main = "index.js"
+compatibility_date = "2024-01-01"
+
+# This file is committed to git, so it holds NO secrets.
+#
+# The Mailchimp key is a secret. Set it in Cloudflare, never here:
+#   wrangler secret put MAILCHIMP_API_KEY        (run from workers/newsletter/)
+#   or: Cloudflare Dashboard > Workers & Pages > gvj-mailchimp > Settings >
+#       Variables and Secrets > Add > type "Secret"
+# A secret must be added as an encrypted "Secret", never as a plain "Text" variable:
+# plain variables can be read by anyone with dashboard access.
+
+# Keep Cloudflare's request logs on (the Worker never logs email addresses or keys),
+# and do not create extra public "preview" addresses for this Worker.
+preview_urls = false
+
+[observability]
+enabled = true
+
+# These two are not secret (the audience id is in every public Mailchimp sign-up form).
+[vars]
+MAILCHIMP_AUDIENCE_ID = "d1f2f5adda"
+MAILCHIMP_DC = "us10"
+
+# Cloudflare's own speed limiter: at most 5 sign-ups a minute from one visitor.
+# It can only be switched on by deploying with wrangler (it is not in the dashboard).
+# The Worker also keeps an exact counter of its own (in index.js); the two work together.
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1001"
+  [ratelimits.simple]
+  limit = 5
+  period = 60

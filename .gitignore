@@ -24,3 +24,5 @@ tests/practice/storage.rules
 tests/browser/*.png
 tests/practice/*.log
 *-debug.log
+
+.wrangler/

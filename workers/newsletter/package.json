@@ -1,0 +1,5 @@
+{
+  "name": "gvj-newsletter-worker",
+  "private": true,
+  "type": "module"
+}

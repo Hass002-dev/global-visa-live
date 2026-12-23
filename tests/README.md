@@ -31,6 +31,8 @@ It takes about four minutes. The last line should say `ALL GOOD`.
 |---|---|
 | `static/security-tags-test.js` | Every page carries the protection tags (C5), and they come before any script. |
 | `static/portal-admin-static-test.js` | The portal runs no chat or tracking, and both sign-in pages have the "keep me signed in" box, off by default. |
+| `static/newsletter-pages-test.js` | Every newsletter box on every page tells people to check their inbox and confirm (double opt-in), never says "subscribed", and only shows that message when the Worker really answered yes. |
+| `worker/newsletter-test.mjs` | The newsletter Worker (`workers/newsletter/`): only our own website may use it, bad emails are turned away, people are added as "pending" so Mailchimp sends a confirm email (double opt-in), visitors never see Mailchimp's own error text or the key, and a visitor sending too many requests is slowed down. Mailchimp is a pretend one inside the test, and the test refuses to reach any real address. |
 | `browser/signin-memory-test.mjs` | The "keep me signed in" box works in a real browser: unticked, closing the browser signs you out; ticked, it does not; signing out really signs out. |
 | `browser/uploads-test.mjs` | Clients can upload documents, the admin can download them, and the file rules hold. |
 
