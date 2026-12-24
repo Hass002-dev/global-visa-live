@@ -646,6 +646,8 @@
 .schengen-picker-model { color: var(--text-secondary); font-size: 0.72rem; margin-top: 2px; }
 .schengen-picker-fee { color: var(--brand-gold); font-weight: 600; font-size: 0.8rem; margin-top: 6px; }
 </style>
+<!-- Cloudflare Turnstile — the enquiry form's robot check -->
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
 
@@ -1586,6 +1588,15 @@
             </div>
             <input type="tel" id="enq-phone" placeholder="Phone Number / WhatsApp" class="bg-[#080c10] border border-[#1e2730] text-white px-4 py-3 rounded-lg focus:outline-none focus:border-gold transition text-sm placeholder:text-[#4a5568] font-medium">
             <textarea id="enq-message" rows="4" placeholder="How can we help you?" required class="bg-[#080c10] border border-[#1e2730] text-white px-4 py-3 rounded-lg focus:outline-none focus:border-gold transition text-sm placeholder:text-[#4a5568] resize-none font-medium"></textarea>
+            <!-- Trap field: people never see it, but robots fill in every field they find. -->
+            <div style="position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;" aria-hidden="true">
+                <label for="enq-website">Leave this empty</label>
+                <input type="text" id="enq-website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+            <!-- Turnstile — proves a real person is submitting before the enquiry reaches us.
+                 It sits above the button so it pushes the button down when it expands. -->
+            <div class="cf-turnstile" data-sitekey="0x4AAAAAAF4K4G1_cQYmZmmd" data-theme="dark"></div>
+            <p id="enq-turnstile-error" class="hidden text-red-400 text-xs font-medium">Please complete the verification check above before sending.</p>
             <button type="submit" id="enq-btn" class="btn-gold py-4 rounded-lg text-sm font-bold mt-1">Send Enquiry to HQ</button>
             <p id="enq-success" class="hidden text-green-400 text-center font-bold text-sm"><i class="fa-solid fa-circle-check mr-2"></i>Message sent! We'll contact you within 24 hours.</p>
         </form>
@@ -1922,30 +1933,71 @@
     const db = getFirestore(app);
 
     // ENQUIRY FORM
+    // Our own Google script: checks the robot test, then adds the enquiry to the Enquiries sheet.
+    const ENQUIRY_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbxJdxhUmlAnCcbIQ7BDqLrqFRu5PH_LAosuaUtGOV7AVVVg1Dpsxq0RHq0oPDZS5rti/exec';
+
     const enqForm = document.getElementById('enquiry-form');
     const enqBtn = document.getElementById('enq-btn');
     const enqSuccess = document.getElementById('enq-success');
+    const enqTurnstileError = document.getElementById('enq-turnstile-error');
     if (enqForm) {
         enqForm.addEventListener('submit', async (e) => {
             e.preventDefault();
+            enqTurnstileError.classList.add('hidden');
+
+            // No robot-check answer, no sending.
+            const enqToken = enqForm.querySelector('.cf-turnstile [name="cf-turnstile-response"]')?.value;
+            if (!enqToken) {
+                enqTurnstileError.classList.remove('hidden');
+                return;
+            }
+
             enqBtn.textContent = "Sending to HQ...";
             enqBtn.disabled = true;
             try {
-                await addDoc(collection(db, "enquiries"), {
-                    name: document.getElementById('enq-name').value,
-                    email: document.getElementById('enq-email').value,
-                    phone: document.getElementById('enq-phone').value,
-                    message: document.getElementById('enq-message').value,
-                    timestamp: new Date()
+                // 1. The enquiry goes to our Google script. That is what puts it in the sheet.
+                const response = await fetch(ENQUIRY_WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        name: document.getElementById('enq-name').value,
+                        email: document.getElementById('enq-email').value,
+                        phone: document.getElementById('enq-phone').value,
+                        message: document.getElementById('enq-message').value,
+                        website: document.getElementById('enq-website').value,
+                        turnstileToken: enqToken
+                    })
                 });
+                const result = await response.json();
+                if (result.success !== true) {
+                    throw new Error(result.error || 'not_saved');
+                }
+
+                // 2. A copy is kept in Firebase for our records. If only this step fails the
+                //    enquiry has still reached us, so the visitor is not told it failed.
+                try {
+                    await addDoc(collection(db, "enquiries"), {
+                        name: document.getElementById('enq-name').value,
+                        email: document.getElementById('enq-email').value,
+                        phone: document.getElementById('enq-phone').value,
+                        message: document.getElementById('enq-message').value,
+                        timestamp: new Date()
+                    });
+                } catch (copyError) {
+                    console.error('[GVJ] Enquiry reached the sheet but the Firebase copy failed:', copyError);
+                }
+
                 enqSuccess.classList.remove('hidden');
                 enqForm.reset();
                 setTimeout(() => enqSuccess.classList.add('hidden'), 8000);
-            } catch (e) {
+            } catch (err) {
+                console.error('[GVJ] Enquiry could not be sent:', err);
                 alert("Error sending. Please WhatsApp us directly.");
             } finally {
                 enqBtn.textContent = "Send Enquiry to HQ";
                 enqBtn.disabled = false;
+                // Each robot-check answer works only once, so ask for a fresh one.
+                if (window.turnstile) window.turnstile.reset();
             }
         });
     }
