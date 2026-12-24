@@ -16,27 +16,27 @@
         "address": "66 Wilson Street, London EC2A 2BT, United Kingdom",
         "hours": "Submission 09:00-13:00 Mon-Fri. Passport collection 16:00-17:00 Mon-Fri.",
         "appointmentOnly": true,
-        "phone": "+44 203 7938 626 (08:30-17:30 Mon-Fri). Email info.ukgr@gvc24assist.eu"
+        "phone": "+44 20 3966 3215 (08:30-17:30 Mon-Fri). Email info.ukgr@gvc24assist.eu"
       },
       {
         "city": "Manchester",
         "address": "50 Devonshire Street North, Manchester M12 6JH, United Kingdom",
         "hours": "Submission 09:00-14:00 Mon-Fri. Passports returned by courier only. Allow 5 extra days.",
         "appointmentOnly": true,
-        "phone": "+44 203 7938 626 (08:30-17:30 Mon-Fri). Email info.ukgr@gvcworld.eu"
+        "phone": "+44 20 3966 3215 (08:30-17:30 Mon-Fri). Email info.ukgr@gvcworld.eu"
       },
       {
         "city": "Edinburgh",
         "address": "1 Rennie's Isle, Leith, Edinburgh EH6 6QT, United Kingdom",
         "hours": "Submission 09:00-14:00 Mon-Fri. Passports returned by courier only. Allow 5 extra days.",
         "appointmentOnly": true,
-        "phone": "+44 203 7938 626 (08:30-17:30 Mon-Fri). Email info.ukgr@gvcworld.eu"
+        "phone": "+44 20 3966 3215 (08:30-17:30 Mon-Fri). Email info.ukgr@gvcworld.eu"
       }
     ],
     "documents": [
       "Fully completed and signed Schengen visa application form",
       "Two recent colour passport photos, 3.5 x 4 cm, facing forward, white or off-white background, taken within the last 6 months",
-      "Passport valid at least 3 months after the date of return to the UK, with at least two blank visa pages, issued within the previous 10 years",
+      "Signed passport valid at least 3 months after you leave the Schengen area, with two blank pages next to each other, issued within the previous 10 years",
       "One photocopy of the passport identification page and one photocopy of all visa pages",
       "Travel medical insurance with minimum EUR 30,000 cover for medical costs and repatriation, valid in all Schengen countries for the full visa period, in the applicant's name",
       "Receipt, invoice or payment confirmation showing fully paid round-trip flights to and from Greece",
@@ -58,9 +58,10 @@
     "serviceFeeNote": "GVCW service fee EUR 30 incl VAT per application. Visa fee EUR 90 / GBP 76.50. Children under 12 free.",
     "nationalityNotes": [
       "Gambian nationals pay the normal visa fee, EUR 90. The higher EUR 120 fee was cancelled by the EU in April 2024.",
-      "Some nationalities require prior consultation with other Schengen states, adding up to 7 days; GVCW says this makes some applications take a minimum of 3 weeks."
+      "Some nationalities require prior consultation with other Schengen states, adding up to 7 days; GVCW says this makes some applications take a minimum of 3 weeks.",
+      "Guinean nationals: since 10 July 2026, decisions can take up to 45 days, all supporting documents are needed, and no multiple-entry visas are issued."
     ],
-    "lastChecked": "2026-11-02",
+    "lastChecked": "2026-12-24",
     "sources": [
       "https://www.mfa.gr/uk/en/services/visas/",
       "https://uk-gr.gvcworld.eu/",
@@ -69,7 +70,10 @@
       "https://uk-gr.gvcworld.eu/en/choose-your-location",
       "https://uk-gr.gvcworld.eu/en/news/information-notice-for-individual-applicants",
       "https://gov.si/en/news/2024-05-20-increase-of-schengen-visa-fees",
-      "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en"
+      "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
+      "https://uk-gr.gvcworld.eu/en/news/new-uk-gvcw-call-centre-number-442039663215",
+      "https://uk-gr.gvcworld.eu/sites/default/files/paragraph/files/CHECKLIST11MARCHTOURISM2026.pdf",
+      "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32026D1733"
     ],
     "verified": true,
     "unverifiedFields": [
@@ -83,7 +87,13 @@
     "package": { "name": null, "price": null, "description": null },
     "operator": "BLS International Services Ltd, acting for the Consulate General of Spain in London (sole appointment channel since 1 October 2023)",
     "operatorShortName": "BLS International",
-    "bookingUrl": "https://uk.blsspainglobal.com/Global/account/login",
+    "bookingUrl": "https://uk.blsspainvisa.com/",
+    "homeAreaNote": "Yes. They refuse you at the wrong centre.",
+    "homeAreas": [
+      { "areas": ["Bedfordshire", "Berkshire", "Bristol", "Buckinghamshire", "Cambridgeshire", "Cornwall", "Devon", "Dorset", "East Sussex", "Essex", "Gloucestershire", "Greater London", "Guernsey", "Hampshire", "Hertfordshire", "Isle of Wight", "Isles of Scilly", "Jersey", "Kent", "Norfolk", "Oxfordshire", "Somerset", "Suffolk", "Surrey", "West Sussex", "Wiltshire"], "use": ["London"] },
+      { "areas": ["Cheshire", "Derbyshire", "East Riding of Yorkshire", "Greater Manchester", "Herefordshire", "Isle of Man", "Lancashire", "Leicestershire", "Lincolnshire", "Merseyside", "North Yorkshire", "Northamptonshire", "Nottinghamshire", "Rutland", "Shropshire", "South Yorkshire", "Staffordshire", "Wales", "Warwickshire", "West Midlands", "West Yorkshire", "Worcestershire"], "use": ["Manchester"] },
+      { "areas": ["Cleveland", "Cumbria", "Darlington", "Durham", "Hartlepool", "Middlesbrough", "Northern Ireland", "Northumberland", "Redcar", "Scotland", "Stockton on Tees", "Tyne and Wear"], "use": ["Edinburgh"] }
+    ],
     "officialInfoUrl": "https://www.exteriores.gob.es/Consulados/londres/en/ServiciosConsulares/Paginas/Consular/Visados-Schengen.aspx",
     "appointmentModel": "browsable",
     "allocationMechanism": null,
@@ -133,9 +143,10 @@
     "serviceFeeNote": "Visa fee GBP 79 general, GBP 39.50 children 6-12, free under 6. Reduced GBP 30.75 for Moldova, North Macedonia, Albania, Armenia, Azerbaijan, Belarus, Bosnia-Herzegovina, Georgia, Montenegro, Serbia, Ukraine. Cape Verde GBP 52.65 (18+) and GBP 26.35 (12-18). BLS service charge GBP 14.85 incl VAT per applicant. Optional: next-day passport return GBP 29.99, SMS/email status GBP 1.95. Cash or card. All fees non-refundable.",
     "nationalityNotes": [
       "Free: children under 6, students and accompanying teachers on educational trips, third-country researchers travelling for scientific research, under-25 non-profit representatives at seminars or events, diplomatic/official/service passport holders with a courtesy visa, and family members of EU citizens (ESC code).",
-      "Spain publishes its visa fee in GBP, not EUR."
+      "Spain publishes its visa fee in GBP, not EUR.",
+      "Guinean nationals: since 10 July 2026, decisions can take up to 45 days, all supporting documents are needed, and no multiple-entry visas are issued."
     ],
-    "lastChecked": "2026-11-02",
+    "lastChecked": "2026-12-24",
     "sources": [
       "https://www.exteriores.gob.es/Consulados/londres/en/ServiciosConsulares/Paginas/Consular/Visados-Schengen.aspx",
       "https://www.exteriores.gob.es/Consulados/londres/en/ServiciosConsulares",
@@ -148,7 +159,9 @@
       "https://uk.blsspainvisa.com/london/additionalservices.php",
       "https://uk.blsspainvisa.com/london/faq.php",
       "https://gov.si/en/news/2024-05-20-increase-of-schengen-visa-fees",
-      "https://uk.blsspainglobal.com/"
+      "https://uk.blsspainglobal.com/",
+      "https://uk.blsspainvisa.com/london/assets/images/pdf/checklists/checklist-tourism.pdf",
+      "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32026D1733"
     ],
     "verified": true,
     "unverifiedFields": [
@@ -163,7 +176,8 @@
     "package": { "name": null, "price": null, "description": null },
     "operator": "TLScontact, acting for the Embassy of Belgium in London; entry and residence decisions are taken by the Federal Public Service Interior (Immigration Office, dofi.ibz.be)",
     "operatorShortName": "TLScontact",
-    "bookingUrl": "https://visaonweb.diplomatie.be/",
+    "bookingUrl": "https://visas-be.tlscontact.com/visa/gb/gbLON2be/home",
+    "applicationFormUrl": "https://visaonweb.diplomatie.be/",
     "officialInfoUrl": "https://unitedkingdom.diplomatie.belgium.be/en/travel-belgium/visa-belgium",
     "appointmentModel": "browsable",
     "allocationMechanism": null,
@@ -193,7 +207,7 @@
     ],
     "documents": [
       "Visa On Web online application form (visaonweb.diplomatie.be), completed online then printed and signed - a form completed by hand will not be accepted",
-      "Supporting documents per the downloadable 'Short Stay' document list for the correct travel purpose (the list itself is download-gated and could not be read, so the full tourist checklist is unverified)",
+      "Supporting documents per the TLScontact UK 'Tourism' document list (it carries no date). An older-looking version is still online at https://static.tlscontact.com/media/gb/tlscontact_documents_list_gb2be_en_tourism_cultural.pdf",
       "Language preference: the application is handled in French, Dutch, German or 'no preference'",
       "Somali and Guinean applicants must submit all supporting documents in every case, with no waivers"
     ],
@@ -204,13 +218,13 @@
     },
     "feeEur": 90,
     "feeGbp": 81.0,
-    "serviceFeeNote": "Visa fee EUR 90 per application (the TLScontact fees page records the increase 'from 60 to 90 euros'), fixed in euro but payable only in British Pounds at GBP 81.00, so the GBP figure moves with exchange rates. TLScontact service fee GBP 34.70, paid online when booking; the appointment is cancelled if payment is not received by the deadline. Total GBP 115.70 per applicant as published on 2026-11-01. Appointments themselves are free and the embassy does not work with external agencies.",
+    "serviceFeeNote": "Visa fee EUR 90 per application (the TLScontact fees page records the increase 'from 60 to 90 euros'), fixed in euro but payable only in British Pounds at GBP 81.00, so the GBP figure moves with exchange rates. Children aged 6 to 11 pay EUR 45 (GBP 40.50), and children under 6 are free. TLScontact service fee GBP 34.70, paid online when booking; the appointment is cancelled if payment is not received by the deadline. Total GBP 115.70 per applicant as published on 2026-11-01. Appointments themselves are free and the embassy does not work with external agencies.",
     "nationalityNotes": [
       "Gambian nationals: the normal processing time is 45 days, not 15. Gambian nationals pay the normal visa fee, EUR 90. The higher EUR 120 fee was cancelled by the EU in April 2024.",
-      "Somali and Guinean nationals: from 10/07/2026 the standard processing period is set at 45 calendar days instead of 15; all supporting documents must be submitted in every case with no waivers; and an application with a departure date within 45 days of submission may be refused on that ground alone.",
+      "Somali and Guinean nationals: from 10/07/2026 the standard processing period is set at 45 calendar days instead of 15; all supporting documents must be submitted in every case with no waivers; an application with a departure date within 45 days of submission may be refused on that ground alone; and only single-entry visas are issued.",
       "No processing figure is published for other nationalities beyond the 15-day standard."
     ],
-    "lastChecked": "2026-11-02",
+    "lastChecked": "2026-12-24",
     "sources": [
       "https://unitedkingdom.diplomatie.belgium.be/en/travel-belgium/visa-belgium",
       "https://unitedkingdom.diplomatie.belgium.be/en/travel-belgium/visa-belgium/useful-links",
@@ -223,7 +237,11 @@
       "https://visas-be.tlscontact.com/en-us/country/gb/vac/gbEDI2be/address-opening-hours",
       "https://visas-be.tlscontact.com/en-us/country/gb/vac/gbLON2be/visa-types",
       "https://visas-be.tlscontact.com/visa/gb/gbLON2be/home",
-      "https://dofi.ibz.be/en"
+      "https://dofi.ibz.be/en",
+      "https://unitedkingdom.diplomatie.belgium.be/en/travel-belgium/visa-belgium/useful-links",
+      "https://visas-be.tlscontact.com/en-us/country/gb/vac/gbLON2be/application-fees",
+      "https://unitedkingdom.diplomatie.belgium.be/en/travel-belgium/visa-belgium/important-information",
+      "https://storage.visas-be.tlscontact.com/visa-be/eccd535b-7b2a-4acf-9dc0-8fbb7e84c4a9.pdf"
     ],
     "verified": true,
     "unverifiedFields": [
@@ -286,9 +304,10 @@
     "serviceFeeNote": "Consular visa fee EUR 90 (approx GBP 75.70) for ages 12 and over; EUR 45 (approx GBP 37.90) for children aged 6 up to the day before their 12th birthday; free under 6. TLScontact service fee GBP 27.40 per application, paid online when the appointment slot is arranged.",
     "nationalityNotes": [
       "Applications from Gambian and Russian nationals are usually processed within 45 days rather than the standard 15 working days.",
-      "Waiting-list times under the automatic allocation system vary by nationality and season and are not published by the Missions."
+      "Waiting-list times under the automatic allocation system vary by nationality and season and are not published by the Missions.",
+      "Guinean nationals: since 10 July 2026, decisions can take up to 45 days, all supporting documents are needed, and no multiple-entry visas are issued."
     ],
-    "lastChecked": "2026-11-02",
+    "lastChecked": "2026-12-24",
     "sources": [
       "https://uk.diplo.de/uk-en/02/visa",
       "https://uk.diplo.de/uk-en/02/visa-faq-2442852",
@@ -297,7 +316,9 @@
       "https://visas-de.tlscontact.com/en-us/country/gb/vac/gbMNC2de/application-process",
       "https://visas-de.tlscontact.com/en-us/country/gb/vac/gbMNC2de/news/1875",
       "https://visas-de.tlscontact.com/en-us/country/gb/vac/gbEDI2de/news/1962",
-      "https://visas-de.tlscontact.com/en-us/country/gb/vac/gbLON2de/news"
+      "https://visas-de.tlscontact.com/en-us/country/gb/vac/gbLON2de/news",
+      "https://static.tlscontact.com/media/gb/list_of_documents_short_stay_tourist_visa.pdf",
+      "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32026D1733"
     ],
     "verified": true,
     "unverifiedFields": [
@@ -343,7 +364,7 @@
     "documents": [
       "Printed appointment confirmation",
       "Passport",
-      "Supporting documents in the order given in the France-Visas requirements checklist (the checklist is generated by the France-Visas Visa wizard and was not published on the pages checked, so the full tourist list is unverified)",
+      "Supporting documents in the order given in the personal checklist France-Visas makes for each applicant once they register",
       "An accepted payment method (card; American Express not accepted)",
       "Biometrics in person: photograph and 10 flat fingerprints for applicants over 12; under-12s may be submitted by a parent or guardian and only a photograph is taken",
       "EEA family members without a qualifying UK residence card: proof of the family link, proof of the EEA national's nationality, and proof of intent to travel with the EU national"
@@ -355,11 +376,12 @@
     },
     "feeEur": 90,
     "feeGbp": 75.25,
-    "serviceFeeNote": "Visa fee EUR 90 / GBP 75.25 short stay; EUR 45 / GBP 37.63 child 6-12; EUR 35 negotiated rate. TLScontact service fee EUR 40 short stay, mandatory since 1 September 2023, paid online in GBP. Extras: courier GBP 30 UK / GBP 50 international, Prime Time appointment GBP 60, form-filling GBP 15, premium lounge GBP 100 (GBP 50 child 6-12, free under 6), photo booth GBP 10, photocopying GBP 0.30, Apply Anywhere GBP 250 per applicant. Kennington pop-up centre adds GBP 150; this does not apply at Wandsworth, Manchester or Edinburgh. Amex not accepted.",
+    "serviceFeeNote": "Visa fee EUR 90 / GBP 75.25 short stay; EUR 45 / GBP 37.63 child 6-12; free under 6; EUR 35 negotiated rate. TLScontact service fee EUR 40 short stay, mandatory since 1 September 2023, paid online in GBP. Extras: courier GBP 30 UK / GBP 50 international, Prime Time appointment GBP 60, form-filling GBP 15, premium lounge GBP 100 (GBP 50 child 6-12, free under 6), photo booth GBP 10, photocopying GBP 0.30, Apply Anywhere GBP 250 per applicant. Kennington pop-up centre adds GBP 150; this does not apply at Wandsworth, Manchester or Edinburgh. Amex not accepted.",
     "nationalityNotes": [
-      "Apply Anywhere (GBP 250 per applicant) sends an agent to a location of the applicant's choosing for submission and biometrics. Cannot be used for travel within one month."
+      "Apply Anywhere (GBP 250 per applicant) sends an agent to a location of the applicant's choosing for submission and biometrics. Cannot be used for travel within one month.",
+      "Guinean nationals: since 10 July 2026, decisions can take up to 45 days, all supporting documents are needed, and no multiple-entry visas are issued."
     ],
-    "lastChecked": "2026-11-02",
+    "lastChecked": "2026-12-24",
     "sources": [
       "https://france-visas.gouv.fr/en/royaume-uni",
       "https://france-visas.gouv.fr/en/royaume-unis",
@@ -368,7 +390,10 @@
       "https://www.connexionfrance.com/visas-and-residency-cards/who-does-new-visa-appointment-change-in-uk-apply-to/820573",
       "https://visas-fr.tlscontact.com/en-us/country/gb/vac/gbLON2fr/application-process",
       "https://visas-fr.tlscontact.com/en-us/country/gb/vac/gbEDI2fr/address-opening-hours",
-      "https://visas-fr.tlscontact.com/en-us/country/gb"
+      "https://visas-fr.tlscontact.com/en-us/country/gb",
+      "https://france-visas.gouv.fr/documents/d/france-visas/frais-de-visa-anglais",
+      "https://france-visas.gouv.fr/en/web/france-visas/faq",
+      "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32026D1733"
     ],
     "verified": true,
     "unverifiedFields": [
