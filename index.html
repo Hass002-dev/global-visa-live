@@ -768,9 +768,11 @@
     // homepage picker can never show a fee or appointment model that
     // disagrees with the Schengen pages themselves.
     var FLAGS = { GR: '\u{1F1EC}\u{1F1F7}', ES: '\u{1F1EA}\u{1F1F8}', BE: '\u{1F1E7}\u{1F1EA}', DE: '\u{1F1E9}\u{1F1EA}', FR: '\u{1F1EB}\u{1F1F7}' };
+    /* Whole pounds stay as they are (79); anything else always shows pence (75.70, not 75.7). */
+    function gbp(n) { return Number.isInteger(n) ? String(n) : n.toFixed(2); }
     function feeLine(c) {
-        if (c.feeEur) return 'EUR ' + c.feeEur + (c.feeGbp ? ' (approx GBP ' + c.feeGbp + ')' : '');
-        return c.feeGbp ? 'GBP ' + c.feeGbp : 'Not published';
+        if (c.feeEur) return 'EUR ' + c.feeEur + (c.feeGbp ? ' (approx GBP ' + gbp(c.feeGbp) + ')' : '');
+        return c.feeGbp ? 'GBP ' + gbp(c.feeGbp) : 'Not published';
     }
     function modelLine(c) {
         return c.appointmentModel === 'browsable' ? 'You choose your own slot' : 'Appointment allocated to you';
