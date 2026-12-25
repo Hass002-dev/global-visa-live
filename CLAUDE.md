@@ -121,7 +121,7 @@ Current blog posts in `blog/`:
 
 `real-flights.html` hosts two independent services separated by a gold divider:
 
-1. **Visa Flight Reservation** — anchor `#visa-flight`, all IDs prefixed `vf-`. Sends `service: 'Visa Flight Reservation'` in payload. After form submit, opens Stripe checkout in a new tab, then reveals the payment confirmation panel.
+1. **Visa Flight Reservation** — anchor `#visa-flight`, all IDs prefixed `vf-`. Sends `service: 'Visa Flight Reservation'` in payload. After form submit, it shows the payment panel. Stripe is never opened automatically: the "Complete Payment" button, behind the terms box, is the only way to pay.
 2. **Real Flight Reservation** — anchor `#real-flight`, all IDs prefixed `rf-`. Includes a free check-in checkbox (`rf-checkIn`); payload includes `checkInRequested`.
 
 Both POST to the same `FLIGHT_FORM_WEBHOOK_URL` Google Sheets webhook. Each form is wrapped in its own JS IIFE to prevent ID conflicts.
@@ -143,7 +143,7 @@ Every page loads `cookie-consent.js` from the root. Blog pages reference it as `
 
 | Path | Contents |
 |------|----------|
-| `assets/testimonials/` | Approval screenshots: `Approval 1 Emma.jpeg`, `Approval Hass.JPG`, `Approval Lass.JPG`, `Approval Lin.jpeg` |
+| `assets/testimonials/` | Approval screenshots: `Approval 1 Emma.jpeg`, `Approval Lin.jpeg` |
 
 Images in `assets/testimonials/` are referenced in `index.html` and `partnership.html` as `./assets/testimonials/Approval X`.
 
