@@ -9,3 +9,22 @@
     outline-offset: 2px;
   }
 }
+/* ── Top menu on tablets and laptops ─────────────────────────────────────────
+   Every menu item stays on one line. When the window is too narrow for the whole
+   menu, the short name "GV&J" and the short button words show (as on phones), and
+   the Home, FAQ and Partners links (class nav-extra) step aside. Those three are
+   still in the page footer, and the logo goes to the home page. */
+@media (min-width: 768px) {
+  #main-nav a, #main-nav button, #main-nav span { white-space: nowrap; }
+  #main-nav .md\:space-x-5 > :not([hidden]) ~ :not([hidden]) { margin-left: 1rem; margin-right: 0; }
+}
+@media (min-width: 1280px) and (max-width: 1535px) {
+  /* The full name, a little smaller, so it never touches the first link. */
+  #main-nav span.hidden.md\:block { font-size: 1.375rem; }
+}
+@media (min-width: 768px) and (max-width: 1279px) {
+  #main-nav span.hidden.md\:block,
+  #main-nav span.hidden.md\:inline { display: none; }
+  #main-nav span.md\:hidden { display: inline; }
+  #main-nav .nav-extra { display: none; }
+}
