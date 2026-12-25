@@ -189,7 +189,7 @@ console.log('Testing the homepage enquiry form in a real browser')
   check('a copy is saved in Firebase, in the enquiries collection', s.addDocCalls === 1 && s.firstAddDoc.collection === 'enquiries', JSON.stringify(s.firstAddDoc))
   check('the Firebase copy holds the enquiry text', s.firstAddDoc && s.firstAddDoc.data.message === 'How long does a visa take?' && s.firstAddDoc.data.email === 'test@example.com')
   check('the robot check is reset for next time', s.resetCalls >= 1)
-  check('the button is usable again', !s.buttonDisabled && s.buttonText === 'Send Enquiry to HQ', s.buttonText)
+  check('the button is usable again', !s.buttonDisabled && s.buttonText === 'Send message', s.buttonText)
   check('no error message popped up', dialogs.length === 0, JSON.stringify(dialogs))
 }
 

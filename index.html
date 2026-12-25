@@ -15,15 +15,15 @@
     <title>Global Visa & Journeys | Schengen Visa Strategy London</title>
 
     <!-- CHANGE 2: Updated meta description — sharper, more keyword-rich -->
-    <meta name="description" content="London's specialist Schengen visa consultancy for UK and African residents. Detailed document checks, appointment booking, cover letters, and full application management.">
+    <meta name="description" content="A Schengen and EU visa consultancy for UK and African residents. Detailed document checks, appointment booking, cover letters, and full application management.">
     <link rel="canonical" href="https://www.globalvisajourneys.com/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.globalvisajourneys.com/">
     <meta property="og:title" content="Global Visa & Journeys | Schengen Visa Strategy London">
-    <meta property="og:description" content="London's specialist Schengen visa consultancy for UK and African residents. Detailed document checks, appointment booking, cover letters, and full application management.">
+    <meta property="og:description" content="A Schengen and EU visa consultancy for UK and African residents. Detailed document checks, appointment booking, cover letters, and full application management.">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Global Visa & Journeys | Schengen Visa Strategy London">
-    <meta name="twitter:description" content="London's specialist Schengen visa consultancy for UK and African residents. Detailed document checks, appointment booking, cover letters, and full application management.">
+    <meta name="twitter:description" content="A Schengen and EU visa consultancy for UK and African residents. Detailed document checks, appointment booking, cover letters, and full application management.">
 
     <!-- FAVICON -->
     <link rel="icon" type="image/svg+xml" href="./favicon.svg">
@@ -459,6 +459,13 @@
             transition: color 0.2s;
         }
         #refusal-banner .banner-dismiss:hover { color: var(--text-primary); }
+        /* On phones the bar wraps onto 2-4 lines and would cover the top of the
+           headline, so the headline starts lower: below the menu (80px) plus the
+           tallest the bar gets. Closing the bar removes it, and the page falls
+           back to its normal spacing. */
+        @media (max-width: 767px) {
+            #refusal-banner + header.hero-bg { padding-top: 11rem; }
+        }
     </style>
 
 <script type="application/ld+json">
@@ -474,7 +481,7 @@
       "url": "https://www.globalvisajourneys.com",
       "logo": "https://www.globalvisajourneys.com/assets/images/logo.png",
       "image": "https://www.globalvisajourneys.com/assets/images/logo.png",
-      "description": "UK-based premium immigration consultancy specialising in Schengen and EU visa strategy for UK residents and West African professionals. Expert visa audits, document preparation and full application management.",
+      "description": "UK-based Schengen and EU visa consultancy for UK residents and West African professionals. Expert visa audits, document preparation and full application management.",
       "telephone": "+447511219482",
       "email": "office@globalvisajourneys.com",
       "foundingDate": "2026",
@@ -529,7 +536,7 @@
       "@id": "https://www.globalvisajourneys.com/#website",
       "url": "https://www.globalvisajourneys.com",
       "name": "Global Visa & Journeys",
-      "description": "Premium Schengen and EU visa consultancy for West African professionals and UK residents",
+      "description": "Schengen and EU visa consultancy for West African professionals and UK residents",
       "publisher": { "@id": "https://www.globalvisajourneys.com/#business" },
       "potentialAction": {
         "@type": "SearchAction",
@@ -545,7 +552,7 @@
       "@type": "Service",
       "@id": "https://www.globalvisajourneys.com/#quickscan",
       "name": "QuickScan Profile Audit",
-      "description": "A forensic review of your visa application documents against Schengen officer standards. Identifies every risk before you submit. Delivered within 48 hours.",
+      "description": "A careful review of your visa application documents against Schengen officer standards. Identifies every risk before you submit. Delivered within 48 hours.",
       "provider": { "@id": "https://www.globalvisajourneys.com/#business" },
       "serviceType": "Visa Document Audit",
       "offers": {
@@ -571,7 +578,7 @@
           "name": "What is a QuickScan Visa Audit?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The QuickScan is a forensic review of your visa application documents by our consultancy team. We check your bank statements, employment documents, travel itinerary and supporting evidence against Schengen officer standards and identify every risk before you submit. Results are delivered within 48 hours for £39.99."
+            "text": "The QuickScan is a careful review of your visa application documents by our consultancy team. We check your bank statements, employment documents, travel itinerary and supporting evidence against Schengen officer standards and identify every risk before you submit. Results are delivered within 48 hours for £39.99."
           }
         },
         {
@@ -587,7 +594,7 @@
           "name": "Why is Nigeria's Schengen visa refusal rate so high?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nigeria has one of the higher Schengen visa refusal rates among West African nationalities. The most common reasons are bank statement inconsistencies, insufficient proof of ties to home country, vague travel itineraries, and funds parking patterns. A professional visa audit before submission significantly improves approval chances."
+            "text": "Nigeria has one of the higher Schengen visa refusal rates among West African nationalities. The most common reasons are bank statement inconsistencies, insufficient proof of ties to home country, vague travel itineraries, and large deposits with no explanation."
           }
         },
         {
@@ -595,7 +602,7 @@
           "name": "How long does a Schengen visa application take?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Schengen visa applications are processed within 15 calendar days in most cases, though this can extend to 30 or 60 days in complex situations. We recommend applying at least 6-8 weeks before your travel date to allow time for document preparation and any resubmission if needed."
+            "text": "Schengen visa applications are processed within 15 calendar days in most cases, though this can take up to 45 days if the embassy needs more checks. We recommend applying at least 6-8 weeks before your travel date to allow time for document preparation and any resubmission if needed."
           }
         },
         {
@@ -694,7 +701,7 @@
         Visa refused? From £423 across three stages — start with the £99 Refusal Diagnosis —
         <a href="refusal.html" class="banner-link">Find out more →</a>
     </p>
-    <button type="button" class="banner-dismiss" onclick="document.getElementById('refusal-banner').style.display='none';" aria-label="Dismiss">&#x2715;</button>
+    <button type="button" class="banner-dismiss" onclick="document.getElementById('refusal-banner').remove();" aria-label="Dismiss">&#x2715;</button>
 </div>
 
 <!-- ══════════════════════════════════════════════════════════ -->
@@ -704,7 +711,7 @@
     <div class="max-w-4xl fade-in-up visible">
         <div class="inline-flex items-center gap-2 bg-[#0f1419]/80 backdrop-blur-sm border border-[#1e2730] rounded-full px-5 py-1.5 mb-8">
             <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
-            <span class="text-gold text-xs font-bold tracking-widest uppercase">Strategic Visa Consultancy · London</span>
+            <span class="text-gold text-xs font-bold tracking-widest uppercase">Schengen visa help · UK and West Africa</span>
         </div>
 
         <h1 class="text-5xl md:text-7xl font-black text-white mb-6 leading-[1.05]" style="font-family:'Cormorant Garamond',serif;">
@@ -721,7 +728,7 @@
                 Run Your Free Readiness Check
             </a>
             <a href="https://wa.me/447511219482" onclick="gtag('event','whatsapp_click',{'page_location':window.location.href,'page_title':document.title,'button_location':'hero_cta'})" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-[#25D366] text-white px-8 py-4 rounded-full font-bold text-sm hover:bg-[#128C7E] transition shadow-lg flex items-center justify-center gap-2">
-                <i class="fa-brands fa-whatsapp text-xl"></i> WhatsApp HQ Now
+                <i class="fa-brands fa-whatsapp text-xl"></i> Ask us on WhatsApp
             </a>
         </div>
 
@@ -731,7 +738,7 @@
                 <div class="absolute inset-0 bg-gradient-to-br from-[#c9a84c]/8 to-transparent opacity-0 group-hover:opacity-100 transition duration-400"></div>
                 <i class="fa-solid fa-passport text-4xl text-gold mb-4 block"></i>
                 <h3 class="text-xl font-bold text-white mb-2" style="font-family:'Cormorant Garamond',serif;">Applying from UK</h3>
-                <p class="text-sm text-[#7a8899] font-medium">Schengen Holidays &amp; Euro-Trips for UK Residents.</p>
+                <p class="text-sm text-[#7a8899] font-medium">Living in the UK without a British passport? Schengen packages from £175 a person.</p>
                 <span class="mt-4 inline-flex items-center gap-1 text-gold text-xs font-bold">View Packages <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
             </div>
             <div onclick="selectPath('africa')" class="cursor-pointer group relative bg-[#0f1419]/90 border border-[#1e2730] hover:border-gold p-6 rounded-2xl w-full md:w-1/2 transition-all duration-300 overflow-hidden">
@@ -833,7 +840,7 @@
     <div class="max-w-4xl mx-auto px-4 text-center fade-in-up">
         <span class="text-gold text-xs tracking-widest uppercase font-bold">Free · No Commitment</span>
         <h2 class="text-4xl font-bold text-white mt-2 mb-4" style="font-family:'Cormorant Garamond',serif;">Unsure If You Qualify?</h2>
-        <p class="text-[#7a8899] mb-10 text-lg font-medium">Check your eligibility in under 60 seconds before you pay. Both methods are completely free.</p>
+        <p class="text-[#7a8899] mb-10 text-lg font-medium">See if your money and bank statements meet the usual rules. Both methods are completely free.</p>
 
         <div class="flex flex-col md:flex-row justify-center gap-6">
             <div class="bg-[#0f1419] p-7 rounded-2xl border border-gold w-full md:w-1/2 shadow-lg shadow-gold/10">
@@ -851,7 +858,7 @@
                     <i class="fa-solid fa-user-tie text-xl text-[#38bdf8]"></i>
                 </div>
                 <h3 class="text-lg font-bold text-white mb-2" style="font-family:'Cormorant Garamond',serif;">Expert Assessment</h3>
-                <p class="text-[#7a8899] text-sm mb-5 font-medium">Complete our detailed form and our senior strategists will review your full profile within 24 hours.</p>
+                <p class="text-[#7a8899] text-sm mb-5 font-medium">Complete our detailed form and our team will review your full profile within 24 hours.</p>
                 <a href="calculator.html?type=manual" class="inline-flex items-center justify-center bg-[#38bdf8] text-[#080c10] hover:bg-[#0284c7] w-full px-6 py-3 rounded-full font-bold text-sm transition">
                     <i class="fa-solid fa-clipboard-list mr-2"></i> Fill Assessment Form
                 </a>
@@ -885,7 +892,7 @@
 
             <div class="text-center mb-12 fade-in-up">
                 <span class="text-gold font-bold tracking-widest uppercase text-xs border border-gold/40 px-4 py-1.5 rounded-full">London-Based · 48hr Turnaround</span>
-                <p class="text-[#7a8899] text-sm mt-4 font-medium">All UK packages start with a QuickScan Audit — because we never guess your readiness.</p>
+                <p class="text-[#7a8899] text-sm mt-4 font-medium">Every UK Schengen package includes the QuickScan check. Only want the check? Book QuickScan for £39.99.</p>
                 <p class="text-[#7a8899] text-sm mt-2 font-medium">Not sure when to start? Try our <a href="visa-timeline/" class="text-gold hover:underline">visa timeline planner</a>.</p>
             </div>
 
@@ -916,7 +923,7 @@
                             </p>
                             <div class="grid grid-cols-2 gap-x-6 gap-y-2 mb-6 text-sm text-[#adb8c4]">
                                 <span><i class="fa-solid fa-check text-green-400 mr-2"></i>Full Financial Statement Audit</span>
-                                <span><i class="fa-solid fa-check text-green-400 mr-2"></i>Fatal Flaws Report in 48hrs</span>
+                                <span><i class="fa-solid fa-check text-green-400 mr-2"></i>Written report in 48 hours: what is fine and what to fix</span>
                                 <span><i class="fa-solid fa-check text-green-400 mr-2"></i>Checking where your money came from</span>
                                 <span><i class="fa-solid fa-check text-green-400 mr-2"></i>Actionable Correction Plan</span>
                             </div>
@@ -943,7 +950,7 @@
                         </div>
                         <ul class="space-y-2.5 mb-8 text-sm text-[#adb8c4] flex-grow font-medium">
                             <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Popular Route</li>
-                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Appointment Slot Hunting</li>
+                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i>We watch the booking site and book your appointment</li>
                             <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Flight &amp; Hotel Reservations</li>
                             <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Custom Cover Letter</li>
                         </ul>
@@ -970,7 +977,7 @@
                         </div>
                         <ul class="space-y-2.5 mb-8 text-sm text-[#adb8c4] flex-grow font-medium">
                             <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Popular Route</li>
-                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Fast-Track Slot Hunting</li>
+                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i>We watch the booking site and book your appointment</li>
                             <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Hotel Reservation</li>
                             <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Custom Cover Letter</li>
                         </ul>
@@ -1045,7 +1052,7 @@
                         </div>
                         <ul class="space-y-2.5 mb-8 text-sm text-[#adb8c4] flex-grow font-medium">
                             <li><i class="fa-solid fa-check text-green-400 mr-2"></i>UK passport holders: visa-free</li>
-                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i>BRP holders: e-visa usually required</li>
+                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Not a British citizen? Tell us your passport and we'll check what you need.</li>
                             <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Full travel logistics package</li>
                             <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Flight &amp; hotel reservations</li>
                         </ul>
@@ -1090,7 +1097,7 @@
                         </p>
                         <ul class="space-y-2 mb-6 text-sm text-[#adb8c4] font-medium">
                             <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Full Financial Statement Audit</li>
-                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Fatal Flaws Report in 48hrs</li>
+                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Written report in 48 hours: what is fine and what to fix</li>
                             <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Checking where your money came from</li>
                             <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Actionable Correction Plan</li>
                         </ul>
@@ -1104,18 +1111,19 @@
                     <div class="card-image-header ken-burns-card">
                         <div class="kb-image" style="background-image:url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?q=80&w=800&auto=format&fit=crop');"></div>
                         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-                        <div class="absolute top-3 right-3 bg-[#7c3aed] text-white text-[10px] font-black px-3 py-1 rounded-full tracking-widest uppercase z-10">Elite</div>
+                        <div class="absolute top-3 right-3 bg-[#7c3aed] text-white text-[10px] font-black px-3 py-1 rounded-full tracking-widest uppercase z-10">Full Service</div>
                         <h3 class="absolute bottom-5 left-6 text-3xl font-black text-white drop-shadow-lg" style="font-family:'Cormorant Garamond',serif;">Full Access Schengen &amp; EU</h3>
                     </div>
                     <div class="p-7 flex flex-col flex-grow">
                         <div class="flex items-center justify-between mb-4">
-                            <span class="text-[#7a8899] text-xs uppercase tracking-widest font-bold">End-To-End · Elite</span>
+                            <span class="text-[#7a8899] text-xs uppercase tracking-widest font-bold">End-To-End</span>
                             <!-- CHANGE 12: From £450 anchor -->
                             <span class="font-black text-2xl text-white" style="font-family:'Cormorant Garamond',serif;">From £450</span>
                         </div>
                         <p class="text-[#adb8c4] mb-4 text-sm flex-grow leading-relaxed font-medium">
-                            Our full service for applicants who cannot risk a refusal. We build your entire case from the ground up — cover letters, travel documents, and full compliance for complex EU work, study, and Schengen applications.
+                            This includes your flight and hotel reservations, travel insurance and the visa centre's appointment fee. Applications from Africa need more documents and more checking, so they take us longer. The embassy visa fee is separate.
                         </p>
+                        <p class="text-[#7a8899] text-xs leading-relaxed mb-4">Some embassies, including Greece, need a fully paid flight ticket. If yours does, the ticket cost is extra.</p>
                         <ul class="space-y-2 mb-6 text-sm text-[#adb8c4] font-medium">
                             <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Full Case Built From Scratch</li>
                             <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Checking where your money came from</li>
@@ -1178,7 +1186,7 @@
                         </p>
                         <ul class="space-y-2 mb-6 text-sm text-[#adb8c4] font-medium">
                             <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Institution Partnership Network</li>
-                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i>CAS &amp; Visa Document Build</li>
+                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Documents for your EU student visa</li>
                             <li><i class="fa-solid fa-check text-green-400 mr-2"></i>End-to-End Study Support</li>
                         </ul>
                         <a href="student.html" class="w-full btn-gold py-3 rounded-xl text-sm text-center block">Learn More</a>
@@ -1199,11 +1207,11 @@
                             <span class="font-black text-2xl text-white" style="font-family:'Cormorant Garamond',serif;">From £647</span>
                         </div>
                         <p class="text-[#adb8c4] mb-4 text-sm flex-grow leading-relaxed font-medium">
-                            A clear, honest pathway to Europe for skilled tradespeople — electricians, mechanics, welders, and construction workers. We handle everything from skills verification to your work visa.
+                            We check your papers, improve your CV and prepare your visa application once you have a job offer. We do not find the job.
                         </p>
                         <ul class="space-y-2 mb-6 text-sm text-[#adb8c4] font-medium">
                             <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Type D Work Visa — Up to 1 Year</li>
-                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Agency Matching &amp; CV Rebuild</li>
+                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i>CV Rebuild</li>
                             <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Full Visa Application Build</li>
                         </ul>
                         <a href="work.html" class="w-full btn-gold py-3 rounded-xl text-sm text-center block">Find My Route</a>
@@ -1228,7 +1236,7 @@
                         <span class="text-white font-black text-lg ml-4 flex-shrink-0">£50</span>
                     </div>
                     <p class="text-[#7a8899] text-sm mb-5 flex-grow leading-relaxed font-medium">
-                        A real booking reference for flights and hotels that embassies accept as proof of travel — <strong class="text-white">without buying the actual ticket</strong>. Safe, valid, and accepted by Schengen embassies.
+                        A real flight booking reference without buying the ticket. Some embassies, including Greece, only accept a paid ticket, so ask us first.
                     </p>
                     <div class="bg-[#0f1419] border border-[#1e2730] rounded-lg p-3 mb-5 text-xs text-[#7a8899]">
                         <i class="fa-solid fa-circle-info text-blue-400 mr-1"></i> Reservation delivered within 24 hours via email.
@@ -1307,9 +1315,9 @@
                 <div class="w-14 h-14 rounded-xl bg-green-500/10 border border-green-500/30 flex items-center justify-center mb-6">
                     <i class="fa-solid fa-shield-halved text-2xl text-green-400"></i>
                 </div>
-                <h3 class="text-xl font-bold text-white mb-3" style="font-family:'Cormorant Garamond',serif;">We're Insured, So You're Protected</h3>
+                <h3 class="text-xl font-bold text-white mb-3" style="font-family:'Cormorant Garamond',serif;">Registered and insured</h3>
                 <p class="text-[#7a8899] text-sm leading-relaxed font-medium">
-                    Unlike freelance fixers, we carry full Professional Indemnity Insurance. You are working with a registered London consultancy — something risky middlemen simply cannot offer.
+                    We are a registered company (No. 16959031) with professional indemnity insurance.
                 </p>
             </div>
         </div>
@@ -1323,7 +1331,7 @@
 <section class="py-20 bg-[#080c10] border-y border-[#1e2730] overflow-hidden relative z-10">
     <div class="text-center mb-12 px-4">
         <span class="text-gold text-xs tracking-widest uppercase font-bold">Client Results</span>
-        <h2 class="text-4xl font-bold text-white mt-2" style="font-family:'Cormorant Garamond',serif;">Trusted by Clients Facing Complex Hurdles</h2>
+        <h2 class="text-4xl font-bold text-white mt-2" style="font-family:'Cormorant Garamond',serif;">What our clients say</h2>
         <!-- Google Reviews CTA — supports priority #3: 25 reviews by end 2026 -->
         <a href="https://maps.app.goo.gl/UhwxiwLLr4YR25gJ9" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-4 text-xs text-[#7a8899] hover:text-gold transition font-semibold">
             <i class="fa-brands fa-google text-[#7a8899]"></i> Leave us a Google Review — help others find our trusted service
@@ -1341,21 +1349,9 @@
             <p class="italic text-[#c9d1d9] text-lg md:text-xl mb-6 leading-relaxed">"Their free visa eligibility check is so amazing. I would highly recommend Global Visa and Journeys to you. Indeed a travel expert. 🎉💯"</p>
             <p class="font-bold text-white text-sm">Fanta F. &mdash; <span class="text-[#7a8899] font-normal">Banjul</span></p>
         </div>
-        <div class="mySlides">
-            <p class="text-gold text-2xl mb-5 tracking-widest">★★★★★</p>
-            <p class="italic text-[#c9d1d9] text-lg md:text-xl mb-6 leading-relaxed">"Great, reliable and fast service. Our application was completed within a few hours with no hassle 👌. Will definitely recommend Global Visa to all!"</p>
-            <p class="font-bold text-white text-sm">Isa. &mdash; <span class="text-[#7a8899] font-normal">London</span></p>
-        </div>
-        <div class="mySlides">
-            <p class="text-gold text-2xl mb-5 tracking-widest">★★★★★</p>
-            <p class="italic text-[#c9d1d9] text-lg md:text-xl mb-6 leading-relaxed">"GV&amp;J handled everything from the Schengen narrative to booking my flights. Flawless process, immediate approval. Highly recommend."</p>
-            <p class="font-bold text-white text-sm">James A. &mdash; <span class="text-[#7a8899] font-normal">Abuja</span></p>
-        </div>
         <div class="slide-dots mt-8">
             <div class="slide-dot active" onclick="goToSlide(1)"></div>
             <div class="slide-dot" onclick="goToSlide(2)"></div>
-            <div class="slide-dot" onclick="goToSlide(3)"></div>
-            <div class="slide-dot" onclick="goToSlide(4)"></div>
         </div>
     </div>
 </section>
@@ -1438,7 +1434,6 @@
                             <div class="flex gap-0.5 mb-3">
                                 <i class="fa-solid fa-star text-gold text-xs"></i><i class="fa-solid fa-star text-gold text-xs"></i><i class="fa-solid fa-star text-gold text-xs"></i><i class="fa-solid fa-star text-gold text-xs"></i><i class="fa-solid fa-star text-gold text-xs"></i>
                             </div>
-                            <p class="text-[#c9d1d9] text-sm leading-relaxed italic font-medium flex-grow mb-5">"GV&amp;J's expertise turned my visa application into a seamless experience. Their attention to detail and support made all the difference."</p>
                             <div class="border-t border-[#1e2730] pt-4 mt-auto">
                                 <p class="text-white text-sm font-bold">Linda B.</p>
                                 <p class="text-[#7a8899] text-xs font-medium mt-0.5">London, UK</p>
@@ -1456,7 +1451,6 @@
                             <div class="flex gap-0.5 mb-3">
                                 <i class="fa-solid fa-star text-gold text-xs"></i><i class="fa-solid fa-star text-gold text-xs"></i><i class="fa-solid fa-star text-gold text-xs"></i><i class="fa-solid fa-star text-gold text-xs"></i><i class="fa-solid fa-star text-gold text-xs"></i>
                             </div>
-                            <p class="text-[#c9d1d9] text-sm leading-relaxed italic font-medium flex-grow mb-5">"Smooth, professional service. They handled the appointment booking, cover letter, and travel logistics. I didn't have to chase a single thing."</p>
                             <div class="border-t border-[#1e2730] pt-4 mt-auto">
                                 <p class="text-white text-sm font-bold">Lass</p>
                                 <p class="text-[#7a8899] text-xs font-medium mt-0.5">London, UK</p>
@@ -1505,7 +1499,7 @@
                     <i class="fa-solid fa-chevron-down faq-icon"></i>
                 </button>
                 <div class="faq-answer">
-                    No — and any consultant who promises a guaranteed approval is misleading you. Visa decisions are made solely by the embassy or consulate. What we guarantee is a thoroughly prepared, professionally built application that gives you the strongest possible chance of approval. The final decision always rests with the government.
+                    No. The embassy decides, and nobody can promise a visa. We make sure your papers are complete, true and clear.
                 </div>
             </div>
 
@@ -1525,7 +1519,7 @@
                     <i class="fa-solid fa-chevron-down faq-icon"></i>
                 </button>
                 <div class="faq-answer">
-                    Appointment availability is controlled entirely by the embassy and third-party booking portals (VFS, BLS, TLScontact). Wait times can range from a few days to several weeks depending on the country and season. For VFS and BLS centres, we monitor portals continuously and switch to a different Schengen country if your first choice faces long delays. For TLScontact centres (such as France and Germany), appointments are allocated automatically once you are registered and queued, rather than chosen from available slots — we guide your registration and handle the TLScontact service fee on your behalf. We never guarantee a specific timeline, but we do guarantee relentless effort.
+                    Appointment availability is controlled entirely by the embassy and third-party booking portals (VFS, BLS, TLScontact). Wait times can range from a few days to several weeks depending on the country and season. For VFS and BLS centres, we watch the booking portals for you. For TLScontact centres (such as France and Germany), appointments are allocated automatically once you are registered and queued, rather than chosen from available slots — we guide your registration and handle the TLScontact service fee on your behalf. We can't promise a date. We won't change your country just because the wait is shorter. You must apply to the country where you will spend the most nights.
                 </div>
             </div>
 
@@ -1535,7 +1529,7 @@
                     <i class="fa-solid fa-chevron-down faq-icon"></i>
                 </button>
                 <div class="faq-answer">
-                    We are a registered travel and visa strategy consultancy (Companies House No. 16959031). Immigration Advice Authority (IAA) registration is required only for UK immigration advice — we deal exclusively with Schengen and EU visas, which fall outside the IAA's scope. We are not a law firm and do not provide legal representation, but we are fully insured with Professional Indemnity Insurance.
+                    We are a registered Schengen and EU visa consultancy (Companies House No. 16959031). Immigration Advice Authority (IAA) registration is required only for UK immigration advice — we deal exclusively with Schengen and EU visas, which fall outside the IAA's scope. We are not a law firm and do not provide legal representation, but we are fully insured with Professional Indemnity Insurance.
                 </div>
             </div>
 
@@ -1565,7 +1559,7 @@
                     <i class="fa-solid fa-chevron-down faq-icon"></i>
                 </button>
                 <div class="faq-answer">
-                    After payment, you receive a confirmation email with a secure Client Portal PIN. Upload your documents through our encrypted portal (256-bit SSL). Your files are stored on GDPR-compliant servers and used only for your application.
+                    After payment, you log in to our secure Client Portal with your email and password. Upload your documents through our encrypted portal (256-bit SSL). Your files are stored on GDPR-compliant servers and used only for your application.
                 </div>
             </div>
 
@@ -1581,7 +1575,7 @@
         <div class="text-center mb-10">
             <span class="text-gold text-xs tracking-widest uppercase font-bold">Get In Touch</span>
             <h2 class="text-4xl font-bold text-white mt-2 mb-3" style="font-family:'Cormorant Garamond',serif;">Still Have Questions?</h2>
-            <p class="text-[#7a8899] text-sm font-medium">Drop us a message directly to our London HQ. We aim to respond within 24 hours.</p>
+            <p class="text-[#7a8899] text-sm font-medium">Send us a message. We aim to reply within 24 hours.</p>
         </div>
         <form id="enquiry-form" class="bg-[#0f1419] p-8 rounded-2xl border border-[#1e2730] shadow-2xl flex flex-col gap-5">
             <div class="grid md:grid-cols-2 gap-5">
@@ -1599,7 +1593,7 @@
                  It sits above the button so it pushes the button down when it expands. -->
             <div class="cf-turnstile" data-sitekey="0x4AAAAAAF4K4G1_cQYmZmmd" data-theme="dark"></div>
             <p id="enq-turnstile-error" class="hidden text-red-400 text-xs font-medium">Please complete the verification check above before sending.</p>
-            <button type="submit" id="enq-btn" class="btn-gold py-4 rounded-lg text-sm font-bold mt-1">Send Enquiry to HQ</button>
+            <button type="submit" id="enq-btn" class="btn-gold py-4 rounded-lg text-sm font-bold mt-1">Send message</button>
             <p id="enq-success" class="hidden text-green-400 text-center font-bold text-sm"><i class="fa-solid fa-circle-check mr-2"></i>Message sent! We'll contact you within 24 hours.</p>
         </form>
     </div>
@@ -1688,7 +1682,7 @@
 
             <div class="col-span-1 md:col-span-3 lg:col-span-2">
                 <span class="text-white text-2xl font-black" style="font-family:'Cormorant Garamond',serif;">GLOBAL VISA <span class="text-gold">&amp;</span> JOURNEYS</span>
-                <p class="mt-4 text-sm leading-relaxed max-w-sm font-medium">A specialist travel consultancy that helps clients navigate visa rules and travel arrangements — honestly and thoroughly. Registered in England &amp; Wales.</p>
+                <p class="mt-4 text-sm leading-relaxed max-w-sm font-medium">A Schengen and EU visa consultancy that helps clients navigate visa rules and travel arrangements — honestly and thoroughly. Registered in England &amp; Wales.</p>
                 <div class="mt-6 flex gap-3 flex-wrap">
                     <a href="https://facebook.com/globalvisajourneys" target="_blank" rel="noopener noreferrer" class="text-[#7a8899] hover:text-gold transition w-9 h-9 rounded-full border border-[#1e2730] flex items-center justify-center hover:border-gold">
                         <i class="fa-brands fa-facebook text-sm"></i>
@@ -1758,7 +1752,7 @@
 
             <div>
                 <h4 class="text-white font-bold mb-5 text-sm tracking-wider uppercase">Compliance Alerts</h4>
-                <p class="text-xs mb-4 leading-relaxed font-medium">Don't let a lump sum error ban you. Join our alert list for visa rule updates.</p>
+                <p class="text-xs mb-4 leading-relaxed font-medium">Get visa rule changes by email.</p>
                 <div class="flex flex-col gap-2">
                     <input id="newsletter-email" type="email" placeholder="Email Address" class="bg-[#0f1419] border border-[#1e2730] text-white px-3 py-2.5 rounded-lg text-sm focus:outline-none focus:border-gold transition placeholder:text-[#4a5568] font-medium">
                     <button id="newsletter-btn" type="button" class="btn-gold px-4 py-2.5 rounded-lg text-xs text-[#080c10]">Subscribe</button>
@@ -1777,7 +1771,7 @@
 
     <div class="max-w-7xl mx-auto px-4 py-8 text-center text-xs">
         <p class="text-[#4a5568] font-medium">&copy; 2026 Global Visa &amp; Journeys Ltd. Registered in England &amp; Wales (No: 16959031).</p>
-        <p class="mt-2 text-[#2d3748]">Global Visa &amp; Journeys Ltd is a travel consultancy, not a Tour Operator. We do not sell flight-inclusive packages and are not ATOL holders.</p>
+        <p class="mt-2 text-[#2d3748]">Global Visa &amp; Journeys Ltd is a Schengen and EU visa consultancy, not a Tour Operator. We do not sell flight-inclusive packages and are not ATOL holders.</p>
     </div>
 </footer>
 
@@ -1811,16 +1805,15 @@
             <p class="mb-6 leading-relaxed">This document outlines the professional services, limitations, and terms provided by Global Visa &amp; Journeys Ltd (the Consultant) to clients concerning Schengen and EU Visa Applications.</p>
             <h4 class="text-white font-bold mb-3">1. Scope of Engagement</h4>
             <ul class="space-y-3 mb-6 pl-1">
-                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-gold mt-1 text-xs"></i><span><strong class="text-[#c9d1d9]">Forensic Document Audit:</strong> Review of financial statements and supporting documents against Schengen visa officer standards.</span></li>
-                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-gold mt-1 text-xs"></i><span><strong class="text-[#c9d1d9]">Strategic Narrative Construction:</strong> Drafting expert cover letters and addressing high-risk factors (e.g. lump sums, previous refusals).</span></li>
+                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-gold mt-1 text-xs"></i><span><strong class="text-[#c9d1d9]">Document Audit:</strong> Review of financial statements and supporting documents against Schengen visa officer standards.</span></li>
+                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-gold mt-1 text-xs"></i><span><strong class="text-[#c9d1d9]">Cover letter:</strong> we write it using your true details.</span></li>
                 <li class="flex items-start gap-2"><i class="fa-solid fa-check text-gold mt-1 text-xs"></i><span><strong class="text-[#c9d1d9]">Application Management:</strong> Guided completion and submission of the official Visa Application Form.</span></li>
             </ul>
             <div class="bg-[#0f1419] border-l-4 border-gold p-4 mb-6 rounded-r-lg">
                 <h4 class="text-gold font-bold mb-2 text-sm">2. Appointment Booking &amp; Portal Limitations</h4>
-                <p class="text-[#c9d1d9] mb-3 text-sm">We aggressively monitor VFS Global and BLS International portals to secure appointments. For TLScontact centres (such as France and Germany), appointments are allocated automatically by the visa centre once you are registered and queued — we guide your registration and pay the TLScontact service fee on your behalf, but we do not choose, book, or expedite the appointment itself. We do <strong>not</strong> own or control these government or visa-centre systems.</p>
+                <p class="text-[#c9d1d9] mb-3 text-sm">We watch the VFS Global and BLS International booking sites and book your appointment when one is free. For TLScontact centres (such as France and Germany), appointments are allocated automatically by the visa centre once you are registered and queued — we guide your registration and pay the TLScontact service fee on your behalf, but we do not choose, book, or expedite the appointment itself. We do <strong>not</strong> own or control these government or visa-centre systems.</p>
                 <ul class="space-y-2 text-sm">
                     <li><i class="fa-solid fa-xmark text-red-400 mr-2"></i>We do <strong>NOT</strong> guarantee a specific appointment timeline.</li>
-                    <li><i class="fa-solid fa-check text-green-400 mr-2"></i>We <strong>DO</strong> guarantee continuous effort and strategic pivots.</li>
                 </ul>
             </div>
             <h4 class="text-white font-bold mb-3">3. Exclusions</h4>
@@ -1954,7 +1947,7 @@
                 return;
             }
 
-            enqBtn.textContent = "Sending to HQ...";
+            enqBtn.textContent = "Sending...";
             enqBtn.disabled = true;
             try {
                 // 1. The enquiry goes to our Google script. That is what puts it in the sheet.
@@ -1996,7 +1989,7 @@
                 console.error('[GVJ] Enquiry could not be sent:', err);
                 alert("Error sending. Please WhatsApp us directly.");
             } finally {
-                enqBtn.textContent = "Send Enquiry to HQ";
+                enqBtn.textContent = "Send message";
                 enqBtn.disabled = false;
                 // Each robot-check answer works only once, so ask for a fresh one.
                 if (window.turnstile) window.turnstile.reset();
