@@ -152,46 +152,89 @@ service cloud.firestore {
         && data.source == 'manual_assessment';
     }
 
-    // Enquiries — anyone can submit, admin can read all.
-    // request.app != null requires App Check — see index.html.
+    // Enquiries: the homepage contact form keeps a copy here (the enquiry itself goes to the
+    // Google sheet first). Exactly the five fields the form sends, with the same length limits
+    // as the sheet script. Anyone can submit, admin can read all.
+    // request.app != null requires App Check, which is not switched on in the live rules yet.
     match /enquiries/{docId} {
-      allow create: if request.app != null
-        && request.resource.data.keys().hasAny(['email', 'name', 'message'])
-        && request.resource.data.email is string
-        && request.resource.data.email.size() > 5
-        && request.resource.data.email.size() < 256
-        && request.resource.data.size() < 20;
+      allow create: if request.app != null && isEnquiry(request.resource.data);
       allow read: if request.auth != null
         && request.auth.token.email == "office@globalvisajourneys.com";
     }
 
-    // Newsletter — anyone can subscribe, admin can read all.
-    // No page in this repo writes here directly via the client SDK (the
-    // subscribe forms POST to the gvj-mailchimp Worker instead); the
-    // App Check requirement below only matters if something starts
-    // writing here directly from the browser.
+    function isEnquiry(data) {
+      return data.keys().hasAll(['name', 'email', 'phone', 'message', 'timestamp'])
+        && data.keys().hasOnly(['name', 'email', 'phone', 'message', 'timestamp'])
+        && textUpTo(data, 'name', 200)
+        && data.email is string && data.email.size() > 5 && data.email.size() < 256
+        && textUpTo(data, 'phone', 40)
+        && textUpTo(data, 'message', 2000)
+        && data.timestamp is timestamp;
+    }
+
+    // Newsletter: closed. The newsletter boxes send to the Mailchimp Worker and no page writes
+    // here. Admin can still read anything saved before.
     match /newsletter_subs/{docId} {
-      allow create: if request.app != null
-        && request.resource.data.keys().hasAll(['email'])
-        && request.resource.data.email is string
-        && request.resource.data.email.size() > 5
-        && request.resource.data.email.size() < 256
-        && request.resource.data.size() <= 3;
+      allow create: if false;
       allow read: if request.auth != null
         && request.auth.token.email == "office@globalvisajourneys.com";
     }
 
-    // Quiz leads (student + work quizzes) — anyone can submit, admin can read all.
-    // request.app != null requires App Check — see student.html / work.html.
+    // Quiz leads (student and work quizzes). This copy is the only place a quiz lead is saved,
+    // so the rule matches exactly what the two pages send. Anyone can submit, admin can read all.
+    // request.app != null requires App Check, which is not switched on in the live rules yet.
     match /quiz_leads/{docId} {
-      allow create: if request.app != null
-        && request.resource.data.keys().hasAny(['email', 'quizType'])
-        && request.resource.data.email is string
-        && request.resource.data.email.size() > 5
-        && request.resource.data.email.size() < 256
-        && request.resource.data.size() < 20;
+      allow create: if request.app != null && isQuizLead(request.resource.data);
       allow read: if request.auth != null
         && request.auth.token.email == "office@globalvisajourneys.com";
+    }
+
+    function isQuizLead(data) {
+      return data.keys().hasAll(['quizType', 'email', 'answers', 'result', 'page', 'timestamp', 'source'])
+        && data.keys().hasOnly(['quizType', 'email', 'answers', 'result', 'page', 'timestamp', 'source'])
+        && data.quizType in ['student', 'work']
+        && data.page == data.quizType + '.html'
+        && data.source == 'quiz_lead'
+        && data.email is string && data.email.size() > 5 && data.email.size() < 256
+        && textUpTo(data, 'timestamp', 40)
+        && quizAnswersOk(data.answers)
+        && quizResultOk(data.result);
+    }
+
+    // One quiz answer: absent, or a short choice such as "under10" or "ielts_high".
+    function choiceOk(answers, question) {
+      return !(question in answers)
+        || (answers[question] is string && answers[question].size() <= 30);
+    }
+
+    // The student quiz asks budget, english, grades and subject; the work quiz asks english,
+    // funds, quals, timeline and trade.
+    function quizAnswersOk(answers) {
+      return answers is map
+        && answers.keys().hasOnly(['budget', 'english', 'grades', 'subject', 'funds', 'quals', 'timeline', 'trade'])
+        && choiceOk(answers, 'budget') && choiceOk(answers, 'english') && choiceOk(answers, 'grades')
+        && choiceOk(answers, 'subject') && choiceOk(answers, 'funds') && choiceOk(answers, 'quals')
+        && choiceOk(answers, 'timeline') && choiceOk(answers, 'trade');
+    }
+
+    // One university line, such as "University of Pecs (Hungary)", when the list is that long.
+    function universityOk(list, i) {
+      return list.size() <= i || (list[i] is string && list[i].size() <= 100);
+    }
+
+    // The student quiz sends an intro, a cost line and 3 universities; the work quiz sends only
+    // its outcome. It is empty if no result was shown yet.
+    function quizResultOk(result) {
+      return result is map
+        && result.keys().hasOnly(['intro', 'cost', 'universities', 'outcome'])
+        && (!('intro' in result) || (result.intro is string && result.intro.size() <= 400))
+        && (!('cost' in result) || (result.cost is string && result.cost.size() <= 200))
+        && (!('outcome' in result) || result.outcome in ['ready', 'rpl', 'explore'])
+        && (!('universities' in result)
+            || (result.universities is list && result.universities.size() <= 5
+                && universityOk(result.universities, 0) && universityOk(result.universities, 1)
+                && universityOk(result.universities, 2) && universityOk(result.universities, 3)
+                && universityOk(result.universities, 4)));
     }
 
     // Blog posts — published posts readable by everyone
@@ -203,7 +246,13 @@ service cloud.firestore {
                    && request.auth.token.email == "office@globalvisajourneys.com";
       // The blog tool's own account may add a new, not-yet-live post. It cannot
       // read drafts, change or delete anything, or reach any other collection.
-      allow create: if isBlogBot() && isNewBotPost(request.resource.data);
+      // Only an automatic 20-letter ID is allowed: the admin page shows post IDs in its
+      // buttons, so an ID chosen by hand must never be able to carry code.
+      // (request.resource.id is the new post's ID. It is also set when the database picks
+      // the ID itself, which is how the blog Worker saves.)
+      allow create: if isBlogBot()
+        && request.resource.id.matches('[A-Za-z0-9]{20}')
+        && isNewBotPost(request.resource.data);
     }
 
     function isBlogBot() {

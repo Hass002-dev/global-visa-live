@@ -27,7 +27,8 @@ const TESTS = [
   { name: 'C13 homepage enquiry form (page checks)',            file: 'tests/static/enquiry-form-test.js', emulator: false },
   { name: 'C13 homepage enquiry form in a real browser',      file: 'tests/browser/enquiry-form-test.mjs', emulator: false },
   { name: 'Calculator and assessment form in a real browser', file: 'tests/browser/calculator-test.mjs', emulator: false },
-  { name: 'Form rules (assessments, enquiries, newsletter)',  file: 'tests/rules/form-rules-test.mjs', emulator: true },
+  { name: 'Form rules (assessments, enquiries, quizzes, newsletter, blog robot)', file: 'tests/rules/form-rules-test.mjs', emulator: true },
+  { name: 'Real forms, blog listing and admin blog table with the live rules', file: 'tests/browser/forms-blog-rules-test.mjs', emulator: true },
   { name: 'C7  "keep me signed in" in a real browser',         file: 'tests/browser/signin-memory-test.mjs', emulator: true },
   { name: 'B5  client file uploads and downloads in a browser', file: 'tests/browser/uploads-test.mjs', emulator: true },
 ]

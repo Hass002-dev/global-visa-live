@@ -1811,12 +1811,14 @@
 
                 // 2. A copy is kept in Firebase for our records. If only this step fails the
                 //    enquiry has still reached us, so the visitor is not told it failed.
+                //    It is trimmed to the same lengths as the sheet, so the database rules accept it.
+                const field = (id, maxLength) => document.getElementById(id).value.trim().slice(0, maxLength);
                 try {
                     await addDoc(collection(db, "enquiries"), {
-                        name: document.getElementById('enq-name').value,
-                        email: document.getElementById('enq-email').value,
-                        phone: document.getElementById('enq-phone').value,
-                        message: document.getElementById('enq-message').value,
+                        name: field('enq-name', 200),
+                        email: field('enq-email', 254),
+                        phone: field('enq-phone', 40),
+                        message: field('enq-message', 2000),
                         timestamp: new Date()
                     });
                 } catch (copyError) {

@@ -1124,19 +1124,35 @@ function renderBlogTable() {
             <td class="text-[#7a8899] text-xs hidden lg:table-cell">${date ? formatDate(date) : '—'}</td>
             <td>
                 <div class="flex gap-1.5 flex-wrap">
-                    <button class="btn-blue btn-sm rounded-lg text-xs" onclick="editPost('${p.id}')" title="Edit"><i class="fa-solid fa-pen text-xs"></i></button>
-                    <button class="btn-sm rounded-lg text-xs" style="background:${p.status==='published'?'rgba(234,179,8,0.15)':'rgba(34,197,94,0.15)'}; color:${p.status==='published'?'#facc15':'#4ade80'}; border:1px solid ${p.status==='published'?'rgba(234,179,8,0.3)':'rgba(34,197,94,0.3)'}; padding:6px 10px;" onclick="togglePublish('${p.id}')" title="${p.status==='published'?'Unpublish':'Publish'}">
+                    <button class="btn-blue btn-sm rounded-lg text-xs" data-post-action="edit" data-post-id="${escHtml(p.id)}" title="Edit"><i class="fa-solid fa-pen text-xs"></i></button>
+                    <button class="btn-sm rounded-lg text-xs" style="background:${p.status==='published'?'rgba(234,179,8,0.15)':'rgba(34,197,94,0.15)'}; color:${p.status==='published'?'#facc15':'#4ade80'}; border:1px solid ${p.status==='published'?'rgba(234,179,8,0.3)':'rgba(34,197,94,0.3)'}; padding:6px 10px;" data-post-action="publish" data-post-id="${escHtml(p.id)}" title="${p.status==='published'?'Unpublish':'Publish'}">
                         <i class="fa-solid ${p.status==='published'?'fa-eye-slash':'fa-eye'} text-xs"></i>
                     </button>
-                    <button class="btn-sm rounded-lg text-xs" style="background:${p.live?'rgba(234,179,8,0.15)':'rgba(34,197,94,0.15)'}; color:${p.live?'#facc15':'#4ade80'}; border:1px solid ${p.live?'rgba(234,179,8,0.3)':'rgba(34,197,94,0.3)'}; padding:6px 10px;" onclick="toggleLive('${p.id}')" title="${p.live?'Hide from listing':'Go live'}">
+                    <button class="btn-sm rounded-lg text-xs" style="background:${p.live?'rgba(234,179,8,0.15)':'rgba(34,197,94,0.15)'}; color:${p.live?'#facc15':'#4ade80'}; border:1px solid ${p.live?'rgba(234,179,8,0.3)':'rgba(34,197,94,0.3)'}; padding:6px 10px;" data-post-action="live" data-post-id="${escHtml(p.id)}" title="${p.live?'Hide from listing':'Go live'}">
                         <i class="fa-solid ${p.live?'fa-toggle-on':'fa-bolt'} text-xs"></i>
                     </button>
-                    <button class="btn-sm rounded-lg text-xs" style="background:rgba(239,68,68,0.12); color:#f87171; border:1px solid rgba(239,68,68,0.3); padding:6px 10px;" onclick="deletePost('${p.id}','${escHtml(p.title||'').replace(/'/g,'')}')" title="Delete"><i class="fa-solid fa-trash text-xs"></i></button>
+                    <button class="btn-sm rounded-lg text-xs" style="background:rgba(239,68,68,0.12); color:#f87171; border:1px solid rgba(239,68,68,0.3); padding:6px 10px;" data-post-action="delete" data-post-id="${escHtml(p.id)}" title="Delete"><i class="fa-solid fa-trash text-xs"></i></button>
                 </div>
             </td>
         </tr>`;
     }).join('');
 }
+
+/* The post buttons carry the post ID as data (data-post-id), never inside onclick="..." code.
+   One listener handles them, so a post ID or title can never be run as code. */
+document.getElementById('blog-tbody').addEventListener('click', (event) => {
+    const button = event.target.closest('button[data-post-action]');
+    if (!button) return;
+    const id = button.dataset.postId;
+    const action = button.dataset.postAction;
+    if (action === 'edit') editPost(id);
+    else if (action === 'publish') togglePublish(id);
+    else if (action === 'live') toggleLive(id);
+    else if (action === 'delete') {
+        const post = allBlogPosts.find((p) => p.id === id);
+        deletePost(id, post ? (post.title || 'Untitled') : 'this post');
+    }
+});
 
 /* ── AUTO-SLUG FROM TITLE ── */
 window.autoSlug = () => {
