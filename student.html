@@ -861,7 +861,7 @@
                     <button id="newsletter-btn" type="button" class="btn-gold px-4 py-2.5 rounded-lg text-xs text-[#080c10]">Subscribe</button>
                     <p id="newsletter-success" class="hidden text-green-400 text-xs font-bold"><i class="fa-solid fa-circle-check mr-1"></i> Almost done! Check your inbox and click the confirm button.</p>
                 </div>
-                <div class="mt-8 flex gap-4 text-xs font-semibold">
+                <div class="mt-8 flex flex-wrap gap-4 gap-y-2 text-xs font-semibold">
                     <button type="button" onclick="openLegalModal('scopeModal')" class="hover:text-gold transition border-r border-[#1e2730] pr-4">Engagement Letter</button>
                     <button type="button" onclick="openLegalModal('termsModal')" class="hover:text-gold transition">Terms &amp; Conditions</button>
                 </div>
@@ -1150,6 +1150,8 @@
     function initCarousel(id) {
         var slidesEl = document.getElementById('slides-' + id);
         var dotsEl = document.getElementById('dots-' + id);
+        /* A slider that is not on the page is skipped, so it cannot stop the others starting. */
+        if (!slidesEl || !dotsEl) return;
         var count = slidesEl.children.length;
         carousels[id] = { index: 0, count: count, timer: null };
 
@@ -1189,7 +1191,6 @@
         }, 4000);
     }
 
-    initCarousel('uk');
     initCarousel('eu');
     initCarousel('life');
 </script>
