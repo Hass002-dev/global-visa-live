@@ -34,9 +34,6 @@
     <!-- FONTS: Cormorant Garamond (luxury display) + DM Sans (refined body) -->
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- HERO IMAGE PRELOAD — fetch before CSS is parsed to cut LCP -->
-    <link rel="preload" as="image" href="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=800&auto=format&fit=crop" media="(max-width: 767px)">
-    <link rel="preload" as="image" href="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=1920&auto=format&fit=crop" media="(min-width: 768px)">
 
     <!-- FONT AWESOME — async to avoid render-blocking -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous" media="print" onload="this.media='all'">
@@ -98,24 +95,6 @@
             pointer-events: none;
             z-index: 0;
             opacity: 0.4;
-        }
-
-        /* ── HERO ── */
-        .hero-bg {
-            background-image:
-                linear-gradient(to bottom, rgba(8,12,16,0.97) 0%, rgba(8,12,16,0.75) 50%, rgba(8,12,16,0.97) 100%),
-                url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=800&auto=format&fit=crop');
-            background-size: cover;
-            background-position: center;
-            background-attachment: scroll;
-        }
-        @media (min-width: 768px) {
-            .hero-bg {
-                background-image:
-                    linear-gradient(to bottom, rgba(8,12,16,0.97) 0%, rgba(8,12,16,0.75) 50%, rgba(8,12,16,0.97) 100%),
-                    url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=1920&auto=format&fit=crop');
-                background-attachment: fixed;
-            }
         }
 
         /* ── BUTTONS ── */
@@ -199,22 +178,6 @@
             transition: opacity 0.7s ease-out, transform 0.7s ease-out;
         }
         .fade-in-up.visible { opacity: 1; transform: translateY(0); }
-
-        /* ── TOGGLE TABS ── */
-        .toggle-btn {
-            cursor: pointer;
-            transition: all 0.3s;
-            opacity: 0.75;
-            color: #c5cdd6;
-            padding-bottom: 12px;
-            border-bottom: 2px solid transparent;
-            font-family: 'Cormorant Garamond', serif;
-        }
-        .toggle-btn.active {
-            opacity: 1;
-            border-bottom: 2px solid var(--brand-gold);
-            color: var(--brand-gold);
-        }
 
         /* ── WHATSAPP FLOAT ── */
         @keyframes ringShake {
@@ -418,54 +381,114 @@
             display: block;
         }
 
-        /* ── REFUSAL ALERT BANNER ── */
+
+        /* ================= APPROVED HOME PAGE DESIGN (Dec 2026) =================
+         * Colours, text sizes and button effects from the approved phone design.
+         * Every class starts with "hp-". On a computer the order stays the same and
+         * the packages sit side by side.
+         */
+        .hp-wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        @media (min-width: 768px) { .hp-wrap { padding: 0 32px; } }
+
+        /* Buttons: gold, gold outline, and dark (on the light section). */
+        .hp-btn, .hp-btn-line, .hp-btn-dark, .hp-toggle, .hp-card {
+            transition: background-color .2s, color .2s, border-color .2s, box-shadow .2s, transform .2s;
+        }
+        .hp-btn, .hp-btn-line, .hp-btn-dark {
+            display: flex; align-items: center; justify-content: center; text-align: center; border-radius: 10px;
+            padding: 0 22px; text-decoration: none; font-family: 'DM Sans', sans-serif; cursor: pointer;
+        }
+        .hp-btn { min-height: 58px; background: var(--brand-gold); color: #080c10; font-weight: 700; font-size: 17px; }
+        .hp-btn-line { min-height: 52px; border: 2px solid var(--brand-gold); color: var(--brand-gold-light); font-weight: 700; font-size: 16px; background: transparent; }
+        .hp-hero .hp-btn-line { min-height: 54px; font-weight: 600; }
+        .hp-btn-dark { min-height: 56px; background: #080c10; color: #f3dc9c; font-weight: 700; font-size: 17px; }
+        @media (hover: hover) {
+            .hp-btn:hover { background: var(--brand-gold-light); color: #080c10; box-shadow: 0 8px 25px rgba(201,168,76,.35); transform: translateY(-2px); }
+            .hp-btn-line:hover, .hp-btn-dark:hover { background: var(--brand-gold); color: #080c10; transform: translateY(-2px); }
+            .hp-card:hover { border-color: var(--brand-gold); }
+            .hp-toggle:hover { border-color: var(--brand-gold-light); }
+        }
+        .hp-btn:active, .hp-btn-dark:active { background: #f3dc9c; color: #080c10; transform: scale(.98); }
+        .hp-btn-line:active { background: var(--brand-gold); color: #080c10; transform: scale(.98); }
+        .hp-btn:focus-visible, .hp-btn-line:focus-visible, .hp-btn-dark:focus-visible, .hp-toggle:focus-visible,
+        #refusal-banner:focus-visible, .hp-packages a:focus-visible { outline: 3px solid #ffffff; outline-offset: 2px; }
+        @media (prefers-reduced-motion: reduce) {
+            .hp-btn, .hp-btn-line, .hp-btn-dark, .hp-toggle, .hp-card { transition: none; }
+            .hp-btn:hover, .hp-btn-line:hover, .hp-btn-dark:hover, .hp-btn:active, .hp-btn-line:active, .hp-btn-dark:active { transform: none; }
+        }
+
+        /* The menu stays pinned to the top of the screen. */
+        #main-nav { top: 0; }
+
+        /* Refusal link bar, under the menu. */
         #refusal-banner {
-            position: fixed;
-            top: 80px;
-            left: 0;
-            right: 0;
-            z-index: 49;
-            background: #0a0f14;
-            border-left: 4px solid var(--brand-gold);
-            border-bottom: 1px solid var(--border-surface);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 10px 20px;
-            gap: 12px;
+            display: block; margin-top: 80px; padding: 12px 20px; background: #2a2413; color: #f3dc9c;
+            font-size: 14px; font-weight: 600; text-align: center; text-decoration: none; position: relative; z-index: 10;
         }
-        #refusal-banner p {
-            margin: 0;
-            font-size: 0.8rem;
-            color: #adb8c4;
-            font-weight: 500;
-            line-height: 1.4;
+        #refusal-banner:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+        /* Hero */
+        .hp-hero { background: #080c10; }
+        .hp-hero-inner { padding-top: 36px; padding-bottom: 40px; display: flex; flex-direction: column; gap: 16px; max-width: 860px; }
+        @media (min-width: 768px) { .hp-hero-inner { padding-top: 64px; padding-bottom: 72px; } }
+        .hp-eyebrow { margin: 0; font-size: 15px; font-weight: 600; color: var(--brand-gold-light); }
+        .hp-h1 { margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 46px; line-height: 1.02; color: var(--text-primary); }
+        @media (min-width: 768px) { .hp-h1 { font-size: 68px; } }
+        .hp-hero-text { margin: 0; font-size: 17px; line-height: 1.5; color: #cbd4dd; max-width: 640px; }
+        .hp-hero-btns { display: flex; flex-direction: column; gap: 10px; padding-top: 4px; }
+        @media (min-width: 640px) { .hp-hero-btns { flex-direction: row; } .hp-hero-btns a { min-width: 280px; } }
+
+        /* Where do I apply? (light section) */
+        .hp-apply { background: #eef2f7; color: #080c10; }
+        .hp-apply-inner { padding-top: 32px; padding-bottom: 32px; display: flex; flex-direction: column; gap: 14px; }
+        .hp-apply-text { display: flex; flex-direction: column; gap: 14px; }
+        .hp-apply p { margin: 0; color: #2f3a46; font-size: 16px; line-height: 1.5; }
+        .hp-apply .hp-h2 { color: #080c10; }
+        /* "Coming soon" label and the plain link to the UK guides, until the checker opens. */
+        .hp-apply p.hp-soon { align-self: flex-start; padding: 4px 12px; border-radius: 999px; background: #080c10; color: #f3dc9c; font-size: 14px; font-weight: 700; }
+        .hp-apply-link { color: #080c10; font-size: 17px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
+        .hp-apply-link:hover { color: #6b5420; }
+        .hp-apply-link:focus-visible { outline: 2px solid #080c10; outline-offset: 3px; border-radius: 4px; }
+        @media (min-width: 768px) {
+            .hp-apply-inner { flex-direction: row; align-items: center; justify-content: space-between; gap: 32px; padding-top: 40px; padding-bottom: 40px; }
+            .hp-apply .hp-btn-dark { flex-shrink: 0; min-width: 280px; }
         }
-        #refusal-banner .banner-link {
-            color: var(--brand-gold);
-            font-weight: 700;
-            text-decoration: none;
+        .hp-h2 { margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 34px; line-height: 1.1; color: var(--text-primary); }
+
+        /* Packages */
+        .hp-packages { background: #080c10; padding: 36px 0 56px; }
+        .hp-packages .hp-wrap > * + * { margin-top: 16px; }
+        .hp-toggle-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 520px; }
+        .hp-toggle {
+            min-height: 52px; border-radius: 10px; font: 600 16px 'DM Sans', sans-serif; cursor: pointer;
+            background: #131920; color: var(--text-primary); border: 2px solid #3a4654;
         }
-        #refusal-banner .banner-link:hover { text-decoration: underline; }
-        #refusal-banner .banner-dismiss {
-            background: none;
-            border: none;
-            cursor: pointer;
-            color: var(--text-secondary);
-            font-size: 1.1rem;
-            line-height: 1;
-            padding: 0 4px;
-            flex-shrink: 0;
-            transition: color 0.2s;
-        }
-        #refusal-banner .banner-dismiss:hover { color: var(--text-primary); }
-        /* On phones the bar wraps onto 2-4 lines and would cover the top of the
-           headline, so the headline starts lower: below the menu (80px) plus the
-           tallest the bar gets. Closing the bar removes it, and the page falls
-           back to its normal spacing. */
-        @media (max-width: 767px) {
-            #refusal-banner + header.hero-bg { padding-top: 11rem; }
-        }
+        .hp-toggle[aria-pressed="true"] { background: #2a2413; color: #f3dc9c; border-color: var(--brand-gold); }
+        .hp-region { display: flex; flex-direction: column; gap: 16px; }
+        .hp-region[hidden] { display: none; }
+        .hp-intro { margin: 0; color: #cbd4dd; font-size: 15px; }
+        .hp-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+        @media (min-width: 768px) { .hp-grid-4, .hp-grid-3, .hp-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (min-width: 1100px) { .hp-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .hp-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+        .hp-card { background: #131920; border: 1px solid #2b3643; border-radius: 14px; padding: 22px 20px; display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 100px; }
+        .hp-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+        .hp-card-head h3 { margin: 0; font: 700 21px/1.25 'DM Sans', sans-serif; color: var(--text-primary); }
+        /* Small flag pictures before a country name. Decorative: the name is written beside them. */
+        .hp-flag { display: inline-block; width: 24px; height: 18px; margin: 0 8px 0 0; vertical-align: -2px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(255,255,255,0.15); }
+        .hp-flag + .hp-flag { margin-left: -4px; }
+        .hp-card-head strong { color: var(--brand-gold-light); font-size: 21px; white-space: nowrap; }
+        .hp-card p { margin: 0; color: #cbd4dd; font-size: 16px; line-height: 1.5; }
+        .hp-card ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; list-style: disc; color: var(--text-primary); font-size: 16px; line-height: 1.5; }
+        .hp-card .hp-note { font-size: 15px; color: #f3dc9c; }
+        /* The button always sits at the bottom of the card, so buttons line up side by side. */
+        .hp-card .gvj-terms-label { margin-top: auto; }
+        .hp-card > a.hp-btn-line:not(.gvj-pay-gated) { margin-top: auto; }
+        .hp-card-small .hp-card-head h3 { font-size: 19px; }
+        .hp-extras { margin-top: 8px; }
+        .hp-small { margin: 0; font-size: 15px; color: #cbd4dd; }
+        .hp-small a, .hp-also a { color: var(--brand-gold-light); text-decoration: underline; text-underline-offset: 2px; }
+        @media (max-width: 767px) { .hp-nav-apply { color: var(--brand-gold-light); } }
+        .hp-also { margin: 0; line-height: 2; color: var(--text-primary); }
     </style>
 
 <script type="application/ld+json">
@@ -620,7 +643,7 @@
 }
 </script>
 <style>
-.gvj-pay-gated[aria-disabled='true'] { opacity:0.42; pointer-events:none; filter:grayscale(25%); }
+.gvj-pay-gated[aria-disabled='true'] { cursor: pointer; }
 .gvj-terms-label { display:flex; align-items:flex-start; gap:6px; margin-bottom:8px; font-size:0.68rem; color:#7a8899; line-height:1.5; cursor:pointer; }
 .gvj-terms-label input[type=checkbox] { margin-top:2px; flex-shrink:0; accent-color:#c9a84c; width:14px; height:14px; }
 .gvj-terms-label a { color:#c9a84c; text-decoration:underline; }
@@ -629,29 +652,6 @@
    load so this card row can never drift from the Schengen pages'
    own fees/appointment-model data. See the inline script after the
    hero for the fetch itself. */
-.schengen-picker-card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 2px;
-    background-color: var(--bg-card);
-    border: 1px solid var(--border-surface);
-    border-top: 2px solid var(--brand-gold);
-    border-radius: 12px;
-    padding: 22px 10px;
-    text-decoration: none;
-    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-}
-.schengen-picker-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 28px rgba(0,0,0,0.4);
-    border-color: var(--brand-gold-light);
-}
-.schengen-picker-flag { font-size: 2rem; line-height: 1; margin-bottom: 6px; }
-.schengen-picker-country { color: #fff; font-weight: 700; font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; }
-.schengen-picker-model { color: var(--text-secondary); font-size: 0.72rem; margin-top: 2px; }
-.schengen-picker-fee { color: var(--brand-gold); font-weight: 600; font-size: 0.8rem; margin-top: 6px; }
 </style>
 <!-- Cloudflare Turnstile — the enquiry form's robot check -->
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
@@ -680,8 +680,8 @@
                 <a href="partnership.html" class="text-sm text-[#7a8899] hover:text-white font-semibold transition hidden md:block">Partners</a>
                 <a href="blog/index.html" class="text-sm text-[#7a8899] hover:text-white font-semibold transition hidden md:block">Insights</a>
                 <a href="refusal.html" class="text-sm text-[#7a8899] hover:text-white font-semibold transition hidden md:block">Refusal Recovery</a>
-                <a href="schengen-visa-uk/" class="text-sm text-[#7a8899] hover:text-white font-semibold transition hidden md:block">Where to Apply</a>
-                <a href="calculator.html" class="text-xs md:text-sm text-[#7a8899] hover:text-white font-semibold transition flex items-center gap-1">
+                <a href="schengen-visa-uk/" class="text-sm text-[#7a8899] hover:text-white font-semibold transition hp-nav-apply">Where to Apply</a>
+                <a href="calculator.html" class="text-xs md:text-sm text-[#7a8899] hover:text-white font-semibold transition hidden md:flex items-center gap-1">
                     <i class="fa-solid fa-calculator text-gold text-xs"></i> Readiness Check
                 </a>
                 <a href="portal.html" class="btn-outline-gold px-3 py-2 md:px-4 rounded-lg text-xs md:text-sm flex items-center gap-2">
@@ -694,532 +694,175 @@
 </nav>
 
 <!-- ══════════════════════════════════════════════════════════ -->
-<!-- REFUSAL ALERT BANNER                                       -->
+<!-- REFUSAL LINK BAR                                           -->
 <!-- ══════════════════════════════════════════════════════════ -->
-<div id="refusal-banner">
-    <p>
-        Visa refused? From £423 across three stages — start with the £99 Refusal Diagnosis —
-        <a href="refusal.html" class="banner-link">Find out more →</a>
-    </p>
-    <button type="button" class="banner-dismiss" onclick="document.getElementById('refusal-banner').remove();" aria-label="Dismiss">&#x2715;</button>
-</div>
+<a id="refusal-banner" href="refusal.html">Visa refused? Start with the &pound;99 Refusal Diagnosis</a>
 
 <!-- ══════════════════════════════════════════════════════════ -->
-<!-- HERO                                                       -->
+<!-- HERO: the headline, the line under it and two buttons.     -->
 <!-- ══════════════════════════════════════════════════════════ -->
-<header class="hero-bg min-h-screen flex items-center justify-center text-center px-4 pt-20 relative z-10">
-    <div class="max-w-4xl fade-in-up visible">
-        <div class="inline-flex items-center gap-2 bg-[#0f1419]/80 backdrop-blur-sm border border-[#1e2730] rounded-full px-5 py-1.5 mb-8">
-            <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
-            <span class="text-gold text-xs font-bold tracking-widest uppercase">Schengen visa help · UK and West Africa</span>
+<header class="hp-hero relative z-10">
+    <div class="hp-wrap"><div class="hp-hero-inner">
+        <p class="hp-eyebrow">Schengen visa help · UK and West Africa</p>
+        <h1 class="hp-h1">Stop Visa Refusals Before They Happen.</h1>
+        <p class="hp-hero-text">We check your documents before you pay the visa fee. Take our free readiness check or speak to our team now.</p>
+        <div class="hp-hero-btns">
+            <a href="calculator.html" class="hp-btn">Run Your Free Readiness Check</a>
+            <a href="https://wa.me/447511219482" onclick="gtag('event','whatsapp_click',{'page_location':window.location.href,'page_title':document.title,'button_location':'hero_cta'})" target="_blank" rel="noopener noreferrer" class="hp-btn-line">Ask us on WhatsApp</a>
         </div>
-
-        <h1 class="text-5xl md:text-7xl font-black text-white mb-6 leading-[1.05]" style="font-family:'Cormorant Garamond',serif;">
-            Stop Visa Refusals<br>
-            <em class="text-gold">Before They Happen.</em>
-        </h1>
-        <p class="text-lg md:text-xl text-[#adb8c4] mb-10 max-w-2xl mx-auto font-medium leading-relaxed">
-            We check your documents before you pay the visa fee. Take our free readiness check or speak to our team now.
-        </p>
-
-        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-14">
-            <!-- PRIMARY CTA: Always QuickScan -->
-            <a href="calculator.html" class="w-full sm:w-auto btn-gold px-8 py-4 rounded-full text-sm shadow-[0_0_30px_rgba(201,168,76,0.3)]">
-                Run Your Free Readiness Check
-            </a>
-            <a href="https://wa.me/447511219482" onclick="gtag('event','whatsapp_click',{'page_location':window.location.href,'page_title':document.title,'button_location':'hero_cta'})" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-[#25D366] text-white px-8 py-4 rounded-full font-bold text-sm hover:bg-[#128C7E] transition shadow-lg flex items-center justify-center gap-2">
-                <i class="fa-brands fa-whatsapp text-xl"></i> Ask us on WhatsApp
-            </a>
-        </div>
-
-        <!-- FORK IN THE ROAD -->
-        <div class="flex flex-col md:flex-row gap-5 justify-center max-w-2xl mx-auto">
-            <div onclick="selectPath('uk')" class="cursor-pointer group relative bg-[#0f1419]/90 border border-[#1e2730] hover:border-gold p-6 rounded-2xl w-full md:w-1/2 transition-all duration-300 overflow-hidden">
-                <div class="absolute inset-0 bg-gradient-to-br from-[#c9a84c]/8 to-transparent opacity-0 group-hover:opacity-100 transition duration-400"></div>
-                <i class="fa-solid fa-passport text-4xl text-gold mb-4 block"></i>
-                <h3 class="text-xl font-bold text-white mb-2" style="font-family:'Cormorant Garamond',serif;">Applying from UK</h3>
-                <p class="text-sm text-[#7a8899] font-medium">Living in the UK without a British passport? Schengen packages from £175 a person.</p>
-                <span class="mt-4 inline-flex items-center gap-1 text-gold text-xs font-bold">View Packages <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
-            </div>
-            <div onclick="selectPath('africa')" class="cursor-pointer group relative bg-[#0f1419]/90 border border-[#1e2730] hover:border-gold p-6 rounded-2xl w-full md:w-1/2 transition-all duration-300 overflow-hidden">
-                <div class="absolute inset-0 bg-gradient-to-br from-[#c9a84c]/8 to-transparent opacity-0 group-hover:opacity-100 transition duration-400"></div>
-                <i class="fa-solid fa-earth-africa text-4xl text-gold mb-4 block"></i>
-                <h3 class="text-xl font-bold text-white mb-2" style="font-family:'Cormorant Garamond',serif;">Applying from Africa</h3>
-                <p class="text-sm text-[#7a8899] font-medium">EU Study, Work &amp; Schengen Visas.</p>
-                <span class="mt-4 inline-flex items-center gap-1 text-gold text-xs font-bold">View Packages <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
-            </div>
-        </div>
-    </div>
+    </div></div>
 </header>
 
 <!-- ══════════════════════════════════════════════════════════ -->
-<!-- SCHENGEN VISA PICKER — WHERE TO APPLY FROM THE UK          -->
+<!-- WHERE DO I APPLY? The checker opens on 31 December.       -->
 <!-- ══════════════════════════════════════════════════════════ -->
-<section id="schengen-picker" class="py-16 bg-[#080c10] border-b border-[#1e2730] relative z-10">
-    <div class="max-w-5xl mx-auto px-4">
-        <div class="text-center mb-10">
-            <span class="text-gold text-xs tracking-widest uppercase font-bold">UK Applicants</span>
-            <h2 class="text-3xl md:text-4xl font-bold text-white mt-2" style="font-family:'Cormorant Garamond',serif;">Where to Apply for Your Schengen Visa</h2>
-            <p class="text-[#7a8899] mt-3 max-w-xl mx-auto text-sm font-medium">Visa centres, fees, and the exact document checklist for each country — pick where you're applying from the UK.</p>
+<section id="where-to-apply" class="hp-apply relative z-10">
+    <div class="hp-wrap hp-apply-inner">
+        <div class="hp-apply-text">
+            <p class="hp-soon">Coming soon: 31 December</p>
+            <h2 class="hp-h2">Where do I apply?</h2>
+            <p>Soon you can find the right visa centre, its address and how to book. For the UK and 16 West African countries.</p>
         </div>
-        <div id="schengen-picker-grid" class="grid grid-cols-2 md:grid-cols-5 gap-4">
-            <a href="./schengen-visa-uk/" class="schengen-picker-card"><span class="schengen-picker-country">See all countries</span></a>
-        </div>
-    </div>
-</section>
-<script>
-(function () {
-    var grid = document.getElementById('schengen-picker-grid');
-    if (!grid) return;
-    // Keeping this in sync with data/schengen-uk-centres.json means the
-    // homepage picker can never show a fee or appointment model that
-    // disagrees with the Schengen pages themselves.
-    var FLAGS = { GR: '\u{1F1EC}\u{1F1F7}', ES: '\u{1F1EA}\u{1F1F8}', BE: '\u{1F1E7}\u{1F1EA}', DE: '\u{1F1E9}\u{1F1EA}', FR: '\u{1F1EB}\u{1F1F7}' };
-    /* Whole pounds stay as they are (79); anything else always shows pence (75.70, not 75.7). */
-    function gbp(n) { return Number.isInteger(n) ? String(n) : n.toFixed(2); }
-    function feeLine(c) {
-        if (c.feeEur) return 'EUR ' + c.feeEur + (c.feeGbp ? ' (approx GBP ' + gbp(c.feeGbp) + ')' : '');
-        return c.feeGbp ? 'GBP ' + gbp(c.feeGbp) : 'Not published';
-    }
-    function modelLine(c) {
-        return c.appointmentModel === 'browsable' ? 'You choose your own slot' : 'Appointment allocated to you';
-    }
-    fetch('./data/schengen-uk-centres.json')
-        .then(function (res) { return res.json(); })
-        .then(function (countries) {
-            grid.innerHTML = countries.map(function (c) {
-                var slug = c.country.toLowerCase().replace(/\s+/g, '-');
-                return '<a href="./schengen-visa-uk/' + slug + '/" class="schengen-picker-card">' +
-                    '<span class="schengen-picker-flag">' + (FLAGS[c.iso] || '') + '</span>' +
-                    '<span class="schengen-picker-country">' + c.country + '</span>' +
-                    '<span class="schengen-picker-model">' + modelLine(c) + '</span>' +
-                    '<span class="schengen-picker-fee">' + feeLine(c) + '</span>' +
-                '</a>';
-            }).join('');
-        })
-        .catch(function () {
-            // Leave the "See all countries" fallback card already in the
-            // markup above rather than show an empty grid.
-        });
-})();
-</script>
-
-<!-- ══════════════════════════════════════════════════════════ -->
-<!-- COMING SOON: VISA ROUTING CHECKER                          -->
-<!-- ══════════════════════════════════════════════════════════ -->
-<section class="py-12 border-b border-[#1e2730] relative z-10" style="background: linear-gradient(135deg, #080c10 0%, #0c1520 50%, #080c10 100%); border-top: 1px solid rgba(201,168,76,0.15); border-bottom: 1px solid rgba(201,168,76,0.15);">
-    <div class="max-w-4xl mx-auto px-4 text-center">
-        <div class="inline-flex items-center gap-2 bg-[#c9a84c]/10 border border-[#c9a84c]/30 rounded-full px-4 py-1.5 mb-5">
-            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-            <span class="text-gold text-xs font-bold tracking-widest uppercase">Coming Soon &middot; December 2026</span>
-        </div>
-        <h2 class="text-3xl md:text-4xl font-black text-white mb-3" style="font-family:'Cormorant Garamond',serif;">Coming This December: Our Visa Routing Checker</h2>
-        <p class="text-[#7a8899] text-base mb-8 max-w-xl mx-auto font-medium">Find exactly which embassy handles your visa application, based on real, verified research across West Africa. Launching December 2026.</p>
-        <div class="flex justify-center gap-8 mb-3">
-            <div class="text-center">
-                <div id="cd-days" class="text-6xl font-black text-gold" style="font-family:'Cormorant Garamond',serif; line-height:1;">—</div>
-                <div class="text-xs font-bold text-[#7a8899] uppercase tracking-widest mt-2">Days to Go</div>
-            </div>
-        </div>
-        <p class="text-[#4a5568] text-xs font-medium">Until December 31, 2026</p>
-    </div>
-</section>
-<script>
-(function(){
-    var target = new Date(2026, 11, 31);
-    var now = new Date(); now.setHours(0,0,0,0);
-    var days = Math.ceil((target - now) / 86400000);
-    document.getElementById('cd-days').textContent = days > 0 ? days : '0';
-})();
-</script>
-
-<!-- ══════════════════════════════════════════════════════════ -->
-<!-- ELIGIBILITY CHECK                                          -->
-<!-- ══════════════════════════════════════════════════════════ -->
-<section id="eligibility" class="py-20 bg-[#080c10] border-b border-[#1e2730] scroll-mt-20 relative z-10">
-    <div class="max-w-4xl mx-auto px-4 text-center fade-in-up">
-        <span class="text-gold text-xs tracking-widest uppercase font-bold">Free · No Commitment</span>
-        <h2 class="text-4xl font-bold text-white mt-2 mb-4" style="font-family:'Cormorant Garamond',serif;">Unsure If You Qualify?</h2>
-        <p class="text-[#7a8899] mb-10 text-lg font-medium">See if your money and bank statements meet the usual rules. Both methods are completely free.</p>
-
-        <div class="flex flex-col md:flex-row justify-center gap-6">
-            <div class="bg-[#0f1419] p-7 rounded-2xl border border-gold w-full md:w-1/2 shadow-lg shadow-gold/10">
-                <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center mb-5 mx-auto">
-                    <i class="fa-solid fa-bolt text-xl text-gold"></i>
-                </div>
-                <h3 class="text-lg font-bold text-white mb-2" style="font-family:'Cormorant Garamond',serif;">Automated Check</h3>
-                <p class="text-[#7a8899] text-sm mb-5 font-medium">Get an instant checklist-based result on your financial strength. Calculated in seconds.</p>
-                <a href="calculator.html" class="inline-flex items-center justify-center btn-gold w-full px-6 py-3 rounded-full font-bold text-sm transition">
-                    <i class="fa-solid fa-calculator mr-2"></i> Run Readiness Check
-                </a>
-            </div>
-            <div class="bg-[#0f1419] p-7 rounded-2xl border border-[#1e2730] w-full md:w-1/2">
-                <div class="w-12 h-12 rounded-xl bg-[#38bdf8]/10 border border-[#38bdf8]/30 flex items-center justify-center mb-5 mx-auto">
-                    <i class="fa-solid fa-user-tie text-xl text-[#38bdf8]"></i>
-                </div>
-                <h3 class="text-lg font-bold text-white mb-2" style="font-family:'Cormorant Garamond',serif;">Expert Assessment</h3>
-                <p class="text-[#7a8899] text-sm mb-5 font-medium">Complete our detailed form and our team will review your full profile within 24 hours.</p>
-                <a href="calculator.html?type=manual" class="inline-flex items-center justify-center bg-[#38bdf8] text-[#080c10] hover:bg-[#0284c7] w-full px-6 py-3 rounded-full font-bold text-sm transition">
-                    <i class="fa-solid fa-clipboard-list mr-2"></i> Fill Assessment Form
-                </a>
-            </div>
-        </div>
-        <div class="mt-7 text-center">
-            <a href="days-calculator.html" class="inline-flex items-center gap-2 text-gold hover:text-[#e8c97a] text-sm font-bold transition">
-                <i class="fa-solid fa-calendar-days text-xs"></i>
-                Also: check your Schengen 90/180 day balance &rarr;
-            </a>
-        </div>
+        <a href="schengen-visa-uk/" class="hp-apply-link">Live in the UK? See our 5 country guides now</a>
     </div>
 </section>
 
 <!-- ══════════════════════════════════════════════════════════ -->
-<!-- DYNAMIC SERVICES SECTION                                   -->
+<!-- OUR PACKAGES: UK and West Africa, shown straight away.     -->
+<!-- Names and prices mirror fee-list.html, the source of truth. -->
 <!-- ══════════════════════════════════════════════════════════ -->
-<section id="services-section" class="py-24 bg-[#0f1419] scroll-mt-20 relative z-10">
-    <div class="max-w-7xl mx-auto px-4">
-
-        <!-- Tabs -->
-        <div class="flex justify-center space-x-10 mb-16 border-b border-[#1e2730]">
-            <h2 id="tab-uk" onclick="selectPath('uk')" class="text-2xl md:text-3xl font-bold pb-4 toggle-btn" style="font-family:'Cormorant Garamond',serif;">🇬🇧 UK Resident Packages</h2>
-            <h2 id="tab-africa" onclick="selectPath('africa')" class="text-2xl md:text-3xl font-bold pb-4 toggle-btn" style="font-family:'Cormorant Garamond',serif;">🌍 Africa Resident Packages</h2>
+<section id="services-section" class="hp-packages scroll-mt-20 relative z-10">
+    <div class="hp-wrap">
+        <h2 class="hp-h2">Our packages</h2>
+        <div class="hp-toggle-row" role="group" aria-label="Where do you live?">
+            <button type="button" class="hp-toggle" id="tab-uk" data-region="uk" aria-pressed="true" aria-controls="packages-uk">I live in the UK</button>
+            <button type="button" class="hp-toggle" id="tab-africa" data-region="africa" aria-pressed="false" aria-controls="packages-africa">West Africa</button>
         </div>
 
-        <!-- ══════════════════════════════════════════════════ -->
-        <!-- UK PACKAGES                                        -->
-        <!-- ══════════════════════════════════════════════════ -->
-        <div id="packages-uk" class="hidden max-w-5xl mx-auto">
+        <!-- UK PACKAGES -->
+        <div id="packages-uk" class="hp-region">
+            <p class="hp-intro">Prices are per person. Every package starts with the QuickScan document check, at no extra cost.</p>
+            <div class="hp-grid hp-grid-4">
 
-            <div class="text-center mb-12 fade-in-up">
-                <span class="text-gold font-bold tracking-widest uppercase text-xs border border-gold/40 px-4 py-1.5 rounded-full">London-Based · 48hr Turnaround</span>
-                <p class="text-[#7a8899] text-sm mt-4 font-medium">Every UK Schengen package includes the QuickScan check. Only want the check? Book QuickScan for £39.99.</p>
-                <p class="text-[#7a8899] text-sm mt-2 font-medium">Not sure when to start? Try our <a href="visa-timeline/" class="text-gold hover:underline">visa timeline planner</a>.</p>
+                <article id="package-spain" class="hp-card">
+                    <div class="hp-card-head"><h3><img class="hp-flag" src="./assets/flags/es.svg" alt="" width="24" height="18">Spain</h3><strong>&pound;200</strong></div>
+                    <p>We prepare your Spain visa application from start to finish.</p>
+                    <ul>
+                        <li>We watch the booking site and book your appointment</li>
+                        <li>Flight and hotel reservations for your application</li>
+                        <li>A cover letter written for you</li>
+                    </ul>
+                    <p class="hp-note">The embassy visa fee is separate.</p>
+                    <label class="gvj-terms-label"><input type="checkbox" onchange="gvjTogglePay('pay-2',this.checked)"><span>I confirm I have read and accept GVJ's <a href="engagement-letter.html" target="_blank" rel="noopener noreferrer">Client Engagement Letter and Terms &amp; Conditions</a>.</span></label>
+                    <a href="https://buy.stripe.com/8x23cu9iZ92q0e24On0sU0b" id="pay-2" target="_blank" rel="noopener noreferrer" class="hp-btn-line gvj-pay-gated" aria-disabled="true">Choose Spain</a>
+                </article>
+
+                <article id="package-greece" class="hp-card">
+                    <div class="hp-card-head"><h3><img class="hp-flag" src="./assets/flags/gr.svg" alt="" width="24" height="18">Greece</h3><strong>&pound;175</strong></div>
+                    <p>We prepare your Greece visa application from start to finish.</p>
+                    <ul>
+                        <li>We watch the booking site and book your appointment</li>
+                        <li>A hotel reservation for your application</li>
+                        <li>A cover letter written for you</li>
+                    </ul>
+                    <p class="hp-note">Greece only accepts a fully paid flight ticket. We help you book it, and you pay for the ticket.</p>
+                    <label class="gvj-terms-label"><input type="checkbox" onchange="gvjTogglePay('pay-3',this.checked)"><span>I confirm I have read and accept GVJ's <a href="engagement-letter.html" target="_blank" rel="noopener noreferrer">Client Engagement Letter and Terms &amp; Conditions</a>.</span></label>
+                    <a href="https://buy.stripe.com/28EfZg3YF3I68Ky80z0sU07" id="pay-3" target="_blank" rel="noopener noreferrer" class="hp-btn-line gvj-pay-gated" aria-disabled="true">Choose Greece</a>
+                </article>
+
+                <article id="package-france-netherlands" class="hp-card">
+                    <div class="hp-card-head"><h3><img class="hp-flag" src="./assets/flags/fr.svg" alt="" width="24" height="18"><img class="hp-flag" src="./assets/flags/nl.svg" alt="" width="24" height="18">France or Netherlands</h3><strong>&pound;200</strong></div>
+                    <p>We register you, check every document and plan your trip on paper.</p>
+                    <ul>
+                        <li>France: we register you with TLScontact and pay its service fee</li>
+                        <li>Netherlands: we book your VFS appointment</li>
+                        <li>A full check of your documents</li>
+                        <li>A complete travel itinerary</li>
+                    </ul>
+                    <p class="hp-note">For France, the visa centre gives you the date. Nobody can choose it.</p>
+                    <label class="gvj-terms-label"><input type="checkbox" onchange="gvjTogglePay('pay-4',this.checked)"><span>I confirm I have read and accept GVJ's <a href="engagement-letter.html" target="_blank" rel="noopener noreferrer">Client Engagement Letter and Terms &amp; Conditions</a>.</span></label>
+                    <a href="https://buy.stripe.com/14AdR8gLr4Magd0cgP0sU08" id="pay-4" target="_blank" rel="noopener noreferrer" class="hp-btn-line gvj-pay-gated" aria-disabled="true">Choose France or Netherlands</a>
+                </article>
+
+                <article id="package-other" class="hp-card">
+                    <div class="hp-card-head"><h3>Other countries</h3><strong>&pound;200</strong></div>
+                    <p>For Germany, Belgium, Italy, Switzerland and other Schengen countries.</p>
+                    <ul>
+                        <li>Registration or appointment booking, depending on the country</li>
+                        <li>A cover letter written for you</li>
+                        <li>Help with your travel plans</li>
+                    </ul>
+                    <p class="hp-note">The embassy visa fee is separate.</p>
+                    <label class="gvj-terms-label"><input type="checkbox" onchange="gvjTogglePay('pay-5',this.checked)"><span>I confirm I have read and accept GVJ's <a href="engagement-letter.html" target="_blank" rel="noopener noreferrer">Client Engagement Letter and Terms &amp; Conditions</a>.</span></label>
+                    <a href="https://buy.stripe.com/dRm7sKfHnbay3qegx50sU09" id="pay-5" target="_blank" rel="noopener noreferrer" class="hp-btn-line gvj-pay-gated" aria-disabled="true">Choose another country</a>
+                </article>
+
             </div>
 
-            <!-- CHANGE 5 & 6: All correct Stripe links + destination images + Morocco card -->
-            <!-- CHANGE 8: Pricing card redesign — cleaner, more premium layout -->
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
-
-                <!-- QuickScan — always first, always featured -->
-                <div class="gvj-card flex flex-col relative border-gold shadow-gold/15 shadow-2xl lg:col-span-3">
-                    <div class="md:flex">
-                        <div class="card-image-header md:w-1/3 md:h-auto" style="background-image:url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=800&auto=format&fit=crop'); min-height:220px;">
-                            <div class="absolute inset-0 bg-gradient-to-r from-transparent via-black/20 to-black/60 md:bg-gradient-to-t md:from-black/80 md:via-black/20 md:to-transparent"></div>
-                            <div class="absolute top-3 right-3 bg-gold text-[#080c10] text-[10px] font-black px-3 py-1 rounded-full tracking-widest uppercase z-10">Start Here</div>
-                        </div>
-                        <div class="p-7 md:p-8 flex flex-col flex-grow">
-                            <div class="flex items-start justify-between mb-3">
-                                <div>
-                                    <p class="text-gold text-[10px] font-bold uppercase tracking-widest mb-1">Gateway Product · Pre-Application</p>
-                                    <h3 class="text-2xl font-black text-white" style="font-family:'Cormorant Garamond',serif;">QuickScan Audit</h3>
-                                </div>
-                                <div class="text-right flex-shrink-0 ml-4">
-                                    <span class="text-3xl font-black text-white" style="font-family:'Cormorant Garamond',serif;">£39.99</span>
-                                    <p class="text-[#7a8899] text-xs">per application</p>
-                                </div>
-                            </div>
-                            <p class="text-[#adb8c4] text-sm mb-5 leading-relaxed font-medium flex-grow">
-                                Don't pay the visa fee until we check your papers. We review your bank statements and documents against Schengen visa officer standards and send you a clear report within 48 hours showing exactly what needs fixing.
-                            </p>
-                            <div class="grid grid-cols-2 gap-x-6 gap-y-2 mb-6 text-sm text-[#adb8c4]">
-                                <span><i class="fa-solid fa-check text-green-400 mr-2"></i>Full Financial Statement Audit</span>
-                                <span><i class="fa-solid fa-check text-green-400 mr-2"></i>Written report in 48 hours: what is fine and what to fix</span>
-                                <span><i class="fa-solid fa-check text-green-400 mr-2"></i>Checking where your money came from</span>
-                                <span><i class="fa-solid fa-check text-green-400 mr-2"></i>Actionable Correction Plan</span>
-                            </div>
-                            <label class="gvj-terms-label"><input type="checkbox" onchange="gvjTogglePay('pay-1',this.checked)"><span>I confirm I have read and accept GVJ's <a href="engagement-letter.html" target="_blank" rel="noopener noreferrer">Client Engagement Letter and Terms &amp; Conditions</a>.</span></label>
-                            <a href="https://book.stripe.com/28E4gygLremKd0Ogx50sU00" id="pay-1" target="_blank" rel="noopener noreferrer" class="btn-gold py-3.5 rounded-xl text-sm text-center inline-block w-full md:w-auto md:px-10 gvj-pay-gated" aria-disabled="true">
-                                Book QuickScan Now — £39.99
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Spain Premium -->
-                <div class="gvj-card flex flex-col">
-                    <div class="card-image-header" style="background-image:url('https://images.unsplash.com/photo-1543783207-ec64e4d95325?q=80&w=800&auto=format&fit=crop');">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-                        <div class="absolute top-3 right-3 bg-[#c9a84c] text-[#080c10] text-[10px] font-black px-3 py-1 rounded-full tracking-widest uppercase z-10">Popular</div>
-                        <h3 class="absolute bottom-5 left-6 text-3xl font-black text-white drop-shadow-lg" style="font-family:'Cormorant Garamond',serif;">Spain Premium</h3>
-                    </div>
-                    <div class="p-7 flex flex-col flex-grow">
-                        <p class="text-[10px] text-[#7a8899] uppercase tracking-widest mb-2 font-bold">The Top Choice · Full Managed</p>
-                        <div class="mb-5">
-                            <span class="text-4xl font-black text-white" style="font-family:'Cormorant Garamond',serif;">£200</span>
-                            <span class="text-sm text-[#7a8899] ml-1">/person</span>
-                        </div>
-                        <ul class="space-y-2.5 mb-8 text-sm text-[#adb8c4] flex-grow font-medium">
-                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Popular Route</li>
-                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i>We watch the booking site and book your appointment</li>
-                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Flight &amp; Hotel Reservations</li>
-                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Custom Cover Letter</li>
-                        </ul>
-                        <label class="gvj-terms-label"><input type="checkbox" onchange="gvjTogglePay('pay-2',this.checked)"><span>I confirm I have read and accept GVJ's <a href="engagement-letter.html" target="_blank" rel="noopener noreferrer">Client Engagement Letter and Terms &amp; Conditions</a>.</span></label>
-                        <a href="https://buy.stripe.com/8x23cu9iZ92q0e24On0sU0b" id="pay-2" target="_blank" rel="noopener noreferrer" class="w-full btn-gold py-3 rounded-xl text-sm text-center gvj-pay-gated" aria-disabled="true">
-                            Book Spain Package
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Greece Priority -->
-                <div class="gvj-card flex flex-col">
-                    <div class="card-image-header" style="background-image:url('https://images.unsplash.com/photo-1533105079780-92b9be482077?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-                        <div class="absolute top-3 right-3 bg-blue-600 text-white text-[10px] font-black px-3 py-1 rounded-full tracking-widest uppercase z-10">Fast-Track</div>
-                        <h3 class="absolute bottom-5 left-6 text-3xl font-black text-white drop-shadow-lg" style="font-family:'Cormorant Garamond',serif;">Greece Priority</h3>
-                    </div>
-                    <div class="p-7 flex flex-col flex-grow">
-                        <p class="text-[10px] text-[#7a8899] uppercase tracking-widest mb-2 font-bold">The Flexible Route</p>
-                        <div class="mb-5">
-                            <span class="text-sm font-medium line-through text-[#4a5568] mr-2">£200</span>
-                            <span class="text-4xl font-black text-white" style="font-family:'Cormorant Garamond',serif;">£175</span>
-                            <span class="text-sm text-[#7a8899] ml-1">/person</span>
-                        </div>
-                        <ul class="space-y-2.5 mb-8 text-sm text-[#adb8c4] flex-grow font-medium">
-                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Popular Route</li>
-                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i>We watch the booking site and book your appointment</li>
-                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Hotel Reservation</li>
-                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Custom Cover Letter</li>
-                        </ul>
-                        <p class="text-[#7a8899] text-xs leading-relaxed mb-4">Greece requires a real, fully paid flight ticket. We help you book it. The ticket cost is paid by you.</p>
-                        <label class="gvj-terms-label"><input type="checkbox" onchange="gvjTogglePay('pay-3',this.checked)"><span>I confirm I have read and accept GVJ's <a href="engagement-letter.html" target="_blank" rel="noopener noreferrer">Client Engagement Letter and Terms &amp; Conditions</a>.</span></label>
-                        <a href="https://buy.stripe.com/28EfZg3YF3I68Ky80z0sU07" id="pay-3" target="_blank" rel="noopener noreferrer" class="w-full btn-outline-gold py-3 rounded-xl text-sm text-center block gvj-pay-gated" aria-disabled="true">
-                            Book Greece Package
-                        </a>
-                    </div>
-                </div>
-
-                <!-- France / Netherlands -->
-                <div class="gvj-card flex flex-col">
-                    <div class="card-image-header" style="background-image:url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=800&auto=format&fit=crop');">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-                        <h3 class="absolute bottom-5 left-6 text-3xl font-black text-white drop-shadow-lg" style="font-family:'Cormorant Garamond',serif;">France / Netherlands</h3>
-                    </div>
-                    <div class="p-7 flex flex-col flex-grow">
-                        <p class="text-[10px] text-[#7a8899] uppercase tracking-widest mb-2 font-bold">Full Access · TLS/VFS</p>
-                        <div class="mb-5">
-                            <span class="text-4xl font-black text-white" style="font-family:'Cormorant Garamond',serif;">£200</span>
-                            <span class="text-sm text-[#7a8899] ml-1">/person</span>
-                        </div>
-                        <ul class="space-y-2.5 mb-8 text-sm text-[#adb8c4] flex-grow font-medium">
-                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i>TLS/VFS Registration &amp; Fee Payment</li>
-                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Full Document Audit</li>
-                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Complete Travel Itinerary</li>
-                        </ul>
-                        <label class="gvj-terms-label"><input type="checkbox" onchange="gvjTogglePay('pay-4',this.checked)"><span>I confirm I have read and accept GVJ's <a href="engagement-letter.html" target="_blank" rel="noopener noreferrer">Client Engagement Letter and Terms &amp; Conditions</a>.</span></label>
-                        <a href="https://buy.stripe.com/14AdR8gLr4Magd0cgP0sU08" id="pay-4" target="_blank" rel="noopener noreferrer" class="w-full btn-outline-gold py-3 rounded-xl text-sm text-center block gvj-pay-gated" aria-disabled="true">
-                            Book Western Europe
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Other Schengen -->
-                <div class="gvj-card flex flex-col">
-                    <div class="card-image-header" style="background-image:url('https://images.unsplash.com/photo-1467269204594-9661b134dd2b?q=80&w=800&auto=format&fit=crop');">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
-                        <h3 class="absolute bottom-5 left-6 text-3xl font-black text-white drop-shadow-lg" style="font-family:'Cormorant Garamond',serif;">Other Schengen</h3>
-                    </div>
-                    <div class="p-7 flex flex-col flex-grow">
-                        <p class="text-[10px] text-[#7a8899] uppercase tracking-widest mb-2 font-bold">Full Access · Any State</p>
-                        <div class="mb-5">
-                            <span class="text-4xl font-black text-white" style="font-family:'Cormorant Garamond',serif;">£200</span>
-                            <span class="text-sm text-[#7a8899] ml-1">/person</span>
-                        </div>
-                        <ul class="space-y-2.5 mb-8 text-sm text-[#adb8c4] flex-grow font-medium">
-                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Italy, Germany, Switzerland &amp; more</li>
-                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i>VFS/Embassy Registration &amp; Fee Payment</li>
-                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Cover Letter + Travel Logistics</li>
-                        </ul>
-                        <label class="gvj-terms-label"><input type="checkbox" onchange="gvjTogglePay('pay-5',this.checked)"><span>I confirm I have read and accept GVJ's <a href="engagement-letter.html" target="_blank" rel="noopener noreferrer">Client Engagement Letter and Terms &amp; Conditions</a>.</span></label>
-                        <a href="https://buy.stripe.com/dRm7sKfHnbay3qegx50sU09" id="pay-5" target="_blank" rel="noopener noreferrer" class="w-full btn-outline-gold py-3 rounded-xl text-sm text-center block gvj-pay-gated" aria-disabled="true">
-                            Book Other Schengen
-                        </a>
-                    </div>
-                </div>
-
-                <!-- CHANGE 6: Morocco card at £89 — WhatsApp CTA -->
-                <div class="gvj-card flex flex-col">
-                    <div class="card-image-header" style="background-image:url('https://images.unsplash.com/photo-1534430480872-3498386e7856?q=80&w=800&auto=format&fit=crop');">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-                        <div class="absolute top-3 right-3 bg-emerald-700 text-white text-[10px] font-black px-3 py-1 rounded-full tracking-widest uppercase z-10">Best Value</div>
-                        <h3 class="absolute bottom-5 left-6 text-3xl font-black text-white drop-shadow-lg" style="font-family:'Cormorant Garamond',serif;">Morocco</h3>
-                    </div>
-                    <div class="p-7 flex flex-col flex-grow">
-                        <p class="text-[10px] text-[#7a8899] uppercase tracking-widest mb-2 font-bold">Non-Schengen · Entry Depends on Your Status</p>
-                        <div class="mb-5">
-                            <span class="text-4xl font-black text-white" style="font-family:'Cormorant Garamond',serif;">£89</span>
-                            <span class="text-sm text-[#7a8899] ml-1">/person</span>
-                        </div>
-                        <ul class="space-y-2.5 mb-8 text-sm text-[#adb8c4] flex-grow font-medium">
-                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i>UK passport holders: visa-free</li>
-                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Not a British citizen? Tell us your passport and we'll check what you need.</li>
-                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Full travel logistics package</li>
-                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Flight &amp; hotel reservations</li>
-                        </ul>
-                        <label class="gvj-terms-label"><input type="checkbox" onchange="gvjTogglePay('pay-6',this.checked)"><span>I confirm I have read and accept GVJ's <a href="engagement-letter.html" target="_blank" rel="noopener noreferrer">Client Engagement Letter and Terms &amp; Conditions</a>.</span></label>
-                        <a href="https://buy.stripe.com/4gM00ieDj0vUbWK4On0sU0a" id="pay-6" target="_blank" rel="noopener noreferrer" class="w-full btn-outline-gold py-3 rounded-xl text-sm text-center block gvj-pay-gated" aria-disabled="true">
-                            Book Morocco Package
-                        </a>
-                    </div>
-                </div>
-
-            </div><!-- /UK grid -->
-        </div><!-- /packages-uk -->
-
-        <!-- ══════════════════════════════════════════════════ -->
-        <!-- CHANGE 7: AFRICA PACKAGES — Schengen Tourist REMOVED -->
-        <!-- Kept: QuickScan, Full Access, Refusal Recovery, Student Visa Placement -->
-        <!-- ══════════════════════════════════════════════════ -->
-        <div id="packages-africa" class="hidden max-w-5xl mx-auto">
-
-            <div class="text-center mb-12 fade-in-up">
-                <span class="text-gold font-bold tracking-widest uppercase text-xs border border-gold/40 px-4 py-1.5 rounded-full">West Africa Specialist Team</span>
-                <p class="text-[#7a8899] text-sm mt-4 font-medium">We understand the specific refusal triggers other agents ignore — Source of Funds, Family Ties, and more.</p>
+            <!-- Two smaller choices that were already on this page. -->
+            <div class="hp-grid hp-grid-2 hp-extras">
+                <article id="package-quickscan-uk" class="hp-card hp-card-small">
+                    <div class="hp-card-head"><h3>Only want your papers checked?</h3><strong>&pound;39.99</strong></div>
+                    <p>QuickScan. We read your bank statements and documents. Written report in 48 hours: what is fine and what to fix.</p>
+                    <label class="gvj-terms-label"><input type="checkbox" onchange="gvjTogglePay('pay-1',this.checked)"><span>I confirm I have read and accept GVJ's <a href="engagement-letter.html" target="_blank" rel="noopener noreferrer">Client Engagement Letter and Terms &amp; Conditions</a>.</span></label>
+                    <a href="https://book.stripe.com/28E4gygLremKd0Ogx50sU00" id="pay-1" target="_blank" rel="noopener noreferrer" class="hp-btn-line gvj-pay-gated" aria-disabled="true">Book QuickScan</a>
+                </article>
+                <article id="package-morocco" class="hp-card hp-card-small">
+                    <div class="hp-card-head"><h3>Morocco</h3><strong>&pound;89</strong></div>
+                    <p>Not a Schengen visa. UK passport holders do not need a visa. Not a British citizen? Tell us your passport and we will check what you need. Includes travel planning and flight and hotel reservations.</p>
+                    <label class="gvj-terms-label"><input type="checkbox" onchange="gvjTogglePay('pay-6',this.checked)"><span>I confirm I have read and accept GVJ's <a href="engagement-letter.html" target="_blank" rel="noopener noreferrer">Client Engagement Letter and Terms &amp; Conditions</a>.</span></label>
+                    <a href="https://buy.stripe.com/4gM00ieDj0vUbWK4On0sU0a" id="pay-6" target="_blank" rel="noopener noreferrer" class="hp-btn-line gvj-pay-gated" aria-disabled="true">Choose Morocco</a>
+                </article>
             </div>
+            <p class="hp-small">Not sure when to start? Try our <a href="visa-timeline/">visa timeline planner</a>.</p>
+        </div>
 
-            <!-- Row 1: QuickScan + Full Access -->
-            <div class="grid md:grid-cols-2 gap-8 mb-8">
+        <!-- WEST AFRICA PACKAGES -->
+        <div id="packages-africa" class="hp-region" hidden>
+            <p class="hp-intro">Start with QuickScan if you are not sure what you need.</p>
+            <div class="hp-grid hp-grid-3">
 
-                <!-- QuickScan Audit — featured -->
-                <div class="gvj-card flex flex-col relative border-gold shadow-gold/15 shadow-2xl">
-                    <div class="card-image-header" style="background-image:url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=800&auto=format&fit=crop');">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-                        <div class="absolute top-3 right-3 bg-gold text-[#080c10] text-[10px] font-black px-3 py-1 rounded-full tracking-widest uppercase z-10">Essential</div>
-                        <h3 class="absolute bottom-5 left-6 text-3xl font-black text-white drop-shadow-lg" style="font-family:'Cormorant Garamond',serif;">QuickScan Audit</h3>
-                    </div>
-                    <div class="p-7 flex flex-col flex-grow">
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-[#7a8899] text-xs uppercase tracking-widest font-bold">Pre-Application Check</span>
-                            <span class="font-black text-2xl text-white" style="font-family:'Cormorant Garamond',serif;">£39.99</span>
-                        </div>
-                        <p class="text-[#adb8c4] mb-4 text-sm flex-grow leading-relaxed font-medium">
-                            Don't pay the visa fee until we check your papers. We review your bank statements and documents against Schengen visa officer standards and send you a clear report within 48 hours showing what needs fixing.
-                        </p>
-                        <ul class="space-y-2 mb-6 text-sm text-[#adb8c4] font-medium">
-                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Full Financial Statement Audit</li>
-                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Written report in 48 hours: what is fine and what to fix</li>
-                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Checking where your money came from</li>
-                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Actionable Correction Plan</li>
-                        </ul>
-                        <label class="gvj-terms-label"><input type="checkbox" onchange="gvjTogglePay('pay-7',this.checked)"><span>I confirm I have read and accept GVJ's <a href="engagement-letter.html" target="_blank" rel="noopener noreferrer">Client Engagement Letter and Terms &amp; Conditions</a>.</span></label>
-                        <a href="https://book.stripe.com/28E4gygLremKd0Ogx50sU00" id="pay-7" target="_blank" rel="noopener noreferrer" class="w-full btn-gold py-3 rounded-xl text-sm text-center block gvj-pay-gated" aria-disabled="true">Start Audit Now — £39.99</a>
-                    </div>
-                </div>
+                <article id="package-quickscan" class="hp-card">
+                    <div class="hp-card-head"><h3>QuickScan</h3><strong>&pound;39.99</strong></div>
+                    <p>Find out what is wrong with your papers before you pay the visa fee.</p>
+                    <ul>
+                        <li>We read your bank statements and documents</li>
+                        <li>We check where your money came from</li>
+                        <li>You get a written report in 48 hours: what is fine and what to fix</li>
+                    </ul>
+                    <p class="hp-note">The best place to start.</p>
+                    <label class="gvj-terms-label"><input type="checkbox" onchange="gvjTogglePay('pay-7',this.checked)"><span>I confirm I have read and accept GVJ's <a href="engagement-letter.html" target="_blank" rel="noopener noreferrer">Client Engagement Letter and Terms &amp; Conditions</a>.</span></label>
+                    <a href="https://book.stripe.com/28E4gygLremKd0Ogx50sU00" id="pay-7" target="_blank" rel="noopener noreferrer" class="hp-btn-line gvj-pay-gated" aria-disabled="true">Book QuickScan</a>
+                </article>
 
-                <!-- Full Access Schengen & EU — From £450 WhatsApp CTA -->
-                <div class="gvj-card flex flex-col">
-                    <div class="card-image-header ken-burns-card">
-                        <div class="kb-image" style="background-image:url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?q=80&w=800&auto=format&fit=crop');"></div>
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-                        <div class="absolute top-3 right-3 bg-[#7c3aed] text-white text-[10px] font-black px-3 py-1 rounded-full tracking-widest uppercase z-10">Full Service</div>
-                        <h3 class="absolute bottom-5 left-6 text-3xl font-black text-white drop-shadow-lg" style="font-family:'Cormorant Garamond',serif;">Full Access Schengen &amp; EU</h3>
-                    </div>
-                    <div class="p-7 flex flex-col flex-grow">
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-[#7a8899] text-xs uppercase tracking-widest font-bold">End-To-End</span>
-                            <!-- CHANGE 12: From £450 anchor -->
-                            <span class="font-black text-2xl text-white" style="font-family:'Cormorant Garamond',serif;">From £450</span>
-                        </div>
-                        <p class="text-[#adb8c4] mb-4 text-sm flex-grow leading-relaxed font-medium">
-                            This includes your flight and hotel reservations, travel insurance and the visa centre's appointment fee. Applications from Africa need more documents and more checking, so they take us longer. The embassy visa fee is separate.
-                        </p>
-                        <p class="text-[#7a8899] text-xs leading-relaxed mb-4">Some embassies, including Greece, need a fully paid flight ticket. If yours does, the ticket cost is extra.</p>
-                        <ul class="space-y-2 mb-6 text-sm text-[#adb8c4] font-medium">
-                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Full Case Built From Scratch</li>
-                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Checking where your money came from</li>
-                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Proof you'll return home (job, family, property)</li>
-                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i>EU Study / Work Visa Support</li>
-                        </ul>
-                        <a href="https://wa.me/447511219482?text=I%20need%20a%20quote%20for%20Full%20Access%20Strategy" onclick="gtag('event','whatsapp_click',{'page_location':window.location.href,'page_title':document.title,'button_location':'pricing_strategy_cta'})" target="_blank" rel="noopener noreferrer" class="w-full bg-[#25D366] text-white py-3 rounded-xl font-bold text-sm text-center hover:bg-[#128C7E] transition flex justify-center items-center gap-2">
-                            Get Quote <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-                        </a>
-                    </div>
-                </div>
+                <article id="package-full" class="hp-card">
+                    <div class="hp-card-head"><h3>Full service</h3><strong>From &pound;450</strong></div>
+                    <p>We prepare your whole application with you.</p>
+                    <ul>
+                        <li>Your documents and cover letter</li>
+                        <li>Flight and hotel reservations</li>
+                        <li>Travel insurance</li>
+                        <li>The visa centre's appointment fee</li>
+                    </ul>
+                    <p class="hp-note">The embassy visa fee is separate. If your embassy needs a paid flight ticket, that is extra.</p>
+                    <a href="https://wa.me/447511219482?text=I%20need%20a%20quote%20for%20Full%20Access%20Strategy" onclick="gtag('event','whatsapp_click',{'page_location':window.location.href,'page_title':document.title,'button_location':'pricing_strategy_cta'})" target="_blank" rel="noopener noreferrer" class="hp-btn-line">Get a quote</a>
+                </article>
+
+                <article id="package-refusal" class="hp-card">
+                    <div class="hp-card-head"><h3>Refusal Recovery</h3><strong>From &pound;423</strong></div>
+                    <p>For people who have already been refused. You pay one step at a time.</p>
+                    <ul>
+                        <li>Step 1, &pound;99: we tell you in writing what went wrong</li>
+                        <li>Step 2, &pound;149: we help you gather the right papers</li>
+                        <li>Step 3, from &pound;175: we prepare your new application</li>
+                    </ul>
+                    <p class="hp-note">You can stop after any step.</p>
+                    <a href="refusal.html" class="hp-btn-line">Start with the &pound;99 Diagnosis</a>
+                </article>
+
             </div>
-
-            <!-- Row 2: Refusal Recovery + Student Visa Placement + Work in Europe -->
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-
-                <!-- Refusal Recovery -->
-                <div class="gvj-card flex flex-col">
-                    <div class="card-image-header" style="background-image:url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=800&auto=format&fit=crop');">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-                        <div class="absolute top-3 right-3 bg-red-600 text-white text-[10px] font-black px-3 py-1 rounded-full tracking-widest uppercase z-10">Specialist</div>
-                        <h3 class="absolute bottom-5 left-6 text-3xl font-black text-white drop-shadow-lg" style="font-family:'Cormorant Garamond',serif;">Refusal Recovery</h3>
-                    </div>
-                    <div class="p-7 flex flex-col flex-grow">
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-[#7a8899] text-xs uppercase tracking-widest font-bold">Previous Refusal · Strategy</span>
-                            <!-- From £423 across three stages (£99 diagnosis + £149 rebuild + £175 reapplication); £99 is the entry point, not the route price -->
-                            <span class="font-black text-2xl text-white" style="font-family:'Cormorant Garamond',serif;">From £423</span>
-                        </div>
-                        <p class="text-[#adb8c4] mb-4 text-sm flex-grow leading-relaxed font-medium">
-                            Been refused before? We specialise in rebuilding cases after a refusal — finding the root cause, fixing every issue, and building a thorough new application from scratch. Start with the £99 Refusal Diagnosis.
-                        </p>
-                        <ul class="space-y-2 mb-6 text-sm text-[#adb8c4] font-medium">
-                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Refusal Letter Analysis</li>
-                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Root Cause Identification</li>
-                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Thorough Re-Application Build</li>
-                        </ul>
-                        <a href="https://wa.me/447511219482?text=I%20need%20help%20with%20a%20visa%20refusal%20recovery" onclick="gtag('event','whatsapp_click',{'page_location':window.location.href,'page_title':document.title,'button_location':'pricing_refusal_cta'})" target="_blank" rel="noopener noreferrer" class="w-full bg-[#25D366] text-white py-3 rounded-xl font-bold text-sm text-center hover:bg-[#128C7E] transition flex justify-center items-center gap-2">
-                            Discuss My Case <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-                        </a>
-                        <a href="refusal.html" class="block text-center text-xs font-bold mt-3 transition-all hover:underline" style="color: #c9a84c; text-decoration: none; letter-spacing: 0.01em;">Learn about our recovery process →</a>
-                    </div>
-                </div>
-
-                <!-- Student Visa Placement — WhatsApp CTA -->
-                <div class="gvj-card flex flex-col">
-                    <div class="card-image-header ken-burns-card">
-                        <div class="kb-image" style="background-image:url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=800&auto=format&fit=crop');"></div>
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-                        <div class="absolute top-3 right-3 bg-[#0ea5e9] text-white text-[10px] font-black px-3 py-1 rounded-full tracking-widest uppercase z-10">New</div>
-                        <h3 class="absolute bottom-5 left-6 text-3xl font-black text-white drop-shadow-lg" style="font-family:'Cormorant Garamond',serif;">Student Visa Placement</h3>
-                    </div>
-                    <div class="p-7 flex flex-col flex-grow">
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-[#7a8899] text-xs uppercase tracking-widest font-bold">EU Study · Placement</span>
-                            <span class="font-black text-2xl text-white" style="font-family:'Cormorant Garamond',serif;">Custom</span>
-                        </div>
-                        <p class="text-[#adb8c4] mb-4 text-sm flex-grow leading-relaxed font-medium">
-                            Student visa rules and paperwork can be complex. We work with institutions and guide you through every step — from your place offer to your visa — for EU study.
-                        </p>
-                        <ul class="space-y-2 mb-6 text-sm text-[#adb8c4] font-medium">
-                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Institution Partnership Network</li>
-                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Documents for your EU student visa</li>
-                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i>End-to-End Study Support</li>
-                        </ul>
-                        <a href="student.html" class="w-full btn-gold py-3 rounded-xl text-sm text-center block">Learn More</a>
-                    </div>
-                </div>
-
-                <!-- Work in Europe — work.html -->
-                <div class="gvj-card flex flex-col">
-                    <div class="card-image-header" style="background-image:url('https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=800&auto=format&fit=crop');">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-                        <div class="absolute top-3 right-3 bg-emerald-600 text-white text-[10px] font-black px-3 py-1 rounded-full tracking-widest uppercase z-10">New</div>
-                        <h3 class="absolute bottom-5 left-6 text-3xl font-black text-white drop-shadow-lg" style="font-family:'Cormorant Garamond',serif;">Work in Europe</h3>
-                    </div>
-                    <div class="p-7 flex flex-col flex-grow">
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-[#7a8899] text-xs uppercase tracking-widest font-bold">Europe · Skilled Trades</span>
-                            <!-- £99 Assessment + £249 Prep Package + £299 Visa Support (work.html pricing) -->
-                            <span class="font-black text-2xl text-white" style="font-family:'Cormorant Garamond',serif;">From £647</span>
-                        </div>
-                        <p class="text-[#adb8c4] mb-4 text-sm flex-grow leading-relaxed font-medium">
-                            We check your papers, improve your CV and prepare your visa application once you have a job offer. We do not find the job.
-                        </p>
-                        <ul class="space-y-2 mb-6 text-sm text-[#adb8c4] font-medium">
-                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Type D Work Visa — Up to 1 Year</li>
-                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i>CV Rebuild</li>
-                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i>Full Visa Application Build</li>
-                        </ul>
-                        <a href="work.html" class="w-full btn-gold py-3 rounded-xl text-sm text-center block">Find My Route</a>
-                    </div>
-                </div>
-
-            </div><!-- /Africa row 2 -->
-        </div><!-- /packages-africa -->
+            <p class="hp-also">Also: <a href="student.html">Study in Europe</a>, <a href="work.html">Work in Europe</a></p>
+        </div>
 
         <!-- ── TRAVEL DESK ADD-ONS ── -->
         <div class="mt-20 pt-14 border-t border-[#1e2730] fade-in-up">
@@ -1282,6 +925,46 @@
     </div>
 </section>
 
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- ELIGIBILITY CHECK                                          -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<section id="eligibility" class="py-20 bg-[#080c10] border-b border-[#1e2730] scroll-mt-20 relative z-10">
+    <div class="max-w-4xl mx-auto px-4 text-center fade-in-up">
+        <span class="text-gold text-xs tracking-widest uppercase font-bold">Free · No Commitment</span>
+        <h2 class="text-4xl font-bold text-white mt-2 mb-4" style="font-family:'Cormorant Garamond',serif;">Unsure If You Qualify?</h2>
+        <p class="text-[#7a8899] mb-10 text-lg font-medium">See if your money and bank statements meet the usual rules. Both methods are completely free.</p>
+
+        <div class="flex flex-col md:flex-row justify-center gap-6">
+            <div class="bg-[#0f1419] p-7 rounded-2xl border border-gold w-full md:w-1/2 shadow-lg shadow-gold/10">
+                <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center mb-5 mx-auto">
+                    <i class="fa-solid fa-bolt text-xl text-gold"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-2" style="font-family:'Cormorant Garamond',serif;">Automated Check</h3>
+                <p class="text-[#7a8899] text-sm mb-5 font-medium">Get an instant checklist-based result on your financial strength. Calculated in seconds.</p>
+                <a href="calculator.html" class="inline-flex items-center justify-center btn-gold w-full px-6 py-3 rounded-full font-bold text-sm transition">
+                    <i class="fa-solid fa-calculator mr-2"></i> Run Readiness Check
+                </a>
+            </div>
+            <div class="bg-[#0f1419] p-7 rounded-2xl border border-[#1e2730] w-full md:w-1/2">
+                <div class="w-12 h-12 rounded-xl bg-[#38bdf8]/10 border border-[#38bdf8]/30 flex items-center justify-center mb-5 mx-auto">
+                    <i class="fa-solid fa-user-tie text-xl text-[#38bdf8]"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-2" style="font-family:'Cormorant Garamond',serif;">Expert Assessment</h3>
+                <p class="text-[#7a8899] text-sm mb-5 font-medium">Complete our detailed form and our team will review your full profile within 24 hours.</p>
+                <a href="calculator.html?type=manual" class="inline-flex items-center justify-center bg-[#38bdf8] text-[#080c10] hover:bg-[#0284c7] w-full px-6 py-3 rounded-full font-bold text-sm transition">
+                    <i class="fa-solid fa-clipboard-list mr-2"></i> Fill Assessment Form
+                </a>
+            </div>
+        </div>
+        <div class="mt-7 text-center">
+            <a href="days-calculator.html" class="inline-flex items-center gap-2 text-gold hover:text-[#e8c97a] text-sm font-bold transition">
+                <i class="fa-solid fa-calendar-days text-xs"></i>
+                Also: check your Schengen 90/180 day balance &rarr;
+            </a>
+        </div>
+    </div>
+</section>
+
 
 <!-- ══════════════════════════════════════════════════════════ -->
 <!-- WHY US                                                     -->
@@ -1341,13 +1024,13 @@
         <div class="mySlides">
             <p class="text-gold text-2xl mb-5 tracking-widest">★★★★★</p>
             <!-- Placeholder: real client photo slot reserved -->
-            <p class="italic text-[#c9d1d9] text-lg md:text-xl mb-6 leading-relaxed">"Global Visa and Journeys made my Schengen process smooth and stress-free. The staff were friendly and very supportive. I really appreciated their professionalism."</p>
-            <p class="font-bold text-white text-sm">Lawratou &mdash; <span class="text-[#7a8899] font-normal">Scotland</span></p>
+            <p class="italic text-[#c9d1d9] text-lg md:text-xl mb-6 leading-relaxed">"Global Visa and Journeys made my process smooth and stress-free. The staff were friendly, understanding, and very supportive from start to finish. I really appreciated their professionalism and dedication. Thank you for the excellent service—highly recommended!"</p>
+            <p class="font-bold text-white text-sm">Lawratou Camara &mdash; <span class="text-[#7a8899] font-normal">Scotland</span></p><p><a href="https://g.page/r/CXAEmi3Eirj5EAE" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:8px;font-size:12px;color:#c9a84c;text-decoration:underline;text-underline-offset:2px;">Google review</a></p>
         </div>
         <div class="mySlides">
             <p class="text-gold text-2xl mb-5 tracking-widest">★★★★★</p>
-            <p class="italic text-[#c9d1d9] text-lg md:text-xl mb-6 leading-relaxed">"Their free visa eligibility check is so amazing. I would highly recommend Global Visa and Journeys to you. Indeed a travel expert. 🎉💯"</p>
-            <p class="font-bold text-white text-sm">Fanta F. &mdash; <span class="text-[#7a8899] font-normal">Banjul</span></p>
+            <p class="italic text-[#c9d1d9] text-lg md:text-xl mb-6 leading-relaxed">"They review your details honestly and let you know whether your visa is likely to be approved or declined before you apply. This saves time, money, and unnecessary stress, making the whole process much easier and more transparent."</p>
+            <p class="font-bold text-white text-sm">Yvonne Daisy Awuor</p><p><a href="https://g.page/r/CXAEmi3Eirj5EAE" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:8px;font-size:12px;color:#c9a84c;text-decoration:underline;text-underline-offset:2px;">Google review</a></p>
         </div>
         <div class="slide-dots mt-8">
             <div class="slide-dot active" onclick="goToSlide(1)"></div>
@@ -1380,9 +1063,9 @@
                             <div class="flex gap-0.5 mb-3">
                                 <i class="fa-solid fa-star text-gold text-xs"></i><i class="fa-solid fa-star text-gold text-xs"></i><i class="fa-solid fa-star text-gold text-xs"></i><i class="fa-solid fa-star text-gold text-xs"></i><i class="fa-solid fa-star text-gold text-xs"></i>
                             </div>
-                            <p class="text-[#c9d1d9] text-sm leading-relaxed italic font-medium flex-grow mb-5">"The process was handled professionally and efficiently from start to finish. Communication was clear and every question answered patiently. I would definitely recommend their services to anyone needing reliable visa assistance."</p>
+                            <div class="flex-grow mb-5"><p class="text-[#c9d1d9] text-sm leading-relaxed italic font-medium">"I had a very positive experience with my visa application. The process was handled professionally and efficiently, and I was guided throughout the application process. The communication was clear, and all my questions were answered patiently."</p><a href="https://g.page/r/CXAEmi3Eirj5EAE" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:8px;font-size:12px;color:#c9a84c;text-decoration:underline;text-underline-offset:2px;">Google review</a></div>
                             <div class="border-t border-[#1e2730] pt-4 mt-auto">
-                                <p class="text-white text-sm font-bold">James</p>
+                                <p class="text-white text-sm font-bold">Andishu James</p>
                                 <p class="text-[#7a8899] text-xs font-medium mt-0.5">Nigerian citizen</p>
                                 <div class="mt-2 inline-flex items-center gap-1.5 bg-green-900/20 border border-green-800/40 rounded-full px-3 py-1"><span class="w-1.5 h-1.5 rounded-full bg-green-400 flex-shrink-0"></span><span class="text-green-400 text-[10px] font-bold uppercase tracking-wide">Greece Visa — Approved</span></div>
                             </div>
@@ -1416,9 +1099,9 @@
                             <div class="flex gap-0.5 mb-3">
                                 <i class="fa-solid fa-star text-gold text-xs"></i><i class="fa-solid fa-star text-gold text-xs"></i><i class="fa-solid fa-star text-gold text-xs"></i><i class="fa-solid fa-star text-gold text-xs"></i><i class="fa-solid fa-star text-gold text-xs"></i>
                             </div>
-                            <p class="text-[#c9d1d9] text-sm leading-relaxed italic font-medium flex-grow mb-5">"Their team is exceptionally patient, professional, and reliable, demonstrating great efficiency and attention to detail throughout the process."</p>
+                            <div class="flex-grow mb-5"><p class="text-[#c9d1d9] text-sm leading-relaxed italic font-medium">"Our Greek visa application process was seamless and hassle-free from start to finish. We were guided and supported at every step, and to top it all off, our visas were issued without any delays or issues."</p><a href="https://g.page/r/CXAEmi3Eirj5EAE" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:8px;font-size:12px;color:#c9a84c;text-decoration:underline;text-underline-offset:2px;">Google review</a></div>
                             <div class="border-t border-[#1e2730] pt-4 mt-auto">
-                                <p class="text-white text-sm font-bold">Emmanuel A.</p>
+                                <p class="text-white text-sm font-bold">Emmanuel Ayingayure</p>
                                 <p class="text-[#7a8899] text-xs font-medium mt-0.5">London, UK</p>
                                 <div class="mt-2 inline-flex items-center gap-1.5 bg-green-900/20 border border-green-800/40 rounded-full px-3 py-1"><span class="w-1.5 h-1.5 rounded-full bg-green-400 flex-shrink-0"></span><span class="text-green-400 text-[10px] font-bold uppercase tracking-wide">Greece Visa — Approved</span></div>
                             </div>
@@ -1438,23 +1121,6 @@
                                 <p class="text-white text-sm font-bold">Linda B.</p>
                                 <p class="text-[#7a8899] text-xs font-medium mt-0.5">London, UK</p>
                                 <div class="mt-2 inline-flex items-center gap-1.5 bg-green-900/20 border border-green-800/40 rounded-full px-3 py-1"><span class="w-1.5 h-1.5 rounded-full bg-green-400 flex-shrink-0"></span><span class="text-green-400 text-[10px] font-bold uppercase tracking-wide">Greece Visa — Approved</span></div>
-                            </div>
-                        </div>
-                </div>
-
-                <!-- Card 5: Lass -->
-                <div class="bg-[#080c10] border border-[#1e2730] rounded-2xl overflow-hidden flex flex-col hover:border-gold/50 transition duration-300 group">
-                        <div class="approval-img-wrap">
-                            <img src="./assets/testimonials/Approval Lass.JPG" alt="Visa approval — Lass" class="transition duration-500 group-hover:scale-105" width="400" height="280" loading="lazy">
-                        </div>
-                        <div class="p-6 flex flex-col flex-grow">
-                            <div class="flex gap-0.5 mb-3">
-                                <i class="fa-solid fa-star text-gold text-xs"></i><i class="fa-solid fa-star text-gold text-xs"></i><i class="fa-solid fa-star text-gold text-xs"></i><i class="fa-solid fa-star text-gold text-xs"></i><i class="fa-solid fa-star text-gold text-xs"></i>
-                            </div>
-                            <div class="border-t border-[#1e2730] pt-4 mt-auto">
-                                <p class="text-white text-sm font-bold">Lass</p>
-                                <p class="text-[#7a8899] text-xs font-medium mt-0.5">London, UK</p>
-                                <div class="mt-2 inline-flex items-center gap-1.5 bg-green-900/20 border border-green-800/40 rounded-full px-3 py-1"><span class="w-1.5 h-1.5 rounded-full bg-green-400 flex-shrink-0"></span><span class="text-green-400 text-[10px] font-bold uppercase tracking-wide">Spain Visa — Approved</span></div>
                             </div>
                         </div>
                 </div>
@@ -1779,6 +1445,7 @@
 <a href="https://wa.me/447511219482" onclick="gtag('event','whatsapp_click',{'page_location':window.location.href,'page_title':document.title,'button_location':'floating_button'})" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
     <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
 </a>
+<script src="./whatsapp-float.js"></script>
 
 <!-- ══════════════════════════════════════════════════════════ -->
 <!-- MODALS                                                     -->
@@ -2068,30 +1735,37 @@
     });
 
     // ── SERVICES TAB TOGGLE ──
-    function selectPath(path) {
-        const ukTab = document.getElementById('tab-uk');
-        const afTab = document.getElementById('tab-africa');
-        const ukPkgs = document.getElementById('packages-uk');
-        const afPkgs = document.getElementById('packages-africa');
-        const section = document.getElementById('services-section');
+    /*
+     * OUR PACKAGES: the UK and West Africa switch. Both sets of packages are on the
+     * page; the switch shows one. A link to a package (index.html#package-full)
+     * opens the right set and goes to that card.
+     */
+    var AFRICA_PACKAGES = ['package-quickscan', 'package-full', 'package-refusal'];
 
-        section.classList.remove('hidden');
-
-        if (path === 'uk') {
-            ukTab.classList.add('active'); afTab.classList.remove('active');
-            ukPkgs.classList.remove('hidden'); afPkgs.classList.add('hidden');
-        } else {
-            afTab.classList.add('active'); ukTab.classList.remove('active');
-            afPkgs.classList.remove('hidden'); ukPkgs.classList.add('hidden');
-        }
-
-        // Reliable scroll on all browsers including iOS Safari
-        setTimeout(() => {
-            const el = document.getElementById('services-section');
-            const y = el.getBoundingClientRect().top + window.pageYOffset - 80;
-            window.scrollTo({ top: y, behavior: 'smooth' });
-        }, 50);
+    function showPackages(region) {
+        var isUk = region !== 'africa';
+        document.getElementById('tab-uk').setAttribute('aria-pressed', isUk ? 'true' : 'false');
+        document.getElementById('tab-africa').setAttribute('aria-pressed', isUk ? 'false' : 'true');
+        document.getElementById('packages-uk').hidden = !isUk;
+        document.getElementById('packages-africa').hidden = isUk;
     }
+
+    function selectPath(path) {
+        showPackages(path === 'africa' ? 'africa' : 'uk');
+    }
+
+    function openPackageFromLink() {
+        var id = location.hash.replace(/^#/, '');
+        if (!/^package-/.test(id) || !document.getElementById(id)) return;
+        showPackages(AFRICA_PACKAGES.indexOf(id) !== -1 ? 'africa' : 'uk');
+        document.getElementById(id).scrollIntoView();
+    }
+
+    document.querySelectorAll('.hp-toggle').forEach(function (button) {
+        button.addEventListener('click', function () { showPackages(button.getAttribute('data-region')); });
+    });
+    window.addEventListener('hashchange', openPackageFromLink);
+    openPackageFromLink();
 
     function openLegalModal(id) {
         document.getElementById(id).classList.remove('hidden');
@@ -2179,8 +1853,27 @@
     #mobile-bottom-nav { display: block; }
     .whatsapp-float { bottom: 90px !important; }
     body { padding-bottom: 80px; }
+    /* On phones the round WhatsApp button waits until the person scrolls,
+       so it never covers "Where do I apply?" at the top of the page. */
+    .whatsapp-float { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.4s, visibility 0.4s; }
+    body.hp-scrolled .whatsapp-float { opacity: 1; visibility: visible; pointer-events: auto; }
 }
 </style>
+<script>
+(function showWhatsAppAfterScroll() {
+    var MIN_SCROLL_PX = 40;
+    var FLOAT_SPACE_PX = 160; /* the button sits 90px up and is 58px tall */
+    function update() {
+        /* Show it once the person has scrolled and "Where do I apply?" is above the button. */
+        var section = document.getElementById('where-to-apply');
+        var sectionPassed = !section || section.getBoundingClientRect().bottom < window.innerHeight - FLOAT_SPACE_PX;
+        document.body.classList.toggle('hp-scrolled', window.scrollY > MIN_SCROLL_PX && sectionPassed);
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    document.addEventListener('DOMContentLoaded', update);
+})();
+</script>
 <nav id="mobile-bottom-nav" style="position:fixed; bottom:0; left:0; right:0; z-index:9998; background:#0f1419; border-top:1px solid #1e2730; -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); padding-bottom:env(safe-area-inset-bottom);">
     <div style="display:flex;">
         <a href="index.html" class="mobile-nav-item" data-nav="home" style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:10px 4px; gap:3px; color:#7a8899; text-decoration:none; transition:color 0.2s;">
@@ -2225,7 +1918,55 @@
 function gvjTogglePay(id, on) {
     var el = document.getElementById(id);
     if (el) el.setAttribute('aria-disabled', on ? 'false' : 'true');
+    if (on) gvjClearPayWarning(id);
 }
+
+/* Payment buttons are never faded. If someone taps one before ticking the terms box,
+   the payment page does not open: we highlight the box and say "Please tick the box first". */
+function gvjTermsBoxFor(id) {
+    return document.querySelector('input[type="checkbox"][onchange*="\'' + id + '\'"]');
+}
+function gvjClearPayWarning(id) {
+    var box = gvjTermsBoxFor(id);
+    var label = box && box.closest('label');
+    if (label) label.classList.remove('gvj-terms-missing');
+    var note = document.getElementById(id + '-warning');
+    if (note) note.remove();
+}
+function gvjShowPayWarning(id) {
+    var box = gvjTermsBoxFor(id);
+    if (!box) return;
+    var label = box.closest('label') || box;
+    label.classList.add('gvj-terms-missing');
+    if (!document.getElementById(id + '-warning')) {
+        var note = document.createElement('p');
+        note.id = id + '-warning';
+        note.className = 'gvj-pay-warning';
+        note.setAttribute('role', 'alert');
+        note.textContent = 'Please tick the box first';
+        label.insertAdjacentElement('afterend', note);
+    }
+    box.focus();
+}
+function gvjCheckPayClick(event) {
+    var link = event.target.closest ? event.target.closest('.gvj-pay-gated') : null;
+    if (!link) return;
+    var box = gvjTermsBoxFor(link.id);
+    // The box can be ticked already, for example after the back button. Then let the payment page open.
+    if (box && box.checked) { link.setAttribute('aria-disabled', 'false'); return; }
+    if (link.getAttribute('aria-disabled') !== 'true') return;
+    event.preventDefault();
+    gvjShowPayWarning(link.id);
+}
+document.addEventListener('click', gvjCheckPayClick, true);
+document.addEventListener('auxclick', gvjCheckPayClick, true);
+(function addPayWarningStyle() {
+    var style = document.createElement('style');
+    style.textContent =
+        '.gvj-terms-label.gvj-terms-missing { outline: 2px solid #ef4444; outline-offset: 4px; border-radius: 6px; }' +
+        'p.gvj-pay-warning { margin: 0 0 8px !important; color: #f87171 !important; font-size: 0.8rem !important; font-weight: 600 !important; }';
+    document.head.appendChild(style);
+})();
 
 </script>
 </body>

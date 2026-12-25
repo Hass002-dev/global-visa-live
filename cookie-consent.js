@@ -59,11 +59,13 @@
     function showBanner() {
         var el = document.getElementById('gvj-cookie-banner');
         if (el) el.style.display = '';
+        document.body.classList.add('gvj-cookie-open');
     }
 
     function hideBanner() {
         var el = document.getElementById('gvj-cookie-banner');
         if (el) el.style.display = 'none';
+        document.body.classList.remove('gvj-cookie-open');
     }
 
     /* ── Resolve privacy policy href (handles /blog/ subdirectory) ──────── */
@@ -74,68 +76,38 @@
     }
 
     /* ── Banner CSS ─────────────────────────────────────────────────────── */
+    /* A slim bar along the bottom edge (approved design, Dec 2026). It never covers the
+       headline or the main button, and the page gets matching space at the bottom so
+       nothing is hidden behind it. z-index 10000 keeps it above the mobile bottom nav
+       (z-index 9998) so the buttons can always be reached. The two choices look the
+       same on purpose: saying no is as easy as saying yes. */
     var BANNER_CSS = [
-        /* Outer wrapper — full-width anchor at bottom, pointer-events only on card.
-           z-index 10000 ensures the banner sits above the mobile bottom nav (z-index 9998)
-           so users can always reach the consent buttons regardless of page layout. */
         '#gvj-cookie-banner{',
             'position:fixed;bottom:0;left:0;right:0;z-index:10000;',
-            'display:flex;justify-content:center;align-items:flex-end;',
-            'pointer-events:none;',
+            'background:#131920;border-top:1px solid #2b3643;',
+            'font-family:"DM Sans",sans-serif;',
         '}',
-        /* Mobile-first card — compact to minimise screen coverage */
         '#gvj-cookie-card{',
-            'pointer-events:all;',
-            'background:#0f1419;',
-            'border:1px solid rgba(201,168,76,0.38);',
-            'border-bottom:none;',
-            'border-radius:12px 12px 0 0;',
-            'box-shadow:0 -4px 30px rgba(0,0,0,0.55),0 0 0 1px rgba(201,168,76,0.06);',
-            'padding:10px 14px 14px;',
-            'width:100%;max-width:680px;',
-            'display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px;',
+            'max-width:1100px;margin:0 auto;padding:10px 20px;',
+            'display:flex;align-items:center;justify-content:space-between;gap:12px;',
         '}',
-        /* Typography — mobile */
-        '#gvj-cookie-card p{',
-            'flex:1;min-width:200px;',
-            'margin:0;font-size:0.74rem;line-height:1.5;color:#adb8c4;',
-        '}',
-        '#gvj-cookie-card p a{color:#c9a84c;text-decoration:underline;}',
-        '#gvj-cookie-card p a:hover{color:#e0c069;}',
-        '#gvj-cookie-card strong{color:#eef2f7;}',
-        /* Buttons — side-by-side on mobile */
+        '#gvj-cookie-card p{margin:0;font-size:14px;line-height:1.4;color:#eef2f7;}',
+        '#gvj-cookie-card p a{color:#e8c97a;text-decoration:underline;text-underline-offset:2px;}',
+        '#gvj-cookie-card p a:hover{color:#f3dc9c;}',
         '.gvj-cc-btns{display:flex;gap:8px;flex-shrink:0;}',
-        '#gvj-accept-all{',
-            'background:linear-gradient(135deg,#c9a84c 0%,#e0c069 100%);',
-            'color:#080c10;font-weight:800;font-size:0.72rem;',
-            'text-transform:uppercase;letter-spacing:0.06em;',
-            'border:none;border-radius:7px;padding:8px 13px;',
-            'cursor:pointer;transition:opacity .2s;white-space:nowrap;',
+        '#gvj-accept-all,#gvj-necessary-only{',
+            'min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #5a6878;',
+            'background:transparent;color:#eef2f7;font:600 14px "DM Sans",sans-serif;',
+            'cursor:pointer;white-space:nowrap;',
+            'transition:background-color .2s,color .2s,border-color .2s,transform .2s;',
         '}',
-        '#gvj-accept-all:hover{opacity:0.88;}',
-        '#gvj-necessary-only{',
-            'background:transparent;',
-            'border:1px solid rgba(201,168,76,0.4);',
-            'color:#c9a84c;font-weight:700;font-size:0.72rem;',
-            'text-transform:uppercase;letter-spacing:0.06em;',
-            'border-radius:7px;padding:8px 13px;',
-            'cursor:pointer;transition:border-color .2s,color .2s;white-space:nowrap;',
-        '}',
-        '#gvj-necessary-only:hover{border-color:#c9a84c;color:#e0c069;}',
-        /* Desktop (≥640px) — larger card floating above the bottom edge */
-        '@media(min-width:640px){',
-            '#gvj-cookie-banner{bottom:24px;padding:0 20px;}',
-            '#gvj-cookie-card{',
-                'flex-direction:column;align-items:stretch;gap:14px;',
-                'border-bottom:1px solid rgba(201,168,76,0.38);',
-                'border-radius:14px;',
-                'padding:18px 20px 22px;',
-            '}',
-            '#gvj-cookie-card p{flex:none;min-width:0;font-size:0.83rem;line-height:1.65;}',
-            '.gvj-cc-btns{gap:10px;}',
-            '#gvj-accept-all{font-size:0.78rem;padding:10px 18px;flex:1;min-width:130px;}',
-            '#gvj-necessary-only{font-size:0.78rem;padding:10px 18px;flex:1;min-width:130px;}',
-        '}',
+        '@media (hover:hover){#gvj-accept-all:hover,#gvj-necessary-only:hover{background:#c9a84c;border-color:#c9a84c;color:#080c10;transform:translateY(-2px);}}',
+        '#gvj-accept-all:active,#gvj-necessary-only:active{background:#c9a84c;color:#080c10;transform:scale(.98);}',
+        '#gvj-accept-all:focus-visible,#gvj-necessary-only:focus-visible,#gvj-cookie-card a:focus-visible{outline:3px solid #ffffff;outline-offset:2px;}',
+        '@media (prefers-reduced-motion:reduce){#gvj-accept-all,#gvj-necessary-only{transition:none;transform:none !important;}}',
+        /* Very small phones: slightly smaller text so the bar stays on one line. */
+        '@media (max-width:359px){#gvj-cookie-card{padding:8px 12px;gap:8px;}#gvj-cookie-card p,#gvj-accept-all,#gvj-necessary-only{font-size:13px;}#gvj-accept-all,#gvj-necessary-only{padding:0 10px;}}',
+        'body.gvj-cookie-open{padding-bottom:66px;}',
     ].join('');
 
     /* ── Inject banner into DOM ─────────────────────────────────────────── */
@@ -152,14 +124,14 @@
         banner.setAttribute('aria-label', 'Cookie consent');
         banner.innerHTML =
             '<div id="gvj-cookie-card">' +
-                '<p><strong>We use cookies</strong> to improve your experience and understand how our site is used. ' +
-                'See our <a href="' + privacyHref() + '">Privacy Policy</a> for details.</p>' +
+                '<p>We use cookies for analytics and chat. <a href="' + privacyHref() + '" aria-label="More about cookies, in our Privacy Policy">More</a></p>' +
                 '<div class="gvj-cc-btns">' +
-                    '<button id="gvj-accept-all" type="button">Accept All</button>' +
-                    '<button id="gvj-necessary-only" type="button">Necessary Only</button>' +
+                    '<button id="gvj-necessary-only" type="button">No thanks</button>' +
+                    '<button id="gvj-accept-all" type="button">Accept</button>' +
                 '</div>' +
             '</div>';
         document.body.appendChild(banner);
+        document.body.classList.add('gvj-cookie-open');
 
         document.getElementById('gvj-accept-all').addEventListener('click', acceptAll);
         document.getElementById('gvj-necessary-only').addEventListener('click', necessaryOnly);

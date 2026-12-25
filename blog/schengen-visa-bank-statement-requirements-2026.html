@@ -81,7 +81,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 @media(max-width:767px){#mobile-bottom-nav{display:block;}.whatsapp-float{bottom:90px!important;}body{padding-bottom:80px;}.post-hero{min-height:380px;padding:40px 0 30px;}.article-body{font-size:1rem;line-height:1.75;}.article-body h2{font-size:1.7rem;}.article-body h3{font-size:1.35rem;}}
 </style>
 <style>
-.gvj-pay-gated[aria-disabled='true'] { opacity:0.42; pointer-events:none; filter:grayscale(25%); }
+.gvj-pay-gated[aria-disabled='true'] { cursor: pointer; }
 .gvj-terms-label { display:flex; align-items:flex-start; gap:6px; margin-bottom:8px; font-size:0.68rem; color:#7a8899; line-height:1.5; cursor:pointer; }
 .gvj-terms-label input[type=checkbox] { margin-top:2px; flex-shrink:0; accent-color:#c9a84c; width:14px; height:14px; }
 .gvj-terms-label a { color:#c9a84c; text-decoration:underline; }
@@ -199,6 +199,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 </footer>
 
 <a href="https://wa.me/447511219482" onclick="gtag('event','whatsapp_click',{'page_location':window.location.href,'page_title':document.title,'button_location':'floating_button'})" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+<script src="../whatsapp-float.js"></script>
 
 <nav id="mobile-bottom-nav" style="position:fixed;bottom:0;left:0;right:0;z-index:9998;background:#0f1419;border-top:1px solid #1e2730;backdrop-filter:blur(12px);padding-bottom:env(safe-area-inset-bottom);">
   <div style="display:flex;">
@@ -225,7 +226,55 @@ window.subscribeNewsletter=async()=>{
 function gvjTogglePay(id, on) {
     var el = document.getElementById(id);
     if (el) el.setAttribute('aria-disabled', on ? 'false' : 'true');
+    if (on) gvjClearPayWarning(id);
 }
+
+/* Payment buttons are never faded. If someone taps one before ticking the terms box,
+   the payment page does not open: we highlight the box and say "Please tick the box first". */
+function gvjTermsBoxFor(id) {
+    return document.querySelector('input[type="checkbox"][onchange*="\'' + id + '\'"]');
+}
+function gvjClearPayWarning(id) {
+    var box = gvjTermsBoxFor(id);
+    var label = box && box.closest('label');
+    if (label) label.classList.remove('gvj-terms-missing');
+    var note = document.getElementById(id + '-warning');
+    if (note) note.remove();
+}
+function gvjShowPayWarning(id) {
+    var box = gvjTermsBoxFor(id);
+    if (!box) return;
+    var label = box.closest('label') || box;
+    label.classList.add('gvj-terms-missing');
+    if (!document.getElementById(id + '-warning')) {
+        var note = document.createElement('p');
+        note.id = id + '-warning';
+        note.className = 'gvj-pay-warning';
+        note.setAttribute('role', 'alert');
+        note.textContent = 'Please tick the box first';
+        label.insertAdjacentElement('afterend', note);
+    }
+    box.focus();
+}
+function gvjCheckPayClick(event) {
+    var link = event.target.closest ? event.target.closest('.gvj-pay-gated') : null;
+    if (!link) return;
+    var box = gvjTermsBoxFor(link.id);
+    // The box can be ticked already, for example after the back button. Then let the payment page open.
+    if (box && box.checked) { link.setAttribute('aria-disabled', 'false'); return; }
+    if (link.getAttribute('aria-disabled') !== 'true') return;
+    event.preventDefault();
+    gvjShowPayWarning(link.id);
+}
+document.addEventListener('click', gvjCheckPayClick, true);
+document.addEventListener('auxclick', gvjCheckPayClick, true);
+(function addPayWarningStyle() {
+    var style = document.createElement('style');
+    style.textContent =
+        '.gvj-terms-label.gvj-terms-missing { outline: 2px solid #ef4444; outline-offset: 4px; border-radius: 6px; }' +
+        'p.gvj-pay-warning { margin: 0 0 8px !important; color: #f87171 !important; font-size: 0.8rem !important; font-weight: 600 !important; }';
+    document.head.appendChild(style);
+})();
 </script>
 </body>
 </html>
