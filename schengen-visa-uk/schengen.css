@@ -596,3 +596,9 @@ a:hover { color: var(--brand-gold-light); text-decoration-color: var(--brand-gol
 .schengen-more__body p { margin: 0 0 0.6em; }
 .schengen-more__body ul { margin: 0; padding-left: 18px; }
 .schengen-checklist .schengen-more { margin: 8px 0 0 25px; }
+/* Round 2: appointment note, area drop-downs in the centre cards, and the "only if it applies" list. */
+.schengen-appointment-note { font-size: var(--size-small); margin: 0 0 12px; }
+.schengen-centres-table .schengen-more { font-family: 'DM Sans', sans-serif; font-size: var(--size-small); font-weight: 400; color: var(--text-body); }
+.schengen-checklist-optional-heading { margin: 4px 0 10px; font-weight: 700; font-size: var(--size-small); color: #fff; }
+.schengen-checklist--optional .schengen-more { margin: 0; }
+.schengen-checklist--optional .schengen-more__body label + label { margin-top: 12px; }
