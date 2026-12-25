@@ -101,15 +101,55 @@ service cloud.firestore {
     // Assessments — anyone can submit, admin can read all.
     // request.app != null requires a valid Firebase App Check token —
     // see calculator.html for the client-side registration.
+    // The form sends exactly the 21 fields in isAssessment() below: no more, no
+    // fewer, all text, each with a length limit. (The old "fewer than 20 fields"
+    // check refused every assessment once the form grew to 21-22 fields.)
     match /assessments/{docId} {
       allow create: if request.app != null
-        && request.resource.data.keys().hasAny(['email', 'name', 'destination'])
         && request.resource.data.email is string
         && request.resource.data.email.size() > 5
         && request.resource.data.email.size() < 256
-        && request.resource.data.size() < 20;
+        && isAssessment(request.resource.data);
       allow read: if request.auth != null
         && request.auth.token.email == "office@globalvisajourneys.com";
+    }
+
+    // True when `field` is text of at most `max` characters.
+    function textUpTo(data, field, max) {
+      return data[field] is string && data[field].size() <= max;
+    }
+
+    function isAssessment(data) {
+      return data.keys().hasAll(['fullName', 'email', 'whatsapp', 'nationality', 'countryOfResidence',
+                                 'destination', 'purposeOfTravel', 'travelDateFrom', 'travelDateTo',
+                                 'employmentStatus', 'monthlyIncomeRange', 'bankBalanceRange',
+                                 'statementHistory', 'hasSponsor', 'previousRefusal', 'refusalDetail',
+                                 'travelHistory', 'heardAboutUs', 'additionalNotes', 'timestamp', 'source'])
+        && data.keys().hasOnly(['fullName', 'email', 'whatsapp', 'nationality', 'countryOfResidence',
+                                'destination', 'purposeOfTravel', 'travelDateFrom', 'travelDateTo',
+                                'employmentStatus', 'monthlyIncomeRange', 'bankBalanceRange',
+                                'statementHistory', 'hasSponsor', 'previousRefusal', 'refusalDetail',
+                                'travelHistory', 'heardAboutUs', 'additionalNotes', 'timestamp', 'source'])
+        && textUpTo(data, 'fullName', 120) && data.fullName.size() > 0
+        && textUpTo(data, 'whatsapp', 25)
+        && textUpTo(data, 'nationality', 80)
+        && textUpTo(data, 'countryOfResidence', 80)
+        && textUpTo(data, 'destination', 40)
+        && textUpTo(data, 'purposeOfTravel', 40)
+        && textUpTo(data, 'travelDateFrom', 10)
+        && textUpTo(data, 'travelDateTo', 10)
+        && textUpTo(data, 'employmentStatus', 40)
+        && textUpTo(data, 'monthlyIncomeRange', 40)
+        && textUpTo(data, 'bankBalanceRange', 40)
+        && textUpTo(data, 'statementHistory', 40)
+        && textUpTo(data, 'hasSponsor', 10)
+        && textUpTo(data, 'previousRefusal', 10)
+        && textUpTo(data, 'refusalDetail', 500)
+        && textUpTo(data, 'travelHistory', 60)
+        && textUpTo(data, 'heardAboutUs', 40)
+        && textUpTo(data, 'additionalNotes', 2000)
+        && textUpTo(data, 'timestamp', 40)
+        && data.source == 'manual_assessment';
     }
 
     // Enquiries — anyone can submit, admin can read all.

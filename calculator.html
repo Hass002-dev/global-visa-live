@@ -287,6 +287,7 @@
         .check-icon.pass { background: rgba(34,197,94,0.15);  color: var(--green-accent); }
         .check-icon.warn { background: rgba(234,179,8,0.15);  color: #eab308; }
         .check-icon.fail { background: rgba(239,68,68,0.15);  color: #ef4444; }
+        .check-icon.advice { background: rgba(122,136,153,0.15); color: #adb8c4; }
 
         /* ── RAG VERDICT BOX ── */
         .verdict-box { border-radius: 16px; padding: 28px; text-align: center; border: 2px solid; }
@@ -491,8 +492,9 @@
                             <input type="number" id="c_days" class="gvj-input" placeholder="e.g. 14" min="1" max="90">
                         </div>
                         <div>
-                            <label class="input-label">Intended Travel Date <span class="text-[#4a5568] normal-case font-medium text-xs">(optional — checks 28-day rule)</span></label>
+                            <label class="input-label">Intended Travel Date <span class="text-[#4a5568] normal-case font-medium text-xs">(optional)</span></label>
                             <input type="date" id="c_travel_date" class="gvj-input">
+                            <p id="c-date-error" class="hidden text-red-400 text-xs font-medium mt-1.5">Choose a date from today onwards.</p>
                         </div>
                     </div>
                     <button onclick="calcNext(1)" class="w-full btn-gold py-4 rounded-xl text-sm">
@@ -503,6 +505,9 @@
                 <!-- ── STEP 1: Finances ── -->
                 <div class="calc-step" data-step="1">
                     <h3 class="text-xl font-bold text-white mb-5">Your Financial Position</h3>
+                    <!-- True for this calculator only: its answers stay in the browser. The
+                         assessment form further down DOES send income and balance ranges. -->
+                    <p id="calc-money-privacy" class="text-[#adb8c4] text-xs mb-4"><i class="fa-solid fa-lock mr-1" style="color:var(--brand-gold)"></i>We use this only to work out your result. We don't save it.</p>
                     <div class="space-y-4 mb-6">
                         <div>
                             <label class="input-label">Monthly Net Income (£)</label>
@@ -606,27 +611,27 @@
                     <div class="space-y-4 mb-6">
                         <div>
                             <label class="input-label">Full Name <span style="color:#ef4444">*</span></label>
-                            <input type="text" id="m_name" class="gvj-input" placeholder="As it appears on your passport" required>
+                            <input type="text" id="m_name" maxlength="120" class="gvj-input" placeholder="As it appears on your passport" required>
                         </div>
                         <div>
                             <label class="input-label">Email Address <span style="color:#ef4444">*</span></label>
-                            <input type="email" id="m_email" class="gvj-input" placeholder="name@example.com" required>
+                            <input type="email" id="m_email" maxlength="254" class="gvj-input" placeholder="name@example.com" required>
                         </div>
                         <div>
                             <label class="input-label">WhatsApp Number <span style="color:#ef4444">*</span></label>
                             <div class="flex gap-2">
                                 <select id="m_whatsapp_dial" class="gvj-input" style="flex:0 0 136px;" aria-label="Country dial code"></select>
-                                <input type="tel" id="m_whatsapp" class="gvj-input flex-1" placeholder="7511 219482" required>
+                                <input type="tel" id="m_whatsapp" maxlength="20" class="gvj-input flex-1" placeholder="7511 219482" required>
                             </div>
                         </div>
                         <div class="grid grid-cols-2 gap-3">
                             <div>
                                 <label class="input-label">Nationality <span style="color:#ef4444">*</span></label>
-                                <input type="text" id="m_nationality" class="gvj-input" list="gvj-country-list" autocomplete="off" placeholder="Start typing a country" oninput="recalcLongProcessingNotice()" onblur="normalizeCountryField(this)" required>
+                                <input type="text" id="m_nationality" maxlength="80" class="gvj-input" list="gvj-country-list" autocomplete="off" placeholder="Start typing a country" oninput="recalcLongProcessingNotice()" onblur="normalizeCountryField(this)" required>
                             </div>
                             <div>
                                 <label class="input-label">Country of Residence <span style="color:#ef4444">*</span></label>
-                                <input type="text" id="m_residence" class="gvj-input" list="gvj-country-list" autocomplete="off" placeholder="Start typing a country" onblur="normalizeCountryField(this)" required>
+                                <input type="text" id="m_residence" maxlength="80" class="gvj-input" list="gvj-country-list" autocomplete="off" placeholder="Start typing a country" onblur="normalizeCountryField(this)" required>
                             </div>
                         </div>
                         <datalist id="gvj-country-list"></datalist>
@@ -678,6 +683,7 @@
                                 <input type="date" id="m_date_to" class="gvj-input" required>
                             </div>
                         </div>
+                        <p id="m-date-error" class="hidden text-red-400 text-xs font-medium"></p>
                     </div>
 
                     <!-- Long-processing-time notice. Lives/dies live as the date
@@ -780,7 +786,7 @@
                         </div>
                         <div id="refusal-detail-group" class="hidden">
                             <label class="input-label">Which country and year?</label>
-                            <input type="text" id="m_refusal_detail" class="gvj-input" placeholder="e.g. Spain 2022, France 2023">
+                            <input type="text" id="m_refusal_detail" maxlength="500" class="gvj-input" placeholder="e.g. Spain 2022, France 2023">
                         </div>
                         <div>
                             <label class="input-label">Previous Travel History <span style="color:#ef4444">*</span></label>
@@ -805,7 +811,7 @@
                         </div>
                         <div>
                             <label class="input-label">Additional Notes <span class="text-[#4a5568] normal-case font-medium text-xs">(optional)</span></label>
-                            <textarea id="m_notes" class="gvj-input" placeholder="Anything else our team should know..."></textarea>
+                            <textarea id="m_notes" maxlength="2000" class="gvj-input" placeholder="Anything else our team should know..."></textarea>
                         </div>
                     </div>
                     <!-- Turnstile — proves a real person is submitting this form before
@@ -827,7 +833,7 @@
                     </div>
                     <div id="manual-submit-error" class="hidden mt-4 bg-red-900/20 border border-red-700/40 rounded-xl p-3 text-center">
                         <i class="fa-solid fa-circle-exclamation text-red-400 mr-2"></i>
-                        <span class="text-red-400 text-sm font-medium">Something went wrong sending your assessment. Please try again, or WhatsApp us on <strong class="text-white">+44 7511 219482</strong> if it keeps happening.</span>
+                        <span class="text-red-400 text-sm font-medium">Something went wrong sending your assessment. Please try again, or <a id="manual-submit-error-whatsapp" href="https://wa.me/447511219482?text=Hi%2C%20I%20tried%20to%20send%20my%20assessment%20form%20but%20it%20did%20not%20go%20through." target="_blank" rel="noopener noreferrer" class="underline text-white">message us on WhatsApp</a> (+44 7511 219482).</span>
                     </div>
                 </div>
 
@@ -913,7 +919,7 @@
             <div>
                 <h4 class="text-white font-bold mb-5 text-sm tracking-wider uppercase">Services</h4>
                 <ul class="space-y-2 text-sm font-medium">
-                    <li><a href="calculator.html" class="hover:text-gold transition">Schengen Visa</a></li>
+                    <li><a href="schengen-visa-uk/" class="hover:text-gold transition">Schengen Visa</a></li>
                     <li><a href="refusal.html" class="hover:text-gold transition">Refusal Recovery</a></li>
                     <li><a href="student.html" class="hover:text-gold transition">Study Abroad</a></li>
                     <li><a href="work.html" class="hover:text-gold transition">Work in Europe</a></li>
@@ -1057,10 +1063,12 @@ window.subscribeNewsletter = async () => {
 
     const db  = getFirestore(app);
 
-    // Manual assessment saves to "assessments" collection per spec
+    // Keeps a copy of a sent assessment in the "assessments" collection.
+    // Returns true when saved, false when not. A failed copy never changes what
+    // the visitor sees: only the sheet save decides that.
     window._fbSaveAssessment = async (data) => {
-        try { await addDoc(collection(db, "assessments"), data); }
-        catch(e) { console.error("FB assessment:", e); }
+        try { await addDoc(collection(db, "assessments"), data); return true; }
+        catch (e) { console.error("[GVJ] The Firebase copy of the assessment failed:", e); return false; }
     };
 </script>
 
@@ -1073,6 +1081,42 @@ window.subscribeNewsletter = async () => {
     const QUICKSCAN_STRIPE = "https://book.stripe.com/28E4gygLremKd0Ogx50sU00";
     const WA               = "https://wa.me/447511219482";
     const EUR_GBP          = 0.85; // 1 EUR = 0.85 GBP (indicative — rates change daily, last checked 11 Oct 2026 via ECB reference rate)
+    const ASSESSMENT_SHEET_URL = 'https://script.google.com/macros/s/AKfycbxEvQ-kUJiX637FCWwfoSsj8gh7ChWRVbQfOxqlyGoR3mW5XT2LIf01tfz9HxOKxK__Lg/exec';
+
+    /* Trip timing. Under 15 days is probably too late to apply. Over 28 days (or no
+       date) only means "get a fresh statement later": advice, never a lower result. */
+    const TOO_LATE_DAYS       = 15;
+    const STATEMENT_FRESH_DAYS = 28;
+
+    /* ═══════════════════════════════════════════════════════
+       GOOGLE ANALYTICS STEPS
+       Only for visitors who chose "Accept all" cookies. Checked before every
+       event, so nothing waits in the queue to be sent if they accept later.
+       Never send names, emails, phone numbers, income or balance: only the
+       step, the result colour and the destination.
+    ═══════════════════════════════════════════════════════ */
+    function trackStep(eventName, details) {
+        let consent = null;
+        try { consent = localStorage.getItem('gvj_cookie_consent'); } catch (e) { /* storage blocked: treat as no */ }
+        if (consent !== 'all' || typeof window.gtag !== 'function') return;
+        window.gtag('event', eventName, details || {});
+    }
+
+    /* "Started" fires once, the first time someone touches a field in that tool. */
+    function trackFirstTouch(toolId, eventName) {
+        const tool = document.getElementById(toolId);
+        const onFirstTouch = () => {
+            trackStep(eventName);
+            tool.removeEventListener('focusin', onFirstTouch);
+        };
+        tool.addEventListener('focusin', onFirstTouch);
+    }
+
+    /* Today as YYYY-MM-DD in the visitor's own time zone, for the date pickers. */
+    function todayIso() {
+        const now = new Date();
+        return new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    }
 
     /* ═══════════════════════════════════════════════════════
        NAV + MODAL
@@ -1455,6 +1499,16 @@ window.subscribeNewsletter = async () => {
 
         document.getElementById('c_destination').addEventListener('change', onDestinationChange);
         document.getElementById('c_employment').addEventListener('change', onEmploymentChange);
+
+        // Past dates cannot be picked, and the return date cannot be before the start date.
+        const today = todayIso();
+        ['c_travel_date', 'm_date_from', 'm_date_to'].forEach((id) => { document.getElementById(id).min = today; });
+        document.getElementById('m_date_from').addEventListener('change', (event) => {
+            document.getElementById('m_date_to').min = event.target.value || today;
+        });
+
+        trackFirstTouch('tool-automated', 'calculator_started');
+        trackFirstTouch('tool-manual', 'assessment_started');
     });
 
     function onDestinationChange() {
@@ -1481,6 +1535,13 @@ window.subscribeNewsletter = async () => {
             const days = document.getElementById('c_days').value;
             if (!dest) { document.getElementById('c_destination').classList.add('error'); ok = false; } else document.getElementById('c_destination').classList.remove('error');
             if (!days || parseInt(days) < 1) { document.getElementById('c_days').classList.add('error'); ok = false; } else document.getElementById('c_days').classList.remove('error');
+
+            // The travel date is optional, but a date in the past is refused.
+            const travelDate = document.getElementById('c_travel_date').value;
+            const dateInPast = !!travelDate && daysUntil(travelDate) < 0;
+            document.getElementById('c_travel_date').classList.toggle('error', dateInPast);
+            document.getElementById('c-date-error').classList.toggle('hidden', !dateInPast);
+            if (dateInPast) ok = false;
         }
         if (stepIndex === 1) {
             const income  = document.getElementById('c_income').value;
@@ -1497,10 +1558,16 @@ window.subscribeNewsletter = async () => {
         return ok;
     }
 
+    const CALC_STEP_NAMES = ['Destination', 'Finances', 'Flags'];
+
     function calcNext(targetStep) {
         if (!calcValidate(calcStep)) return;
+        trackStep('calculator_step_finished', { step_number: calcStep + 1, step_name: CALC_STEP_NAMES[calcStep] });
         // Run calculation engine before showing result panel
-        if (calcStep === 2) runCalculation();
+        if (calcStep === 2) {
+            const result = runCalculation();
+            trackStep('calculator_result_shown', { result: result.colour, destination: result.destination, too_late: result.tooLate });
+        }
         const panels = getCalcPanels();
         panels[calcStep].classList.remove('active');
         calcStep = targetStep;
@@ -1523,11 +1590,23 @@ window.subscribeNewsletter = async () => {
     function getThreshold(dest, days, accom) {
         let dailyEUR = 0, minimumEUR = 0, entryEUR = 0, notes = '';
 
+        /*
+         * Spain is set in pounds, with the same figures as our Spain visa page
+         * (schengen-visa-uk/spain/): GBP 107 a day, at least GBP 960 in total.
+         * It has no euro figure, so the result shows pounds only.
+         */
+        if (dest === 'Spain') {
+            const SPAIN_DAILY_GBP = 107;
+            const SPAIN_MINIMUM_GBP = 960;
+            return {
+                dailyEUR: null, dailyGBP: SPAIN_DAILY_GBP,
+                totalEUR: null, totalGBP: Math.max(SPAIN_DAILY_GBP * days, SPAIN_MINIMUM_GBP),
+                minimumEUR: null, minGBP: SPAIN_MINIMUM_GBP, entryEUR: 0,
+                notes: 'Spain: GBP 107 a day, with a minimum of GBP 960 whatever the length of the trip (the same figures as our Spain visa page).',
+            };
+        }
+
         switch (dest) {
-            case 'Spain':
-                dailyEUR = 122.10; minimumEUR = 1098.90;
-                notes = `Spain: €122.10/day with a minimum total of €1,098.90 regardless of trip length (2026 rate, EU Official Journal C/2026/2444 — figures change annually, check before applying).`;
-                break;
             case 'France':
                 if (accom === 'hotel')  { dailyEUR = 65;    notes = `France: €65/day with pre-booked hotel proof (source: service-public.gouv.fr).`; }
                 else if (accom === 'hostel') { dailyEUR = 32.50; notes = `France: €32.50/day with hosted accommodation proof (source: service-public.gouv.fr).`; }
@@ -1587,17 +1666,18 @@ window.subscribeNewsletter = async () => {
         const T      = getThreshold(dest, days, accom);
         const checks = [];
         let ragScore = 0; // 0=green, 1=amber, 2=red
+        const required = requiredAmountText(T);
 
         // ── CHECK 1: Minimum Balance ──
         const meetsMin = balance >= T.totalGBP;
         const shortfall = Math.ceil(T.totalGBP - balance);
         if (meetsMin) {
             checks.push({ s:'pass', title:'Minimum Balance Threshold',
-                desc:`Your balance of <strong>£${balance.toLocaleString()}</strong> meets the ${dest} requirement of <strong>£${T.totalGBP.toLocaleString()} (€${T.totalEUR.toLocaleString()})</strong> for ${days} days. ${T.notes}` });
+                desc:`Your balance of <strong>£${balance.toLocaleString()}</strong> meets the ${dest} requirement of <strong>${required}</strong> for ${days} days. ${T.notes}` });
         } else {
             ragScore = 2;
             checks.push({ s:'fail', title:'Minimum Balance Threshold — SHORTFALL',
-                desc:`You need <strong>£${shortfall.toLocaleString()} more</strong>. ${dest} requires <strong>£${T.totalGBP.toLocaleString()} (€${T.totalEUR.toLocaleString()})</strong> for ${days} days. Current balance: £${balance.toLocaleString()}. ${T.notes}` });
+                desc:`You need <strong>£${shortfall.toLocaleString()} more</strong>. ${dest} requires <strong>${required}</strong> for ${days} days. Current balance: £${balance.toLocaleString()}. ${T.notes}` });
         }
 
         // ── CHECK 2: Funds Parking Risk ──
@@ -1626,25 +1706,22 @@ window.subscribeNewsletter = async () => {
                 desc:`${statHist === '6months' ? '6+ months' : '3 months'} of statement history meets standard Schengen requirements.` });
         }
 
-        // ── CHECK 4: 28-Day Statement Rule ──
-        if (travelDate) {
-            const today    = new Date(); today.setHours(0,0,0,0);
-            const travel   = new Date(travelDate);
-            const diffDays = Math.round((travel - today) / 86400000);
-            if (diffDays > 28) {
-                ragScore = Math.max(ragScore, 1);
-                checks.push({ s:'warn', title:'28-Day Bank Statement Rule',
-                    desc:`Your travel date is <strong>${diffDays} days away</strong>. Your current bank statement will be older than 28 days at time of submission. Many consulates ask for a statement no older than 28 days at the embassy appointment.` });
-            } else if (diffDays >= 0) {
-                checks.push({ s:'pass', title:'28-Day Bank Statement Rule',
-                    desc:`Travel date is ${diffDays} day${diffDays !== 1 ? 's' : ''} away. Your statement will be within the valid 28-day window at submission.` });
-            } else {
-                checks.push({ s:'warn', title:'28-Day Bank Statement Rule', desc:'Travel date appears to be in the past. Please verify your intended travel date.' });
-            }
-        } else {
+        // ── CHECK 4: How far away the trip is ──
+        // Past dates are refused at step 1, so daysAway is 0 or more, or null with no date.
+        const daysAway = travelDate ? daysUntil(travelDate) : null;
+        const tooLate  = daysAway !== null && daysAway < TOO_LATE_DAYS;
+        if (tooLate) {
+            // A real risk to the trip, so it does lower the result.
             ragScore = Math.max(ragScore, 1);
-            checks.push({ s:'warn', title:'28-Day Bank Statement Rule',
-                desc:'No travel date entered. Many consulates ask for a bank statement no older than 28 days at submission. Enter your travel date above for a precise check.' });
+            checks.push({ s:'warn', title:'Your trip is probably too soon',
+                desc:`Your trip is <strong>${daysAway} day${daysAway !== 1 ? 's' : ''} away</strong>. Embassies usually need at least 15 days to decide, and appointments are often booked weeks ahead, so it is probably too late to apply for these dates. Message us before you book anything.` });
+        } else if (daysAway !== null && daysAway <= STATEMENT_FRESH_DAYS) {
+            checks.push({ s:'pass', title:'Bank Statement Timing',
+                desc:`Your trip is ${daysAway} days away, so a statement you get now will still be recent at your appointment.` });
+        } else {
+            // More than 28 days away, or no date: advice only, never a lower result.
+            checks.push({ s:'advice', title:'Bank Statement Timing',
+                desc:'Get a new bank statement close to your appointment.' });
         }
 
         // ── CHECK 5: Employment Consistency ──
@@ -1680,24 +1757,38 @@ window.subscribeNewsletter = async () => {
                 desc:'No prior refusals declared. A clean record strengthens the credibility of your application file.' });
         }
 
-        renderResult(checks, ragScore, T, dest, days);
+        renderResult(checks, ragScore, T, dest, days, tooLate);
+        return { colour: ['green', 'amber', 'red'][ragScore], destination: dest, tooLate };
+    }
+
+    /* "£X (€Y)", or just "£X" for a country set in pounds (Spain). */
+    function requiredAmountText(T) {
+        const pounds = `£${T.totalGBP.toLocaleString()}`;
+        return T.totalEUR === null ? pounds : `${pounds} (€${T.totalEUR.toLocaleString()})`;
     }
 
     /* ═══════════════════════════════════════════════════════
        RENDER RESULT
     ═══════════════════════════════════════════════════════ */
-    function renderResult(checks, ragScore, T, dest, days) {
+    function renderResult(checks, ragScore, T, dest, days, tooLate) {
         const cfg = [
             { label:'FINANCIALLY STRONG',  tag:'All checks passed',      cls:'verdict-green', ic:'fa-circle-check',       icCol:'#22c55e', hex:'#22c55e' },
             { label:'REVIEW RECOMMENDED',  tag:'Amber flags detected',    cls:'verdict-amber', ic:'fa-triangle-exclamation',icCol:'#eab308', hex:'#eab308' },
             { label:'DO NOT SUBMIT YET',   tag:'Critical issues found',   cls:'verdict-red',   ic:'fa-circle-xmark',       icCol:'#ef4444', hex:'#ef4444' },
         ][ragScore];
 
+        // Advice rows are neither a pass nor a flag, so they are left out of both counts.
         const passCount = checks.filter(c => c.s === 'pass').length;
-        const flagCount = checks.length - passCount;
+        const flagCount = checks.filter(c => c.s === 'warn' || c.s === 'fail').length;
+
+        const tooLateBanner = tooLate ? `
+            <div id="calc-too-late" class="bg-[#131920] rounded-xl p-4 mb-5" style="border:1px solid rgba(234,179,8,0.6)">
+                <p class="text-white text-sm font-bold mb-1"><i class="fa-solid fa-triangle-exclamation mr-1" style="color:#eab308"></i>It is probably too late to apply for these dates.</p>
+                <p class="text-[#adb8c4] text-xs leading-relaxed">Your trip is less than 15 days away. Message us on <a href="${WA}" target="_blank" rel="noopener noreferrer" class="underline" style="color:var(--brand-gold)">WhatsApp</a> before you book anything.</p>
+            </div>` : '';
 
         const rows = checks.map(c => {
-            const iconMap = { pass:'fa-check', warn:'fa-triangle-exclamation', fail:'fa-xmark' };
+            const iconMap = { pass:'fa-check', warn:'fa-triangle-exclamation', fail:'fa-xmark', advice:'fa-circle-info' };
             return `<div class="check-row">
                 <div class="check-icon ${c.s}"><i class="fa-solid ${iconMap[c.s]}"></i></div>
                 <div><p class="text-white font-semibold text-sm mb-0.5">${c.title}</p>
@@ -1740,14 +1831,16 @@ window.subscribeNewsletter = async () => {
             </div>`;
 
         document.getElementById('calc-result-output').innerHTML = `
+            ${tooLateBanner}
             <div class="verdict-box ${cfg.cls} mb-6">
                 <i class="fa-solid ${cfg.ic} text-3xl mb-3 block" style="color:${cfg.icCol}"></i>
                 <p class="text-xs font-bold uppercase tracking-widest opacity-60 mb-1">${dest} · ${days} day${days !== 1 ? 's' : ''} · Forensic Verdict</p>
                 <h3 class="text-2xl font-black text-white mb-1" style="font-family:'Cormorant Garamond',serif;">${cfg.label}</h3>
                 <span class="inline-block px-4 py-1 border rounded-full text-xs font-bold mt-1" style="color:${cfg.hex}; border-color:${cfg.hex}">${cfg.tag}</span>
                 <div class="mt-4 flex flex-wrap justify-center gap-5 text-xs font-medium text-[#7a8899]">
-                    <span>Required: <strong class="text-white">£${T.totalGBP.toLocaleString()} (€${T.totalEUR.toLocaleString()})</strong></span>
-                    <span>${T.dailyEUR ? `Daily rate: <strong class="text-white">€${T.dailyEUR}/day (£${T.dailyGBP}/day)</strong>` : ''}</span>
+                    <span>Required: <strong class="text-white">${requiredAmountText(T)}</strong></span>
+                    <span>${T.dailyEUR ? `Daily rate: <strong class="text-white">€${T.dailyEUR}/day (£${T.dailyGBP}/day)</strong>`
+                        : (T.dailyGBP ? `Daily rate: <strong class="text-white">£${T.dailyGBP}/day</strong>` : '')}</span>
                 </div>
                 <div class="mt-3 flex justify-center gap-5 text-xs">
                     <span class="text-green-400 font-bold">${passCount} passed</span>
@@ -1795,11 +1888,36 @@ window.subscribeNewsletter = async () => {
             if (!fieldOk) { el.classList.add('error'); ok = false; }
             else el.classList.remove('error');
         });
+        if (idx === 1 && !tripDatesOk()) ok = false;
         return ok;
     }
 
+    /* The trip cannot start in the past, and cannot end before it starts. */
+    function tripDatesOk() {
+        const from  = document.getElementById('m_date_from');
+        const to    = document.getElementById('m_date_to');
+        const error = document.getElementById('m-date-error');
+        let problem = '';
+        if (from.value && daysUntil(from.value) < 0) {
+            problem = 'The travel date cannot be in the past.';
+            from.classList.add('error');
+        } else if (from.value && to.value && to.value < from.value) {
+            problem = 'The return date cannot be before the start date.';
+            to.classList.add('error');
+        }
+        error.textContent = problem;
+        error.classList.toggle('hidden', !problem);
+        return !problem;
+    }
+
+    const MANUAL_STEP_NAMES = ['Personal', 'Trip', 'Finances', 'History'];
+
     function manualNext(n) {
         if (!manualValidate(manualStep)) return;
+        // The last step (History) is counted when the form is sent, in submitManualForm.
+        if (n > manualStep && manualStep < 3) {
+            trackStep('assessment_step_finished', { step_number: manualStep + 1, step_name: MANUAL_STEP_NAMES[manualStep] });
+        }
         const panels = getManualPanels();
         panels[manualStep].classList.remove('active');
         manualStep = n;
@@ -1862,37 +1980,54 @@ window.subscribeNewsletter = async () => {
             heardAboutUs:      document.getElementById('m_source').value,
             additionalNotes:   document.getElementById('m_notes').value.trim(),
             timestamp:         new Date().toISOString(),
-            source:            'manual_assessment', // per spec
-            turnstileToken:    turnstileToken // Apps Script must verify this before writing the row
+            source:            'manual_assessment'
         };
+        // These 21 fields are exactly what the Firestore rule for "assessments" accepts.
+        // The robot-check answer goes to the Google script only; it is never saved.
 
-        if (window._fbSaveAssessment) {
-            await window._fbSaveAssessment(payload);
-        }
+        trackStep('assessment_step_finished', { step_number: 4, step_name: MANUAL_STEP_NAMES[3] });
 
-        // Not mode:'no-cors' — we need to read whether the Apps Script
-        // actually verified the token and wrote the row, not just that the
-        // request left the browser. If this response ever turns out to be
-        // unreadable in practice (Apps Script CORS behaviour can be
-        // inconsistent), every failure mode below still lands in the catch
-        // and shows a clear error — it never hangs silently.
+        // 1. The Google script puts the assessment in the sheet. This is the step that
+        //    decides what the visitor sees. Not mode:'no-cors': we need to read its answer.
+        //    Any failure, including an unreadable answer, lands in the catch.
         try {
-            const res = await fetch('https://script.google.com/macros/s/AKfycbxEvQ-kUJiX637FCWwfoSsj8gh7ChWRVbQfOxqlyGoR3mW5XT2LIf01tfz9HxOKxK__Lg/exec', {
+            const res = await fetch(ASSESSMENT_SHEET_URL, {
                 method: 'POST',
                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                body: JSON.stringify(payload)
+                body: JSON.stringify({ ...payload, turnstileToken: turnstileToken })
             });
             const result = await res.json();
-            if (result.success === false) {
-                throw new Error(result.error || 'verification_failed');
+            // The new script answers { success }, the old one { ok }: either saying false is a failure.
+            if (result.success === false || result.ok === false) {
+                throw new Error(result.error || 'not_saved');
             }
-            manualNext(4);
         } catch (err) {
-            console.error('[GVJ] Submission error:', err);
+            console.error('[GVJ] The assessment could not be sent to the sheet:', err);
+            // Keep the Firebase copy anyway, so we still have their details.
+            await saveFirebaseCopyOnce(payload);
             document.getElementById('manual-submit-error').classList.remove('hidden');
             btn.innerHTML = 'Submit Profile <i class="fa-solid fa-paper-plane"></i>';
             btn.disabled = false;
+            // Each robot-check answer works only once, so ask for a fresh one before a retry.
+            if (window.turnstile) window.turnstile.reset();
+            return;
         }
+
+        // 2. A copy is kept in Firebase. The sheet already has it, so if only this copy
+        //    fails the visitor still sees success (the failure is logged in the console).
+        await saveFirebaseCopyOnce(payload);
+
+        trackStep('assessment_sent');
+        manualNext(4);
+    }
+
+    // The Firebase copy is saved at most once per visit. If the sheet failed and the
+    // visitor tries again, the copy from the first try is already there, so no second
+    // one is made. If the copy itself failed, the next try attempts it again.
+    let firebaseCopySaved = false;
+    async function saveFirebaseCopyOnce(payload) {
+        if (firebaseCopySaved || !window._fbSaveAssessment) return;
+        firebaseCopySaved = await window._fbSaveAssessment(payload);
     }
 </script>
 
