@@ -564,3 +564,35 @@ a:hover { color: var(--brand-gold-light); text-decoration-color: var(--brand-gol
         transition: none;
     }
 }
+
+/* Short page layout (Spain sample): the main answers box and the question-named drop-downs. */
+.schengen-key-answers {
+    background: rgba(201, 168, 76, 0.08);
+    border: 1px solid rgba(201, 168, 76, 0.35);
+    border-radius: 12px;
+    padding: 18px 18px 6px;
+}
+.schengen-key-answers h2 { margin-bottom: 14px; }
+.schengen-key-list { margin: 0; }
+.schengen-key-list dt { color: var(--brand-gold); font-weight: 700; font-size: var(--size-small); text-transform: uppercase; letter-spacing: 0.06em; }
+.schengen-key-list dd { margin: 2px 0 14px; color: var(--text-primary); }
+.schengen-more { margin-top: 10px; }
+.schengen-more summary {
+    cursor: pointer;
+    color: var(--brand-gold-light);
+    font-weight: 600;
+    font-size: var(--size-small);
+    list-style: none;
+    min-height: 32px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.schengen-more summary::-webkit-details-marker { display: none; }
+.schengen-more summary::before { content: '+'; display: inline-block; width: 1em; font-weight: 700; color: var(--brand-gold); }
+.schengen-more[open] summary::before { content: '\2212'; }
+.schengen-more summary:focus-visible { outline: 2px solid var(--brand-gold-light); outline-offset: 2px; }
+.schengen-more__body { padding: 6px 0 2px 1.5em; font-size: var(--size-small); color: var(--text-body); }
+.schengen-more__body p { margin: 0 0 0.6em; }
+.schengen-more__body ul { margin: 0; padding-left: 18px; }
+.schengen-checklist .schengen-more { margin: 8px 0 0 25px; }
