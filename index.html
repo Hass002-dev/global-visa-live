@@ -46,6 +46,12 @@
     <script src="./cookie-consent.js"></script>
 
     <style>
+        /* Home headline on phones: always two lines, "Stop Visa Refusals" then "Before They Happen."
+           The text gets smaller with the screen instead of breaking a line. It is never bigger
+           than the old 48px, and from 768px wide the computer size (md:text-7xl) takes over. */
+        @media (max-width: 767px) {
+            .hero-headline { font-size: clamp(2rem, calc((100vw - 2rem) * 0.13), 3rem); }
+        }
         :root {
             --bg-primary: #080c10;
             --bg-secondary: #0f1419;
@@ -744,7 +750,7 @@
             <span class="text-gold text-xs font-bold tracking-widest uppercase">Schengen visa help · UK and West Africa</span>
         </div>
 
-        <h1 class="text-5xl md:text-7xl font-black text-white mb-6 leading-[1.05]" style="font-family:'Cormorant Garamond',serif;">
+        <h1 class="hero-headline md:text-7xl font-black text-white mb-6 leading-[1.05]" style="font-family:'Cormorant Garamond',serif;">
             Stop Visa Refusals<br>
             <em class="text-gold">Before They Happen.</em>
         </h1>

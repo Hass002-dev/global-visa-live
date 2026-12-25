@@ -29,8 +29,15 @@
         document.head.appendChild(s);
     }
 
+    /* Phones get the WhatsApp button only. The live chat bubble is for computers,
+       so it is not loaded on screens narrower than 768px (the site's phone layout). */
+    function isPhoneScreen() {
+        return !!(window.matchMedia && window.matchMedia('(max-width: 767px)').matches);
+    }
+
     function loadTawk() {
         if (window._gvjTawkLoaded) return;
+        if (isPhoneScreen()) return;
         window._gvjTawkLoaded = true;
         window.Tawk_API = window.Tawk_API || {};
         window.Tawk_LoadStart = new Date();
