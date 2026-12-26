@@ -58,7 +58,9 @@
         var sendButton = document.getElementById('schengen-send-checklist');
         var sentNotice = document.getElementById('schengen-checklist-sent');
         if (!sendButton) return;
-        var countryName = document.querySelector('.schengen-hero h1').textContent.split(' ')[0];
+        // The title starts with a flag (e.g. '🇪🇸 Spain Schengen visa…'), so use the first real word: the country name.
+        var titleWords = document.querySelector('.schengen-hero h1').textContent.trim().split(/\s+/);
+        var countryName = titleWords.filter(function (word) { return /[A-Za-z]/.test(word); })[0] || 'Schengen';
         sendButton.addEventListener('click', function () {
             var items = activeChecklistItems();
             var lines = [
