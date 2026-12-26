@@ -978,6 +978,10 @@ document.getElementById('file-input-global').addEventListener('change', async (e
         showUploadError(catId, 'File too large. Maximum file size is 10MB.');
         return;
     }
+    if (!(await realKindOf(file))) {
+        showUploadError(catId, NOT_A_REAL_DOCUMENT);
+        return;
+    }
 
     const btn     = document.getElementById(`upload-btn-${catId}`);
     const progDiv = document.getElementById(`upload-progress-${catId}`);
@@ -1180,6 +1184,27 @@ function uploadTypeFor(file) {
     return endings[file.name.split('.').pop().toLowerCase()] || null;
 }
 
+// A file's name and type can lie, but every real PDF and photo starts with a
+// known code. This reads the start of the file and returns 'pdf', 'jpeg', 'png'
+// or 'heic', or null if it is none of these. A Google function runs the same
+// check after upload (gvj-website-functions/functions/file-kind.js): keep both
+// lists the same.
+const NOT_A_REAL_DOCUMENT = 'This file is not a real PDF or photo. Please save it again as a PDF, JPG or PNG, then upload it.';
+const HEIC_NAMES = ['heic', 'heix', 'hevc', 'hevx', 'heim', 'heis', 'hevm', 'hevs', 'mif1', 'msf1'];
+
+async function realKindOf(file) {
+    const bytes = new Uint8Array(await file.slice(0, 1024).arrayBuffer());
+    const text  = (from, to) => String.fromCharCode(...bytes.slice(from, to));
+    const startsWith = (code) => code.every((value, i) => bytes[i] === value);
+
+    if (bytes.length < 4) return null;
+    if (startsWith([0xff, 0xd8, 0xff])) return 'jpeg';
+    if (startsWith([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])) return 'png';
+    if (text(4, 8) === 'ftyp' && HEIC_NAMES.includes(text(8, 12))) return 'heic';
+    if (text(0, 1024).includes('%PDF-')) return 'pdf';
+    return null;
+}
+
 // Calls onStall if nothing happens for the given time. Each progress update
 // restarts the clock, so a slow but moving upload is never cut off.
 function stallTimer(milliseconds, onStall) {
@@ -1321,6 +1346,11 @@ async function handleAdditionalFileChange(e, cardId) {
     }
     if (file.size > 10 * 1024 * 1024) {
         if (statusEl) { statusEl.textContent = 'File too large. Maximum size is 10MB.'; statusEl.style.color = '#ef4444'; statusEl.style.fontWeight = '700'; }
+        if (progDiv)  progDiv.classList.remove('hidden');
+        return;
+    }
+    if (!(await realKindOf(file))) {
+        if (statusEl) { statusEl.textContent = NOT_A_REAL_DOCUMENT; statusEl.style.color = '#ef4444'; statusEl.style.fontWeight = '700'; }
         if (progDiv)  progDiv.classList.remove('hidden');
         return;
     }

@@ -908,7 +908,11 @@ window.downloadClientFile = async (button) => {
         button.innerHTML = label;
     } catch (e) {
         console.error('[GVJ Admin] File download failed:', e.code);
-        button.textContent = 'Could not download. Try again';
+        // The upload checker moves fake files to the quarantine folder, so the
+        // file is no longer where the client's record says it is.
+        button.textContent = e.code === 'storage/object-not-found'
+            ? 'File not found. It may have been blocked as unsafe: check your alerts'
+            : 'Could not download. Try again';
     } finally {
         button.disabled = false;
     }

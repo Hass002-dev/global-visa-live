@@ -108,6 +108,23 @@ try {
   check('the extra document is saved', !!r.additionalDocuments?.[0]?.path, JSON.stringify(r.additionalDocuments))
   check('no link is saved with the extra document', !!r.additionalDocuments?.[0] && !('fileURL' in r.additionalDocuments[0]), JSON.stringify(r.additionalDocuments))
   check('nothing in the record opens without signing in', !/token=|alt=media/.test(JSON.stringify(r)), JSON.stringify(r).slice(0, 300))
+
+  // ---- D9: a program renamed .pdf is refused in the browser, before any upload
+  const fakeFile = path.join(run, 'statement.pdf')
+  fs.writeFileSync(fakeFile, Buffer.from('MZ\x90\x00\x03\x00\x00\x00 made-up fake program', 'latin1'))
+  const NOT_REAL = 'This file is not a real PDF or photo'
+  await js('triggerUpload("bank"); true'); await chooseFile('#file-input-global', fakeFile)
+  await until(`(document.getElementById('upload-pct-bank')?.innerText || '').includes('${NOT_REAL}')`, 'fake file message')
+    .then(() => check('a fake PDF is refused with a clear message', true)).catch(e => check('a fake PDF is refused with a clear message', false, e.message.slice(0, 200)))
+  await js('addAdditionalDocCard(); true')
+  const fakeCard = await js('document.getElementById("additional-doc-cards").lastElementChild.id')
+  await js(`document.getElementById('${fakeCard}-label').value='Fake'; true`)
+  await chooseFile(`#${fakeCard}-input`, fakeFile)
+  await until(`(document.getElementById('${fakeCard}-status')?.innerText || '').includes('${NOT_REAL}')`, 'fake extra document message')
+    .then(() => check('a fake extra document is refused with a clear message', true)).catch(e => check('a fake extra document is refused with a clear message', false, e.message.slice(0, 200)))
+  await sleep(1500)
+  r = await get('clients/' + amara)
+  check('nothing is saved for the fake files', !r.documents?.bank && (r.additionalDocuments || []).length === 1, JSON.stringify(r.documents) + ' / ' + (r.additionalDocuments || []).length)
   await go(PORTAL)
   await until('document.getElementById("additional-doc-saved")?.innerText.includes("Sponsor letter")', 'saved list after reload')
   check('the client still sees their uploads after a refresh', true)
@@ -144,7 +161,7 @@ try {
   check('a PDF named like a program is saved as .pdf', odd.endsWith('.pdf') && !odd.endsWith('.exe'), odd)
   check('a path into another client folder is not offered', !(await press('/passport/other.pdf')) && await js(`${modal}.innerText.includes('File unavailable')`))
   await press('kofi/ties/')
-  await until(`${modal}.innerText.includes('Could not download')`, 'missing file message').then(() => check('a missing file shows a clear message', true)).catch(e => check('a missing file shows a clear message', false, e.message.slice(0, 200)))
+  await until(`${modal}.innerText.includes('File not found. It may have been blocked as unsafe')`, 'missing file message').then(() => check('a missing file shows a clear message', true)).catch(e => check('a missing file shows a clear message', false, e.message.slice(0, 200)))
   check('no script errors', errors.length === 0, errors.slice(0, 3).join(' | '))
 } catch (e) {
   bad++; console.log('FAIL stopped: ' + e.message.slice(0, 500))
