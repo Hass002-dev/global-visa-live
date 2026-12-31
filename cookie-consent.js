@@ -175,3 +175,63 @@
         init();
     }
 })();
+
+/* ── VISA CENTRE CHECKER ANNOUNCEMENT ──
+   A small card near the top of the page that points visitors to the checker.
+   It shows once per visit, stays for a few seconds, then goes away by itself. */
+(function () {
+    var SHOW_AFTER_MS = 1200;
+    var STAY_FOR_MS   = 8000;
+    var SEEN_KEY      = 'gvj_checker_popup_seen';
+
+    if (location.pathname.indexOf('routing-checker') !== -1) return; // already there
+
+    // Some browsers block storage. Then the card may simply show again.
+    function alreadySeen() {
+        try { return sessionStorage.getItem(SEEN_KEY) === 'yes'; } catch (e) { return false; }
+    }
+    function rememberSeen() {
+        try { sessionStorage.setItem(SEEN_KEY, 'yes'); } catch (e) {}
+    }
+
+    function showCard() {
+        var style = document.createElement('style');
+        style.textContent =
+            '#gvj-checker-popup{position:fixed;z-index:9000;top:88px;right:16px;width:min(320px,calc(100vw - 32px));box-sizing:border-box;' +
+            'background:#131920;border:1px solid #c9a84c;border-radius:14px;padding:14px 40px 14px 16px;box-shadow:0 12px 32px rgba(0,0,0,.45);' +
+            "font-family:'DM Sans',sans-serif;line-height:1.45;opacity:0;transform:translateY(-8px);transition:opacity .5s,transform .5s}" +
+            '#gvj-checker-popup.is-showing{opacity:1;transform:none}' +
+            '#gvj-checker-popup strong{display:block;color:#e8c97a;font-size:14px}' +
+            '#gvj-checker-popup span{display:block;color:#eef2f7;font-size:13px;margin:4px 0 8px}' +
+            '#gvj-checker-popup a{color:#e8c97a;font-size:13px;font-weight:700;text-decoration:underline}' +
+            '#gvj-checker-popup button{position:absolute;top:6px;right:8px;background:none;border:0;color:#adb8c4;font-size:22px;cursor:pointer;padding:2px 6px}';
+
+        var card = document.createElement('div');
+        card.id = 'gvj-checker-popup';
+        card.setAttribute('role', 'status');
+        card.innerHTML =
+            '<strong>New: where do you apply?</strong>' +
+            '<span>Find your Schengen visa centre with our free checker.</span>' +
+            '<a href="/routing-checker.html">Find my visa centre</a>' +
+            '<button type="button" aria-label="Close">&times;</button>';
+
+        function close() {
+            card.classList.remove('is-showing');
+            setTimeout(function () { card.remove(); }, 500);
+        }
+        card.querySelector('button').addEventListener('click', close);
+
+        document.head.appendChild(style);
+        document.body.appendChild(card);
+        rememberSeen();
+        setTimeout(function () { card.classList.add('is-showing'); }, 50);
+        setTimeout(close, STAY_FOR_MS);
+    }
+
+    function start() {
+        if (!alreadySeen()) setTimeout(showCard, SHOW_AFTER_MS);
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+    else start();
+})();

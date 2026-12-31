@@ -1,0 +1,3384 @@
+{
+ "generated": "2026-12-25",
+ "lastChecked": "2026-12-24",
+ "scope": "Short-stay tourist visas for people who live in the United Kingdom.",
+ "allCountries": [
+  {
+   "field": "fee_adult",
+   "text": "€90. You pay in pounds, about £75 to 81. The pound price changes, so we show euros.",
+   "source": "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy/applying-schengen-visa_en"
+  },
+  {
+   "field": "fee_child_6_11",
+   "text": "€45. Bulgaria, Croatia and Greece: free under 12.",
+   "source": "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy/applying-schengen-visa_en"
+  },
+  {
+   "field": "earliest",
+   "text": "6 months before you travel.",
+   "source": "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy/applying-schengen-visa_en"
+  },
+  {
+   "field": "latest",
+   "text": "15 days before you travel.",
+   "source": "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy/applying-schengen-visa_en"
+  },
+  {
+   "field": "processing",
+   "text": "15 days, up to 45 if they need more papers.",
+   "source": "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy/applying-schengen-visa_en"
+  },
+  {
+   "field": "nationality_rules",
+   "text": "Gambia: decisions take 45 days, all papers are always needed, and no multiple-entry visas. Normal €90 fee.",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32021D1781"
+  },
+  {
+   "field": "nationality_rules",
+   "text": "Guinea: the same three rules since 10 July 2026.",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32026D1733"
+  },
+  {
+   "field": "nationality_rules",
+   "text": "Nigeria: at least one Schengen country asks to be consulted first, so allow extra time. Gambia, Ghana, Sierra Leone, Guinea and Senegal are not on that list.",
+   "source": "https://home-affairs.ec.europa.eu/document/download/e6139169-6ec7-4374-a50a-eb2333411e3f_en?filename=Annex-16_en.pdf"
+  },
+  {
+   "field": "biometrics",
+   "text": "Fingerprints the first time. They can be reused for 59 months. Under 12s do not give them.",
+   "source": "https://vistos.mne.gov.pt/en/short-stay-visas-schengen/general-information/biometric-identifiers"
+  }
+ ],
+ "centres": [
+  {
+   "country": "Italy",
+   "iso": "IT",
+   "operator": "VFS Global",
+   "operatorShortName": "VFS Global",
+   "bookingUrl": "https://visa.vfsglobal.com/gbr/en/ita/book-an-appointment",
+   "officialInfoUrl": "https://conslondra.esteri.it/en/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/",
+   "representationNote": "No representation: Italy takes its own applications in London.",
+   "jurisdictionNote": "People in Scotland and Northern Ireland can book in Edinburgh. London decides every application.",
+   "handInAt": "VFS Global in London, Manchester and Edinburgh. People in Scotland and Northern Ireland use the Edinburgh visa centre.",
+   "doNotGoTo": "The Italian consulate in Edinburgh. London's consulate runs all visas for the UK.",
+   "handInSource": "https://consedimburgo.esteri.it/en/?p=242",
+   "centres": [
+    {
+     "city": "London",
+     "address": "Ground Floor, 8-20 Pocock Street, London SE1 0BW",
+     "hours": "Mon-Fri 08:30-17:30, collection 16:00-17:30",
+     "appointmentOnly": true,
+     "phone": "VFS +44 20 3966 4980 (Mon-Fri 09:00-19:00). Consulate: consolato.londra@esteri.it",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 17:30",
+      "collect": "16:00 to 17:30",
+      "phone": "+44 20 3966 4980 (Mon to Fri, 09:00 to 19:00)"
+     }
+    },
+    {
+     "city": "Manchester",
+     "address": "50 Devonshire Street North, Manchester M12 6JH",
+     "hours": "Mon-Fri 08:30-15:00, collection 16:00-17:30",
+     "appointmentOnly": true,
+     "phone": "VFS +44 20 3966 4980 (Mon-Fri 09:00-19:00). Consulate: consolato.londra@esteri.it",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 15:00",
+      "collect": "16:00 to 17:30",
+      "phone": "+44 20 3966 4980 (Mon to Fri, 09:00 to 19:00)"
+     }
+    },
+    {
+     "city": "Edinburgh",
+     "address": "1 Rennie's Isle, Leith, Edinburgh EH6 6QT",
+     "hours": "Mon-Fri 08:30-15:00",
+     "appointmentOnly": true,
+     "phone": "VFS +44 20 3966 4980 (Mon-Fri 09:00-19:00). Consulate: consolato.londra@esteri.it",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 15:00",
+      "phone": "+44 20 3966 4980 (Mon to Fri, 09:00 to 19:00)"
+     }
+    }
+   ],
+   "earliest": "6 months before travel",
+   "latest": "15 calendar days before travel",
+   "processingDays": {
+    "typical": 15,
+    "max": 45,
+    "unit": "calendar days",
+    "note": "15 days, up to 45. Manchester and Edinburgh take about 2 working days more."
+   },
+   "feeEur": 90,
+   "feeNote": "€90. About £77.20.",
+   "childFee": "€45. About £38.60.",
+   "serviceFeeNote": "£13.06",
+   "nationalityNotes": [
+    "Citizens of Pakistan, Afghanistan, Iraq, Palestine and Yemen must give their parents' full names.",
+    "Gambia: decisions take 45 days, all papers are always needed, and no multiple-entry visas. Normal €90 fee.",
+    "Guinea: since 10 July 2026 decisions take 45 days, all papers are always needed, and no multiple-entry visas."
+   ],
+   "lastChecked": "2026-12-24",
+   "sources": [
+    "https://assets.ctfassets.net/xxg4p8gt3sg6/3ScFnwYY3iIJ0s2EuPTfnb/be4d04fef05d0ae63f122039a2020c45/checklikst_schengen_visa_tourist_2024.pdf",
+    "https://consedimburgo.esteri.it/en/?p=242",
+    "https://conslondra.esteri.it/en/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/",
+    "https://conslondra.esteri.it/en/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/minors/",
+    "https://conslondra.esteri.it/en/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/tourism/",
+    "https://visa.vfsglobal.com/gbr/en/ita/attend-centre",
+    "https://visa.vfsglobal.com/gbr/en/ita/london#tourist",
+    "https://visa.vfsglobal.com/one-pager/italy/uk/london/"
+   ],
+   "verified": true,
+   "contacts": [
+    {
+     "label": "Italian Consulate",
+     "email": "consolato.londra@esteri.it"
+    }
+   ],
+   "fees": {
+    "adult": "€90 (about £77.20)",
+    "child": "€45 (about £38.60)",
+    "centre": "£13.06"
+   }
+  },
+  {
+   "country": "Switzerland",
+   "iso": "CH",
+   "operator": "VFS Global",
+   "operatorShortName": "VFS Global",
+   "bookingUrl": "https://visa.vfsglobal.com/gbr/en/che/book-an-appointment",
+   "officialInfoUrl": "https://www.schweiz-vereinigteskoenigreich.eda.admin.ch/en/visa-entry-to-and-residence-in-switzerland",
+   "representationNote": "No representation needed: Switzerland handles its own applications in London.",
+   "jurisdictionNote": "The London consular centre covers the whole UK. You can use any centre.",
+   "handInAt": "VFS Global in London, Manchester and Edinburgh.",
+   "doNotGoTo": "The Swiss embassy. VFS is the only place allowed to take them.",
+   "handInSource": "https://www.schweiz-vereinigteskoenigreich.eda.admin.ch/en/visa-entry-to-and-residence-in-switzerland",
+   "centres": [
+    {
+     "city": "London",
+     "address": "66 Wilson Street, London EC2A 2BT",
+     "hours": "Mon-Fri 08:00-16:00, collection 16:00-17:30",
+     "appointmentOnly": true,
+     "phone": "VFS call centre +44 8455 943 758 (08:30-17:30). Embassy visa email london.visa@eda.admin.ch",
+     "lines": {
+      "handIn": "Mon to Fri, 08:00 to 16:00",
+      "collect": "16:00 to 17:30",
+      "phone": "+44 8455 943 758 (08:30 to 17:30)"
+     }
+    },
+    {
+     "city": "Manchester",
+     "address": "50 Devonshire Street North, Manchester M12 6JH",
+     "hours": "Mon-Fri 08:00-17:30, collection 16:00-17:30",
+     "appointmentOnly": true,
+     "phone": "VFS call centre +44 8455 943 758 (08:30-17:30). Embassy visa email london.visa@eda.admin.ch",
+     "lines": {
+      "handIn": "Mon to Fri, 08:00 to 17:30",
+      "collect": "16:00 to 17:30",
+      "phone": "+44 8455 943 758 (08:30 to 17:30)"
+     }
+    },
+    {
+     "city": "Edinburgh",
+     "address": "1 Rennie's Isle, Leith, Edinburgh EH6 6QT",
+     "hours": "Mon-Fri 08:00-17:30, collection 16:00-17:30",
+     "appointmentOnly": true,
+     "phone": "VFS call centre +44 8455 943 758 (08:30-17:30). Embassy visa email london.visa@eda.admin.ch",
+     "lines": {
+      "handIn": "Mon to Fri, 08:00 to 17:30",
+      "collect": "16:00 to 17:30",
+      "phone": "+44 8455 943 758 (08:30 to 17:30)"
+     }
+    }
+   ],
+   "earliest": "6 months before travel",
+   "latest": "15 days before travel",
+   "processingDays": {
+    "typical": 15,
+    "max": 45,
+    "unit": "calendar days",
+    "note": "Allow at least 15 days, plus 2 days in Manchester and Edinburgh."
+   },
+   "feeEur": 90,
+   "feeNote": "€90. About £79.",
+   "childFee": "€45 / £40",
+   "serviceFeeNote": "£20 including VAT",
+   "nationalityNotes": [
+    "Some nationalities need consultation with other Schengen states and take longer."
+   ],
+   "news": [
+    "The Swiss embassy is closed from 22 December 2026 to 3 January 2027."
+   ],
+   "lastChecked": "2026-12-24",
+   "sources": [
+    "https://assets.ctfassets.net/xxg4p8gt3sg6/7fastJfOKT0rhD1k5jg3I/98c0a1926c7b020705a2e977e950db6e/Toursim-Checklist-oct-2025.pdf",
+    "https://visa.vfsglobal.com/gbr/en/che/",
+    "https://visa.vfsglobal.com/gbr/en/che/attend-centre",
+    "https://www.eda.admin.ch/contacts/en/EDAVis/L/480.html",
+    "https://www.schweiz-vereinigteskoenigreich.eda.admin.ch/dam/en/eda-cms/xLDLSy1Kvg7o/uk-tourist-visa_EN.pdf",
+    "https://www.schweiz-vereinigteskoenigreich.eda.admin.ch/dam/en/eda-cms/yASbNed16-J3/UK-Irland-gebuehrentabelle_EN.pdf",
+    "https://www.schweiz-vereinigteskoenigreich.eda.admin.ch/en/application-schengen-visa-procedure",
+    "https://www.schweiz-vereinigteskoenigreich.eda.admin.ch/en/visa-entry-to-and-residence-in-switzerland",
+    "https://www.vfsglobal.com/one-pager/switzerland/uk/english/index.html",
+    "https://www.vfsglobal.com/one-pager/switzerland/uk/english/pdf/Toursim-Checklist-oct-2025.pdf"
+   ],
+   "verified": true,
+   "contacts": [
+    {
+     "label": "Swiss Embassy, visa section",
+     "email": "london.visa@eda.admin.ch"
+    }
+   ],
+   "fees": {
+    "adult": "€90 (about £79)",
+    "child": "€45 (£40)",
+    "centre": "£20, including VAT"
+   }
+  },
+  {
+   "country": "Liechtenstein",
+   "iso": "LI",
+   "operator": "Switzerland takes the application, through VFS Global.",
+   "operatorShortName": "VFS Global",
+   "bookingUrl": "https://visa.vfsglobal.com/gbr/en/che/book-an-appointment",
+   "officialInfoUrl": "https://llv.li/en/national-administration/migration-and-passport-office/visa",
+   "representationNote": "Switzerland takes the application, through VFS Global.",
+   "handInAt": "Switzerland's VFS centres in London, Manchester and Edinburgh.",
+   "doNotGoTo": "There is no Liechtenstein visa office in the UK.",
+   "handInSource": "https://llv.li/en/national-administration/migration-and-passport-office/visa",
+   "centres": [
+    {
+     "city": "London",
+     "address": "66 Wilson Street, London EC2A 2BT",
+     "hours": "Mon-Fri 08:00-16:00, collection 16:00-17:30",
+     "appointmentOnly": true,
+     "phone": "Liechtenstein passport office: visa.apa@llv.li, +423 236 61 41.",
+     "lines": {
+      "handIn": "Mon to Fri, 08:00 to 16:00",
+      "collect": "16:00 to 17:30"
+     }
+    },
+    {
+     "city": "Manchester",
+     "address": "50 Devonshire Street North, Manchester M12 6JH",
+     "hours": "Mon-Fri 08:00-17:30, collection 16:00-17:30",
+     "appointmentOnly": true,
+     "phone": "Liechtenstein passport office: visa.apa@llv.li, +423 236 61 41.",
+     "lines": {
+      "handIn": "Mon to Fri, 08:00 to 17:30",
+      "collect": "16:00 to 17:30"
+     }
+    },
+    {
+     "city": "Edinburgh",
+     "address": "1 Rennie's Isle, Leith, Edinburgh EH6 6QT",
+     "hours": "Mon-Fri 08:00-17:30, collection 16:00-17:30",
+     "appointmentOnly": true,
+     "phone": "Liechtenstein passport office: visa.apa@llv.li, +423 236 61 41.",
+     "lines": {
+      "handIn": "Mon to Fri, 08:00 to 17:30",
+      "collect": "16:00 to 17:30"
+     }
+    }
+   ],
+   "earliest": "6 months before you travel.",
+   "latest": "15 days before you travel.",
+   "processingDays": {
+    "typical": 15,
+    "max": 45,
+    "unit": "calendar days",
+    "note": "Allow at least 15 days, plus 2 days in Manchester and Edinburgh."
+   },
+   "feeEur": 90,
+   "feeNote": "€90. About £79.",
+   "childFee": "€45 / £40",
+   "serviceFeeNote": "£20 including VAT",
+   "news": [
+    "The Swiss embassy is closed from 22 December 2026 to 3 January 2027."
+   ],
+   "lastChecked": "2026-12-24",
+   "sources": [
+    "https://llv.li/en/national-administration/migration-and-passport-office/visa",
+    "https://visa.vfsglobal.com/gbr/en/che/",
+    "https://visa.vfsglobal.com/gbr/en/che/attend-centre",
+    "https://www.schweiz-vereinigteskoenigreich.eda.admin.ch/dam/en/eda-cms/yASbNed16-J3/UK-Irland-gebuehrentabelle_EN.pdf",
+    "https://www.vfsglobal.com/one-pager/switzerland/uk/english/pdf/Toursim-Checklist-oct-2025.pdf"
+   ],
+   "verified": true,
+   "contacts": [
+    {
+     "label": "Liechtenstein passport office",
+     "phone": "+423 236 61 41",
+     "email": "visa.apa@llv.li"
+    }
+   ],
+   "fees": {
+    "adult": "€90 (about £79)",
+    "child": "€45 (£40)",
+    "centre": "£20, including VAT"
+   }
+  },
+  {
+   "country": "Austria",
+   "iso": "AT",
+   "operator": "VFS Global",
+   "operatorShortName": "VFS Global",
+   "bookingUrl": "https://visa.vfsglobal.com/gbr/en/aut/book-an-appointment",
+   "officialInfoUrl": "https://www.bmeia.gv.at/en/austrian-embassy-london/travelling-to-austria/entry-requirements-visa-and-immigration",
+   "handInAt": "VFS Global in London, Manchester and Edinburgh.",
+   "doNotGoTo": "The Austrian embassy, for tourist visas.",
+   "handInSource": "https://www.bmeia.gv.at/en/austrian-embassy-london/travelling-to-austria/entry-requirements-visa-and-immigration",
+   "centres": [
+    {
+     "city": "London",
+     "address": "66 Wilson Street, London EC2A 2BT",
+     "hours": "Mon-Fri 08:30-16:00, collection 16:00-17:30",
+     "appointmentOnly": true,
+     "phone": "VFS 0871 376 2101. Embassy +44 20 7344 3250, 18 Belgrave Mews West, London SW1X 8HU.",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 16:00",
+      "collect": "16:00 to 17:30",
+      "phone": "0871 376 2101"
+     }
+    },
+    {
+     "city": "Manchester",
+     "address": "50 Devonshire Street North, Manchester M12 6JH",
+     "hours": "Mon-Fri 08:30-17:30, collection 14:00-15:00",
+     "appointmentOnly": true,
+     "phone": "VFS 0871 376 2101. Embassy +44 20 7344 3250, 18 Belgrave Mews West, London SW1X 8HU.",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 17:30",
+      "collect": "14:00 to 15:00",
+      "phone": "0871 376 2101"
+     }
+    },
+    {
+     "city": "Edinburgh",
+     "address": "1 Rennie's Isle, Leith, Edinburgh EH6 6QT",
+     "hours": "Mon-Fri 08:30-17:30, collection 13:00-14:00",
+     "appointmentOnly": true,
+     "phone": "VFS 0871 376 2101. Embassy +44 20 7344 3250, 18 Belgrave Mews West, London SW1X 8HU.",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 17:30",
+      "collect": "13:00 to 14:00",
+      "phone": "0871 376 2101"
+     }
+    }
+   ],
+   "earliest": "6 months before departure",
+   "latest": "Recommended at least two weeks before travel (advice, not a hard limit)",
+   "processingDays": {
+    "typical": 15,
+    "max": 45,
+    "unit": "calendar days",
+    "note": "Usually 10 working days once all documents are in"
+   },
+   "feeEur": 90,
+   "feeNote": "€90. About £75.40.",
+   "childFee": "€45. About £37.70.",
+   "serviceFeeNote": "£28.80 including VAT, per application",
+   "nationalityNotes": [
+    "Gambia: decisions take 45 days, all papers are always needed, and no multiple-entry visas. Normal €90 fee.",
+    "Guinea: since 10 July 2026 decisions take 45 days, all papers are always needed, and no multiple-entry visas."
+   ],
+   "news": [
+    "The Austrian embassy is closed from 18 December 2026 to 3 January 2027."
+   ],
+   "lastChecked": "2026-12-24",
+   "sources": [
+    "https://visa.vfsglobal.com/gbr/en/aut/",
+    "https://visa.vfsglobal.com/gbr/en/aut/attend-centre",
+    "https://visa.vfsglobal.com/gbr/en/aut/visa-type#tourist",
+    "https://www.bmeia.gv.at/en/austrian-embassy-london/travelling-to-austria/entry-requirements-visa-and-immigration",
+    "https://www.bmeia.gv.at/en/austrian-embassy-london/travelling-to-austria/entry-requirements-visa-and-immigration/schengen-visa-application-requirements",
+    "https://www.vfsglobal.com/one-pager/austria/uk/english/index.html"
+   ],
+   "verified": true,
+   "contacts": [
+    {
+     "label": "Austrian Embassy",
+     "phone": "+44 20 7344 3250",
+     "address": "18 Belgrave Mews West, London SW1X 8HU"
+    }
+   ],
+   "fees": {
+    "adult": "€90 (about £75.40)",
+    "child": "€45 (about £37.70)",
+    "centre": "£28.80, including VAT"
+   }
+  },
+  {
+   "country": "Malta",
+   "iso": "MT",
+   "operator": "VFS Global",
+   "operatorShortName": "VFS Global",
+   "bookingUrl": "https://visa.vfsglobal.com/gbr/en/mlt/book-an-appointment",
+   "officialInfoUrl": "https://missions.foreign.gov.mt/high-commissions/united-kingdom/services/",
+   "representationNote": "No representation: Malta takes its own applications in London.",
+   "handInAt": "VFS Global in London, Manchester and Edinburgh.",
+   "doNotGoTo": "The Malta High Commission. It takes visas only through VFS.",
+   "handInSource": "https://missions.foreign.gov.mt/high-commissions/united-kingdom/services/",
+   "centres": [
+    {
+     "city": "London",
+     "address": "66 Wilson Street, London EC2A 2BT",
+     "hours": "Mon-Fri 08:30-14:30, collection 16:00-17:30",
+     "appointmentOnly": true,
+     "phone": "VFS +44 20 3966 5835 (Mon-Fri 08:30-17:30).",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 14:30",
+      "collect": "16:00 to 17:30",
+      "phone": "+44 20 3966 5835 (Mon to Fri, 08:30 to 17:30)"
+     }
+    },
+    {
+     "city": "Manchester",
+     "address": "50 Devonshire Street North, Manchester M12 6JH",
+     "hours": "Mon-Fri 08:30-14:30",
+     "appointmentOnly": true,
+     "phone": "VFS +44 20 3966 5835 (Mon-Fri 08:30-17:30).",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 14:30",
+      "phone": "+44 20 3966 5835 (Mon to Fri, 08:30 to 17:30)"
+     }
+    },
+    {
+     "city": "Edinburgh",
+     "address": "1 Rennie's Isle, Leith, Edinburgh EH6 6QT",
+     "hours": "Mon-Fri 08:30-14:30",
+     "appointmentOnly": true,
+     "phone": "VFS +44 20 3966 5835 (Mon-Fri 08:30-17:30).",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 14:30",
+      "phone": "+44 20 3966 5835 (Mon to Fri, 08:30 to 17:30)"
+     }
+    }
+   ],
+   "earliest": "6 months before travel",
+   "latest": "15 calendar days before travel",
+   "processingDays": {
+    "typical": 15,
+    "max": 45,
+    "unit": "calendar days",
+    "note": "Allow 3 weeks. It can take up to 45 days."
+   },
+   "feeEur": 90,
+   "feeNote": "€90 / £77",
+   "childFee": "€45 / £39",
+   "serviceFeeNote": "£27.38",
+   "nationalityNotes": [
+    "Gambia: decisions take 45 days, all papers are always needed, and no multiple-entry visas. Normal €90 fee.",
+    "Guinea: since 10 July 2026 decisions take 45 days, all papers are always needed, and no multiple-entry visas."
+   ],
+   "lastChecked": "2026-12-24",
+   "sources": [
+    "https://missions.foreign.gov.mt/high-commissions/united-kingdom/services/",
+    "https://missions.foreign.gov.mt/visa-faqs/",
+    "https://visa.vfsglobal.com/gbr/en/mlt/attend-centre",
+    "https://visa.vfsglobal.com/gbr/en/mlt/contact-us",
+    "https://www.vfsglobal.com/one-pager/malta/uk/english/index.html"
+   ],
+   "verified": true,
+   "fees": {
+    "adult": "€90 (£77)",
+    "child": "€45 (£39)",
+    "centre": "£27.38"
+   }
+  },
+  {
+   "country": "Slovenia",
+   "iso": "SI",
+   "operator": "VFS Global",
+   "operatorShortName": "VFS Global",
+   "bookingUrl": "https://visa.vfsglobal.com/gbr/en/svn/book-an-appointment",
+   "officialInfoUrl": "https://www.gov.si/en/representations/embassy-london/visa-information-of-the-embassy-london",
+   "representationNote": "No representation: Slovenia takes its own applications in the UK.",
+   "handInAt": "VFS Global in London, Manchester and Edinburgh.",
+   "handInSource": "https://www.gov.si/en/representations/embassy-london/visa-information-of-the-embassy-london",
+   "centres": [
+    {
+     "city": "London",
+     "address": "66 Wilson Street, London EC2A 2BT",
+     "hours": "Mon-Fri 08:30-14:30, collection 16:00-17:30",
+     "appointmentOnly": true,
+     "phone": "VFS +44 20 3966 6484 (Mon-Fri 08:30-17:30). Embassy +44 20 7222 5700",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 14:30",
+      "collect": "16:00 to 17:30",
+      "phone": "+44 20 3966 6484 (Mon to Fri, 08:30 to 17:30)"
+     }
+    },
+    {
+     "city": "Manchester",
+     "address": "50 Devonshire Street North, Manchester M12 6JH",
+     "hours": "Mon-Fri 08:30-12:30",
+     "appointmentOnly": true,
+     "phone": "VFS +44 20 3966 6484 (Mon-Fri 08:30-17:30). Embassy +44 20 7222 5700",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 12:30",
+      "phone": "+44 20 3966 6484 (Mon to Fri, 08:30 to 17:30)"
+     }
+    },
+    {
+     "city": "Edinburgh",
+     "address": "1 Rennie's Isle, Leith, Edinburgh EH6 6QT",
+     "hours": "Mon-Fri 08:30-12:30",
+     "appointmentOnly": true,
+     "phone": "VFS +44 20 3966 6484 (Mon-Fri 08:30-17:30). Embassy +44 20 7222 5700",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 12:30",
+      "phone": "+44 20 3966 6484 (Mon to Fri, 08:30 to 17:30)"
+     }
+    }
+   ],
+   "earliest": "6 months before travel",
+   "latest": "15 calendar days before travel, as a rule",
+   "processingDays": {
+    "typical": 15,
+    "max": 45,
+    "unit": "calendar days",
+    "note": "15 calendar days; up to 45 in some cases. Manchester and Edinburgh: add 2 days."
+   },
+   "feeEur": 90,
+   "feeNote": "€90.",
+   "childFee": "€45.",
+   "serviceFeeNote": "£18.25",
+   "nationalityNotes": [
+    "Gambia: decisions take 45 days, all papers are always needed, and no multiple-entry visas. Normal €90 fee.",
+    "Guinea: since 10 July 2026 decisions take 45 days, all papers are always needed, and no multiple-entry visas."
+   ],
+   "lastChecked": "2026-12-24",
+   "sources": [
+    "https://visa.vfsglobal.com/gbr/en/svn/attend-centre",
+    "https://visa.vfsglobal.com/gbr/en/svn/contact-us",
+    "https://www.gov.si/en/representations/embassy-london/visa-information-of-the-embassy-london",
+    "https://www.vfsglobal.com/one-pager/slovenia/uk/english/",
+    "https://www.vfsglobal.com/one-pager/slovenia/uk/english/pdf/checklist-short-stay-2023.pdf"
+   ],
+   "verified": true,
+   "contacts": [
+    {
+     "label": "Slovenian Embassy",
+     "phone": "+44 20 7222 5700"
+    }
+   ],
+   "fees": {
+    "adult": "€90",
+    "child": "€45",
+    "centre": "£18.25"
+   }
+  },
+  {
+   "country": "Sweden",
+   "iso": "SE",
+   "operator": "VFS Global",
+   "operatorShortName": "VFS Global",
+   "bookingUrl": "https://visa.vfsglobal.com/gbr/en/swe/book-an-appointment",
+   "officialInfoUrl": "https://www.swedenabroad.se/en/about-sweden-non-swedish-citizens/united-kingdom/going-to-sweden/apply-for-a-visa/",
+   "representationNote": "No other country takes it: applications go by VFS to the Swedish Migration Agency.",
+   "handInAt": "VFS Global in London and Edinburgh.",
+   "doNotGoTo": "The Swedish embassy. It no longer handles these visas.",
+   "handInSource": "https://visa.vfsglobal.com/gbr/en/swe/attend-centre",
+   "centres": [
+    {
+     "city": "London",
+     "address": "66 Wilson Street, London EC2A 2BT",
+     "hours": "Mon-Fri 08:30-12:30, collection 16:00-17:30",
+     "appointmentOnly": true,
+     "phone": "VFS +44 20 3936 9828 (Mon-Fri 08:30-17:30).",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 12:30",
+      "collect": "16:00 to 17:30",
+      "phone": "+44 20 3936 9828 (Mon to Fri, 08:30 to 17:30)"
+     }
+    },
+    {
+     "city": "Edinburgh",
+     "address": "1 Rennie's Isle, Leith, Edinburgh EH6 6QT",
+     "hours": "Mon-Fri 08:30-17:30",
+     "appointmentOnly": true,
+     "phone": "VFS +44 20 3936 9828 (Mon-Fri 08:30-17:30).",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 17:30",
+      "phone": "+44 20 3936 9828 (Mon to Fri, 08:30 to 17:30)"
+     }
+    }
+   ],
+   "earliest": "6 months before travel",
+   "latest": "The application and passport must reach the Migration Agency at least 15 days before the trip.",
+   "processingDays": {
+    "typical": 15,
+    "max": 45,
+    "unit": "calendar days",
+    "note": "About 15 days once the Migration Agency has it; can be up to 45 days."
+   },
+   "feeEur": 90,
+   "feeNote": "€90 (age 12 and over)",
+   "childFee": "€45",
+   "serviceFeeNote": "€27",
+   "nationalityNotes": [
+    "Gambian citizens: 45 days instead of 15 days.",
+    "Gambia: decisions take 45 days, all papers are always needed, and no multiple-entry visas. Normal €90 fee.",
+    "Guinea: since 10 July 2026 decisions take 45 days, all papers are always needed, and no multiple-entry visas."
+   ],
+   "lastChecked": "2026-12-24",
+   "sources": [
+    "https://visa.vfsglobal.com/gbr/en/swe/attend-centre",
+    "https://www.migrationsverket.se/en/you-want-to-apply/visiting-sweden/visiting-sweden-for-up-to-90-days-entry-visa/flikar/apply.html",
+    "https://www.swedenabroad.se/en/about-sweden-non-swedish-citizens/united-kingdom/going-to-sweden/apply-for-a-visa/",
+    "https://www.vfsglobal.com/one-pager/sweden/uk/english/index.html",
+    "https://www.vfsglobal.com/one-pager/sweden/uk/english/pdf/Visa_and_Service_fees.pdf",
+    "https://www.vfsglobal.com/one-pager/sweden/uk/english/pdf/checklist.pdf"
+   ],
+   "verified": true,
+   "fees": {
+    "adult": "€90 (age 12 and over)",
+    "child": "€45",
+    "centre": "€27"
+   }
+  },
+  {
+   "country": "Denmark",
+   "iso": "DK",
+   "operator": "VFS Global",
+   "operatorShortName": "VFS Global",
+   "bookingUrl": "https://visa.vfsglobal.com/gbr/en/dnk/book-an-appointment",
+   "officialInfoUrl": "https://um.dk/en/travel-and-residence/where-to-apply/",
+   "representationNote": "No other country takes it. The Danish embassy in London decides.",
+   "handInAt": "VFS Global in London, Manchester and Edinburgh.",
+   "doNotGoTo": "The Danish embassy. It only decides the case.",
+   "handInSource": "https://um.dk/en/travel-and-residence/where-to-apply/",
+   "centres": [
+    {
+     "city": "London",
+     "address": "66 Wilson Street, London EC2A 2BT",
+     "hours": "Mon-Fri Hand in 08:30-16:00, collection 16:00-17:30",
+     "appointmentOnly": true,
+     "phone": "VFS +44 20 3966 2470 (08:30-17:30). Embassy visa line: +44 20 7333 0200, press 4 (Tue 13:00-14:00, Thu 10:00-11:00). 55 Sloane Street, London SW1X 9SR.",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 16:00",
+      "collect": "16:00 to 17:30",
+      "phone": "+44 20 3966 2470 (08:30 to 17:30)"
+     }
+    },
+    {
+     "city": "Manchester",
+     "address": "50 Devonshire Street North, Manchester M12 6JH",
+     "hours": "Mon-Fri Hand in 08:30-16:00, collection 16:00-17:30",
+     "appointmentOnly": true,
+     "phone": "VFS +44 20 3966 2470 (08:30-17:30). Embassy visa line: +44 20 7333 0200, press 4 (Tue 13:00-14:00, Thu 10:00-11:00). 55 Sloane Street, London SW1X 9SR.",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 16:00",
+      "collect": "16:00 to 17:30",
+      "phone": "+44 20 3966 2470 (08:30 to 17:30)"
+     }
+    },
+    {
+     "city": "Edinburgh",
+     "address": "1 Rennie's Isle, Leith, Edinburgh EH6 6QT",
+     "hours": "Mon-Fri Hand in 08:30-16:00, collection 16:00-17:30",
+     "appointmentOnly": true,
+     "phone": "VFS +44 20 3966 2470 (08:30-17:30). Embassy visa line: +44 20 7333 0200, press 4 (Tue 13:00-14:00, Thu 10:00-11:00). 55 Sloane Street, London SW1X 9SR.",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 16:00",
+      "collect": "16:00 to 17:30",
+      "phone": "+44 20 3966 2470 (08:30 to 17:30)"
+     }
+    }
+   ],
+   "earliest": "6 months before you travel.",
+   "latest": "15 days before travel",
+   "processingDays": {
+    "typical": 15,
+    "max": 45,
+    "unit": "calendar days",
+    "note": "Up to 15 days if complete; at most 45 days."
+   },
+   "feeEur": 90,
+   "feeNote": "€90.",
+   "childFee": "€45.",
+   "serviceFeeNote": "€23, plus €5 courier for Manchester and Edinburgh. Paid online.",
+   "news": [
+    "Since 26 October 2026 a complete application takes 15 days. Since 5 August 2026, people who applied for a Schengen visa in the last 5 years can apply by post through VFS."
+   ],
+   "lastChecked": "2026-12-24",
+   "sources": [
+    "https://um.dk/en/travel-and-residence/how-to-apply-for-a-visa/",
+    "https://um.dk/en/travel-and-residence/where-to-apply/",
+    "https://um.dk/media/g4gk2icv/tourism-uk-checklist-declaration-july-2026.pdf",
+    "https://um.dk/media/nerlaasv/minors-uk-checklist-declaration-july-2026.pdf",
+    "https://um.dk/media/plpievny/tourism-uk-checklist-declaration-july-2026.pdf",
+    "https://um.dk/storbritannien/en/travel-and-residence/how-to-apply-for-a-visa/applying-via-uk-visa-hub/",
+    "https://um.dk/storbritannien/en/travel-and-residence/how-to-apply-for-a-visa/applying-via-uk-visa-hub/visa-checklists/",
+    "https://visa.vfsglobal.com/gbr/en/dnk/",
+    "https://visa.vfsglobal.com/gbr/en/dnk/attend-centre",
+    "https://visa.vfsglobal.com/gbr/en/dnk/contact-us",
+    "https://visa.vfsglobal.com/one-pager/denmark/uk/english/"
+   ],
+   "verified": true,
+   "contacts": [
+    {
+     "label": "Danish Embassy, visa line",
+     "phone": "+44 20 7333 0200, press 4 (Tue 13:00 to 14:00, Thu 10:00 to 11:00)",
+     "address": "55 Sloane Street, London SW1X 9SR"
+    }
+   ],
+   "fees": {
+    "adult": "€90",
+    "child": "€45",
+    "centre": "€23, paid online. €5 more for courier in Manchester and Edinburgh"
+   }
+  },
+  {
+   "country": "Norway",
+   "iso": "NO",
+   "operator": "VFS Global",
+   "operatorShortName": "VFS Global",
+   "bookingUrl": "https://visa.vfsglobal.com/gbr/en/nor/book-an-appointment",
+   "officialInfoUrl": "https://www.norway.no/en/uk/services-info/visitors-visa-res-permit/",
+   "representationNote": "No other country takes it. Norway's embassy in London handles it.",
+   "handInAt": "VFS Global in London and Edinburgh.",
+   "doNotGoTo": "The Norwegian embassy. It says you cannot hand it in there.",
+   "handInSource": "https://www.norway.no/en/uk/services-info/visitors-visa-res-permit/",
+   "centres": [
+    {
+     "city": "London",
+     "address": "66 Wilson Street, London EC2A 2BT",
+     "hours": "Mon-Fri 08:30-15:00, collection 16:00-17:30",
+     "appointmentOnly": true,
+     "phone": "VFS helpline +44 (0) 2037938635, InfoUKNorway@vfsglobal.com. Embassy visa section emb.london.visa@mfa.no (no phone enquiries).",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 15:00",
+      "collect": "16:00 to 17:30",
+      "phone": "+44 20 3793 8635",
+      "email": "InfoUKNorway@vfsglobal.com"
+     }
+    },
+    {
+     "city": "Edinburgh",
+     "address": "1 Rennie's Isle, Leith, Edinburgh EH6 6QT",
+     "hours": "Mon-Fri 08:30-15:00, collection 16:00-17:30",
+     "appointmentOnly": true,
+     "phone": "VFS helpline +44 (0) 2037938635, InfoUKNorway@vfsglobal.com. Embassy visa section emb.london.visa@mfa.no (no phone enquiries).",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 15:00",
+      "collect": "16:00 to 17:30",
+      "phone": "+44 20 3793 8635",
+      "email": "InfoUKNorway@vfsglobal.com"
+     }
+    }
+   ],
+   "earliest": "6 months before the visit",
+   "latest": "15 days before you travel.",
+   "processingDays": {
+    "typical": 15,
+    "max": 45,
+    "unit": "calendar days",
+    "note": "Normally 15 days."
+   },
+   "feeEur": 90,
+   "feeNote": "€90",
+   "childFee": "€45 (UDI says between 6 and 12)",
+   "serviceFeeNote": "€27 per application, VAT included",
+   "news": [
+    "The embassy keeps your passport while it decides. If you need it back within 3 weeks, apply later.",
+    "No walk-ins from 17 to 31 December 2026. They start again on 4 January 2027."
+   ],
+   "lastChecked": "2026-12-24",
+   "sources": [
+    "https://udi.no/en/word-definitions/fees/visitors-visa/",
+    "https://visa.vfsglobal.com/gbr/en/nor/attend-centre",
+    "https://visa.vfsglobal.com/gbr/en/nor/news/residence-permit-to-Norway",
+    "https://visa.vfsglobal.com/gbr/en/nor/news/walk-in-services",
+    "https://visa.vfsglobal.com/one-pager/norway/uk/english/",
+    "https://www.norway.no/contentassets/d272aeb7b75d493fafc9fca4db43fecb/schengen-visitor-visa-to-norway.-info-art.-47---uk.pdf",
+    "https://www.norway.no/en/uk/services-info/visitors-visa-res-permit/",
+    "https://www.vfsglobal.com/one-pager/norway/uk/english/pdf/uk-checklist-common-new-version-2.1.pdf"
+   ],
+   "verified": true,
+   "contacts": [
+    {
+     "label": "Norwegian Embassy, visa section",
+     "email": "emb.london.visa@mfa.no",
+     "note": "No phone enquiries."
+    }
+   ],
+   "fees": {
+    "adult": "€90",
+    "child": "€45 (UDI says ages 6 to 12)",
+    "centre": "€27, including VAT"
+   }
+  },
+  {
+   "country": "Finland",
+   "iso": "FI",
+   "operator": "VFS Global",
+   "operatorShortName": "VFS Global",
+   "bookingUrl": "https://visa.vfsglobal.com/gbr/en/fin/book-an-appointment",
+   "officialInfoUrl": "https://finlandabroad.fi/web/gbr/customer-service",
+   "representationNote": "No other country takes it. The Finnish embassy handles it.",
+   "handInAt": "VFS Global in London, Manchester and Edinburgh.",
+   "doNotGoTo": "The Finnish embassy.",
+   "handInSource": "https://finlandabroad.fi/web/gbr/customer-service",
+   "centres": [
+    {
+     "city": "London",
+     "address": "66 Wilson Street, London EC2A 2BT",
+     "hours": "Mon-Fri Hand in 08:30-16:00, collection 16:00-17:30",
+     "appointmentOnly": true,
+     "phone": "VFS +44 20 3966 3135 (Mon-Fri 08:30-17:30). Embassy phone +44 20 7838 6200, weekdays 9:00-12:00 and 13:00-16:00.",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 16:00",
+      "collect": "16:00 to 17:30",
+      "phone": "+44 20 3966 3135 (Mon to Fri, 08:30 to 17:30)"
+     }
+    },
+    {
+     "city": "Manchester",
+     "address": "50 Devonshire Street North, Manchester M12 6JH",
+     "hours": "Mon-Fri Hand in 08:30-16:00, collection 16:00-17:30",
+     "appointmentOnly": true,
+     "phone": "VFS +44 20 3966 3135 (Mon-Fri 08:30-17:30). Embassy phone +44 20 7838 6200, weekdays 9:00-12:00 and 13:00-16:00.",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 16:00",
+      "collect": "16:00 to 17:30",
+      "phone": "+44 20 3966 3135 (Mon to Fri, 08:30 to 17:30)"
+     }
+    },
+    {
+     "city": "Edinburgh",
+     "address": "1 Rennie's Isle, Leith, Edinburgh EH6 6QT",
+     "hours": "Mon-Fri Hand in 08:30-16:00, collection 16:00-17:30",
+     "appointmentOnly": true,
+     "phone": "VFS +44 20 3966 3135 (Mon-Fri 08:30-17:30). Embassy phone +44 20 7838 6200, weekdays 9:00-12:00 and 13:00-16:00.",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 16:00",
+      "collect": "16:00 to 17:30",
+      "phone": "+44 20 3966 3135 (Mon to Fri, 08:30 to 17:30)"
+     }
+    }
+   ],
+   "earliest": "6 months before travel",
+   "latest": "15 days before travel",
+   "processingDays": {
+    "typical": 15,
+    "max": 45,
+    "unit": "calendar days",
+    "note": "10 working days at the embassy; can go up to 45 calendar days. Edinburgh and Manchester take longer (courier)."
+   },
+   "feeEur": 90,
+   "feeNote": "€90. About £75.",
+   "childFee": "€45. About £38.",
+   "serviceFeeNote": "€20",
+   "nationalityNotes": [
+    "Gambia: decisions take 45 days, all papers are always needed, and no multiple-entry visas. Normal €90 fee.",
+    "Guinea: since 10 July 2026 decisions take 45 days, all papers are always needed, and no multiple-entry visas."
+   ],
+   "news": [
+    "The Finnish embassy is closed from 23 to 28 December 2026."
+   ],
+   "lastChecked": "2026-12-24",
+   "sources": [
+    "https://finlandabroad.fi/web/gbr/customer-service",
+    "https://finlandabroad.fi/web/gbr/how-to-apply-for-a-visa",
+    "https://finlandvisa.fi/checklist/GBR/35",
+    "https://visa.vfsglobal.com/gbr/en/fin/",
+    "https://visa.vfsglobal.com/gbr/en/fin/attend-centre",
+    "https://visa.vfsglobal.com/gbr/en/fin/contact-us",
+    "https://visa.vfsglobal.com/gbr/en/fin/visa-type#schengenvisas",
+    "https://visa.vfsglobal.com/one-pager/finland/uk/english/",
+    "https://www.vfsglobal.com/Finland/UK/pdf/Checklist-for-Tourism.pdf"
+   ],
+   "verified": true,
+   "contacts": [
+    {
+     "label": "Finnish Embassy",
+     "phone": "+44 20 7838 6200 (weekdays 09:00 to 12:00 and 13:00 to 16:00)"
+    }
+   ],
+   "fees": {
+    "adult": "€90 (about £75)",
+    "child": "€45 (about £38)",
+    "centre": "€20"
+   }
+  },
+  {
+   "country": "Iceland",
+   "iso": "IS",
+   "operator": "VFS Global",
+   "operatorShortName": "VFS Global",
+   "bookingUrl": "https://visa.vfsglobal.com/gbr/en/isl/book-an-appointment",
+   "officialInfoUrl": "https://www.stjornarradid.is/page/388fe29c-d648-403d-8c99-16948e16c208",
+   "representationNote": "No other country takes it. The Icelandic embassy in London has issued its own visas since 2020.",
+   "handInAt": "VFS Global in London, Manchester, Edinburgh and Cardiff.",
+   "doNotGoTo": "The Icelandic embassy.",
+   "handInSource": "https://www.stjornarradid.is/page/388fe29c-d648-403d-8c99-16948e16c208",
+   "centres": [
+    {
+     "city": "London",
+     "address": "66 Wilson Street, London EC2A 2BT",
+     "hours": "Mon-Fri Hand in 08:30-16:00, collection 16:00-17:30",
+     "appointmentOnly": true,
+     "phone": "VFS +44 20 3966 4250 (Mon-Fri 08:30-17:30). Embassy: 55 Sloane Street, London SW1X 9SR, (+44-20) 7259 3999. Phone Mon-Fri 10:00-13:00.",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 16:00",
+      "collect": "16:00 to 17:30",
+      "phone": "+44 20 3966 4250 (Mon to Fri, 08:30 to 17:30)"
+     }
+    },
+    {
+     "city": "Manchester",
+     "address": "50 Devonshire Street North, Manchester M12 6JH",
+     "hours": "Mon-Fri Hand in 08:30-16:00, collection 16:00-17:30",
+     "appointmentOnly": true,
+     "phone": "VFS +44 20 3966 4250 (Mon-Fri 08:30-17:30). Embassy: 55 Sloane Street, London SW1X 9SR, (+44-20) 7259 3999. Phone Mon-Fri 10:00-13:00.",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 16:00",
+      "collect": "16:00 to 17:30",
+      "phone": "+44 20 3966 4250 (Mon to Fri, 08:30 to 17:30)"
+     }
+    },
+    {
+     "city": "Edinburgh",
+     "address": "1 Rennie's Isle, Leith, Edinburgh EH6 6QT",
+     "hours": "Mon-Fri Hand in 08:30-16:00, collection 16:00-17:30",
+     "appointmentOnly": true,
+     "phone": "VFS +44 20 3966 4250 (Mon-Fri 08:30-17:30). Embassy: 55 Sloane Street, London SW1X 9SR, (+44-20) 7259 3999. Phone Mon-Fri 10:00-13:00.",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 16:00",
+      "collect": "16:00 to 17:30",
+      "phone": "+44 20 3966 4250 (Mon to Fri, 08:30 to 17:30)"
+     }
+    },
+    {
+     "city": "Cardiff",
+     "address": "19 Newport Road, Cardiff CF24 0AA",
+     "hours": "Mon-Fri Hand in 08:30-16:00, collection 16:00-17:30",
+     "appointmentOnly": true,
+     "phone": "VFS +44 20 3966 4250 (Mon-Fri 08:30-17:30). Embassy: 55 Sloane Street, London SW1X 9SR, (+44-20) 7259 3999. Phone Mon-Fri 10:00-13:00.",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 16:00",
+      "collect": "16:00 to 17:30",
+      "phone": "+44 20 3966 4250 (Mon to Fri, 08:30 to 17:30)"
+     }
+    }
+   ],
+   "earliest": "6 months before travel",
+   "latest": "15 calendar days before arrival",
+   "processingDays": {
+    "typical": 15,
+    "max": 45,
+    "unit": "calendar days",
+    "note": "At least 15 days, up to 45 in some cases. Edinburgh adds 2 days."
+   },
+   "feeEur": 90,
+   "feeNote": "€90 / £78",
+   "childFee": "€45. About £38.",
+   "serviceFeeNote": "€40",
+   "lastChecked": "2026-12-24",
+   "sources": [
+    "https://assets.ctfassets.net/xxg4p8gt3sg6/1dF5OhPtwRCk4KRMNUl742/45f6d08db2d5710cf48f7fbcd6f2a9ac/CHECKLIST230726.pdf",
+    "https://government.is/diplomatic-missions/embassy-of-iceland-in-london/visa-to-iceland",
+    "https://government.is/topics/foreign-affairs/visa-to-iceland",
+    "https://visa.vfsglobal.com/gbr/en/isl/attend-centre",
+    "https://visa.vfsglobal.com/gbr/en/isl/contact-us",
+    "https://visa.vfsglobal.com/gbr/en/isl/visa-type#tourism",
+    "https://visa.vfsglobal.com/one-pager/iceland/uk/english/",
+    "https://www.stjornarradid.is/page/388fe29c-d648-403d-8c99-16948e16c208",
+    "https://www.stjornarradid.is/raduneyti/utanrikisraduneytid/utanrikisradherra/stok-raeda-utanrikirradherra/2020-09-01-The-Embassy-of-Iceland-in-London-starts-issuing-Schengen-visas-for-tourists-to-Iceland",
+    "https://www.vfsglobal.com/one-pager/iceland/uk/english/",
+    "https://www.vfsglobal.com/one-pager/iceland/uk/english/pdf/Checklist-LON-23-5-2025.pdf"
+   ],
+   "verified": true,
+   "contacts": [
+    {
+     "label": "Icelandic Embassy",
+     "phone": "+44 20 7259 3999 (Mon to Fri, 10:00 to 13:00)",
+     "address": "55 Sloane Street, London SW1X 9SR"
+    }
+   ],
+   "fees": {
+    "adult": "€90 (£78)",
+    "child": "€45 (about £38)",
+    "centre": "€40"
+   }
+  },
+  {
+   "country": "Estonia",
+   "iso": "EE",
+   "operator": "VFS Global",
+   "operatorShortName": "VFS Global",
+   "bookingUrl": "https://visa.vfsglobal.com/gbr/en/est/book-an-appointment",
+   "officialInfoUrl": "https://www.vm.ee/en/consular-visa-and-travel-information/visa-information/application-schengen-visa",
+   "representationNote": "No other country takes it. Applications go to Estonia's mission in London.",
+   "handInAt": "VFS Global in London, Manchester, Edinburgh, Birmingham and Cardiff.",
+   "doNotGoTo": "The Estonian embassy, for tourist visas.",
+   "handInSource": "https://visa.vfsglobal.com/gbr/en/est/attend-centre",
+   "centres": [
+    {
+     "city": "London",
+     "address": "66 Wilson Street, London EC2A 2BT",
+     "hours": "Mon-Fri Hand in 11:00-13:30, collection 16:00-17:30",
+     "appointmentOnly": true,
+     "phone": "VFS +44 20 3966 3079 (Mon-Fri 08:30-17:30).",
+     "lines": {
+      "handIn": "Mon to Fri, 11:00 to 13:30",
+      "collect": "16:00 to 17:30",
+      "phone": "+44 20 3966 3079 (Mon to Fri, 08:30 to 17:30)"
+     }
+    },
+    {
+     "city": "Manchester",
+     "address": "50 Devonshire Street North, Manchester M12 6JH",
+     "hours": "Mon-Fri 08:30-15:00",
+     "appointmentOnly": true,
+     "phone": "VFS +44 20 3966 3079 (Mon-Fri 08:30-17:30).",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 15:00",
+      "phone": "+44 20 3966 3079 (Mon to Fri, 08:30 to 17:30)"
+     }
+    },
+    {
+     "city": "Edinburgh",
+     "address": "1 Rennie's Isle, Leith, Edinburgh EH6 6QT",
+     "hours": "Mon-Fri 08:30-15:00",
+     "appointmentOnly": true,
+     "phone": "VFS +44 20 3966 3079 (Mon-Fri 08:30-17:30).",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 15:00",
+      "phone": "+44 20 3966 3079 (Mon to Fri, 08:30 to 17:30)"
+     }
+    },
+    {
+     "city": "Birmingham",
+     "address": "2nd Floor, 5-14 South Road, Smethwick, Birmingham B67 7BN",
+     "hours": "Mon-Fri 08:30-15:00",
+     "appointmentOnly": true,
+     "phone": "VFS +44 20 3966 3079 (Mon-Fri 08:30-17:30).",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 15:00",
+      "phone": "+44 20 3966 3079 (Mon to Fri, 08:30 to 17:30)"
+     }
+    },
+    {
+     "city": "Cardiff",
+     "address": "19 Newport Road, Cardiff CF24 0AA",
+     "hours": "Mon-Fri 08:30-15:00",
+     "appointmentOnly": true,
+     "phone": "VFS +44 20 3966 3079 (Mon-Fri 08:30-17:30).",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 15:00",
+      "phone": "+44 20 3966 3079 (Mon to Fri, 08:30 to 17:30)"
+     }
+    }
+   ],
+   "earliest": "6 months before travel",
+   "latest": "15 days before travel",
+   "processingDays": {
+    "typical": 15,
+    "max": 45,
+    "unit": "calendar days",
+    "note": "At least 15 calendar days, up to 45. Centres outside London take 2 to 3 working days more."
+   },
+   "feeEur": 90,
+   "feeNote": "€90.",
+   "childFee": "€45 (VFS says 6 to 12)",
+   "serviceFeeNote": "£10.35 (€12)",
+   "nationalityNotes": [
+    "Gambia: decisions take 45 days, all papers are always needed, and no multiple-entry visas. Normal €90 fee.",
+    "Guinea: since 10 July 2026 decisions take 45 days, all papers are always needed, and no multiple-entry visas."
+   ],
+   "lastChecked": "2026-12-24",
+   "sources": [
+    "https://assets.ctfassets.net/xxg4p8gt3sg6/3UmtIkbO9QRLcgUQSqWcoX/f4332960723fe67da663fcafd57d0096/EST_Tourism.pdf",
+    "https://visa.vfsglobal.com/gbr/en/est/attend-centre",
+    "https://visa.vfsglobal.com/gbr/en/est/contact-us",
+    "https://visa.vfsglobal.com/gbr/en/est/visa-type#tourism",
+    "https://visa.vfsglobal.com/one-pager/estonia/uk/english/",
+    "https://www.vfsglobal.com/one-pager/estonia/uk/english/",
+    "https://www.vfsglobal.com/one-pager/estonia/uk/english/pdf/EST_Tourism.pdf",
+    "https://www.vm.ee/en/consular-visa-and-travel-information/visa-information/application-schengen-visa"
+   ],
+   "verified": true,
+   "fees": {
+    "adult": "€90",
+    "child": "€45 (VFS says ages 6 to 12)",
+    "centre": "£10.35 (€12)"
+   }
+  },
+  {
+   "country": "Poland",
+   "iso": "PL",
+   "operator": "The Polish embassy in London. There is no visa company.",
+   "operatorShortName": "Embassy",
+   "bookingUrl": "https://secure.e-konsulat.gov.pl/",
+   "officialInfoUrl": "https://www.gov.pl/web/unitedkingdom/c-type-schengen-visa",
+   "jurisdictionNote": "Everyone in the UK uses the London embassy, whatever their home area.",
+   "handInAt": "The embassy's consular section, 10 Bouverie Street, London EC4Y 8AX.",
+   "doNotGoTo": "The Polish consulates in Manchester, Edinburgh and Belfast. They cannot issue visas.",
+   "handInSource": "https://www.gov.pl/web/unitedkingdom/c-type-schengen-visa",
+   "centres": [
+    {
+     "city": "London",
+     "address": "Consular Section, Embassy of Poland, 10 Bouverie Street, London EC4Y 8AX",
+     "hours": "Mon-Fri 09:00-15:30",
+     "appointmentOnly": true,
+     "phone": "Phone +44 (0) 207 822 89 00. Visa email london.visa@msz.gov.pl",
+     "lines": {
+      "open": "Mon to Fri, 09:00 to 15:30",
+      "phone": "+44 20 7822 8900",
+      "email": "london.visa@msz.gov.pl"
+     }
+    }
+   ],
+   "earliest": "6 months before the trip",
+   "latest": "15 days before the trip",
+   "processingDays": {
+    "typical": 15,
+    "max": 45,
+    "unit": "calendar days",
+    "note": "15 calendar days; can go to 30 or 45 days in exceptional cases"
+   },
+   "feeEur": 90,
+   "feeNote": "£79 (€90).",
+   "childFee": "£40",
+   "serviceFeeNote": "No visa centre fee. You go to the embassy itself.",
+   "nationalityNotes": [
+    "Gambia: decisions take 45 days, all papers are always needed, and no multiple-entry visas. Normal €90 fee.",
+    "Guinea: since 10 July 2026 decisions take 45 days, all papers are always needed, and no multiple-entry visas."
+   ],
+   "lastChecked": "2026-12-24",
+   "sources": [
+    "https://secure.e-konsulat.gov.pl/",
+    "https://www.gov.pl/web/unitedkingdom/c-type-schengen-visa",
+    "https://www.gov.pl/web/unitedkingdom/embassy-london",
+    "https://www.gov.pl/web/unitedkingdom/visas---general-information"
+   ],
+   "verified": true,
+   "fees": {
+    "adult": "£79 (€90)",
+    "child": "£40",
+    "centre": "None. You go to the embassy itself"
+   }
+  },
+  {
+   "country": "Czech Republic",
+   "iso": "CZ",
+   "operator": "VFS Global (company name on site: VF Services (UK) Limited)",
+   "operatorShortName": "VFS Global",
+   "bookingUrl": "https://visa.vfsglobal.com/gbr/en/cze/book-an-appointment",
+   "officialInfoUrl": "https://mzv.gov.cz/london/en/visa_and_consular_information/visa_information/schengen_visa/an_appointment_system_has_been.html",
+   "jurisdictionNote": "One centre (London) for the whole UK. For British citizens and long-term or permanent UK residents.",
+   "handInAt": "VFS Global in London only.",
+   "doNotGoTo": "Any other city. There is no other centre.",
+   "handInSource": "https://visa.vfsglobal.com/gbr/en/cze/attend-centre",
+   "centres": [
+    {
+     "city": "London",
+     "address": "66 Wilson Street, London EC2A 2BT",
+     "hours": "Mon-Fri 08:30-17:30, collection 16:00-17:30",
+     "appointmentOnly": true,
+     "phone": "VFS +44 20 3966 2070 (Mon-Fri 08:30-17:30). Embassy visa email London.Visa@mzv.gov.cz",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 17:30",
+      "collect": "16:00 to 17:30",
+      "phone": "+44 20 3966 2070 (Mon to Fri, 08:30 to 17:30)"
+     }
+    }
+   ],
+   "earliest": "6 months before travel",
+   "latest": "15 calendar days before the trip",
+   "processingDays": {
+    "typical": 15,
+    "max": 45,
+    "unit": "calendar days",
+    "note": "At least 2 weeks; at least 3 weeks for some nationalities"
+   },
+   "feeEur": 90,
+   "feeNote": "€90. No GBP amount shown.",
+   "childFee": "€45. No GBP amount shown.",
+   "serviceFeeNote": "€26.20 (about £23.55)",
+   "nationalityNotes": [
+    "Gambia: decisions take 45 days, all papers are always needed, and no multiple-entry visas. Normal €90 fee.",
+    "Guinea: since 10 July 2026 decisions take 45 days, all papers are always needed, and no multiple-entry visas."
+   ],
+   "lastChecked": "2026-12-24",
+   "sources": [
+    "https://mzv.gov.cz/jnp/en/information_for_aliens/visa_fee_schedule/index.html",
+    "https://mzv.gov.cz/london/en/visa_and_consular_information/visa_information/index$1325.html",
+    "https://mzv.gov.cz/london/en/visa_and_consular_information/visa_information/schengen_visa/an_appointment_system_has_been.html",
+    "https://mzv.gov.cz/london/en/visa_and_consular_information/visa_information/specific_for_destination/harmonized_list_for_the_united_kingdom.html",
+    "https://visa.vfsglobal.com/gbr/en/cze/attend-centre",
+    "https://visa.vfsglobal.com/gbr/en/cze/contact-us",
+    "https://www.vfsglobal.com/one-pager/czechrepublic/uk/"
+   ],
+   "verified": true,
+   "contacts": [
+    {
+     "label": "Czech Embassy, visa section",
+     "email": "London.Visa@mzv.gov.cz"
+    }
+   ],
+   "fees": {
+    "adult": "€90",
+    "child": "€45",
+    "centre": "€26.20 (about £23.55)"
+   }
+  },
+  {
+   "country": "Slovakia",
+   "iso": "SK",
+   "operator": "VFS Global.",
+   "operatorShortName": "VFS Global",
+   "bookingUrl": "https://visa.vfsglobal.com/gbr/en/svk/book-an-appointment",
+   "officialInfoUrl": "https://www.mzv.sk/sk/web/londyn-en/visa-and-services/schengen-visa",
+   "handInAt": "VFS Global in London and Edinburgh.",
+   "doNotGoTo": "Manchester. There is no centre there.",
+   "handInSource": "https://www.mzv.sk/sk/web/londyn-en/visa-and-services/schengen-visa",
+   "centres": [
+    {
+     "city": "London",
+     "address": "66 Wilson Street, London EC2A 2BT",
+     "hours": "Mon-Fri Hand in 08:30-16:00, collection 16:00-17:30",
+     "appointmentOnly": true,
+     "phone": "VFS +44 20 3479 6060. Embassy +44 20 7313 6470 (visa hours Tue and Thu 09:00-12:00).",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 16:00",
+      "collect": "16:00 to 17:30",
+      "phone": "+44 20 3479 6060"
+     }
+    },
+    {
+     "city": "Edinburgh",
+     "address": "1 Rennie's Isle, Leith, Edinburgh EH6 6QT",
+     "hours": "Mon-Fri Hand in 08:30-13:00",
+     "appointmentOnly": true,
+     "phone": "VFS +44 20 3479 6060. Embassy +44 20 7313 6470 (visa hours Tue and Thu 09:00-12:00).",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 13:00",
+      "phone": "+44 20 3479 6060"
+     }
+    }
+   ],
+   "earliest": "6 months before travel",
+   "latest": "15 calendar days before travel. The embassy advises 2 to 3 months before.",
+   "processingDays": {
+    "typical": 15,
+    "max": 45,
+    "unit": "calendar days",
+    "note": "Usually up to 15 calendar days; can go to 45"
+   },
+   "feeEur": 90,
+   "feeNote": "€90. About £78.",
+   "childFee": "€45. About £39.",
+   "serviceFeeNote": "€45",
+   "nationalityNotes": [
+    "Citizens of Bangladesh, Belarus, Iran, Pakistan, Vietnam and, for now, Morocco must add an invitation checked by the Slovak police.",
+    "Gambia: decisions take 45 days, all papers are always needed, and no multiple-entry visas. Normal €90 fee.",
+    "Guinea: since 10 July 2026 decisions take 45 days, all papers are always needed, and no multiple-entry visas."
+   ],
+   "news": [
+    "Since May 2026, citizens of Bangladesh, Belarus, Iran, Morocco, Pakistan, Russia and Vietnam need an invitation checked by the Slovak police. No West African country is on this list."
+   ],
+   "lastChecked": "2026-12-24",
+   "sources": [
+    "https://assets.ctfassets.net/xxg4p8gt3sg6/1uA39X78qXpdTqxmte6VzI/41c806de34ac5e3a5fa55955481cd2b9/Tourist-SLK-19.2.2026-Feb.pdf",
+    "https://visa.vfsglobal.com/gbr/en/svk/",
+    "https://visa.vfsglobal.com/gbr/en/svk/attend-centre",
+    "https://visa.vfsglobal.com/gbr/en/svk/contact-us",
+    "https://visa.vfsglobal.com/gbr/en/svk/news/security-assessments",
+    "https://visa.vfsglobal.com/gbr/en/svk/visa-type#tourism",
+    "https://www.mzv.sk/sk/web/londyn-en/visa-and-services/schengen-visa"
+   ],
+   "verified": true,
+   "contacts": [
+    {
+     "label": "Slovak Embassy",
+     "phone": "+44 20 7313 6470 (visa hours Tue and Thu, 09:00 to 12:00)"
+    }
+   ],
+   "fees": {
+    "adult": "€90 (about £78)",
+    "child": "€45 (about £39)",
+    "centre": "€45"
+   }
+  },
+  {
+   "country": "Hungary",
+   "iso": "HU",
+   "operator": "VFS Global",
+   "operatorShortName": "VFS Global",
+   "bookingUrl": "https://visa.vfsglobal.com/gbr/en/hun/book-an-appointment",
+   "officialInfoUrl": "https://london.mfa.gov.hu/page/vizuminformaciok",
+   "jurisdictionNote": "You can use one of the three centres. You should live in the UK.",
+   "handInAt": "VFS Global in London, Manchester and Edinburgh.",
+   "doNotGoTo": "The Hungarian embassy and consulates. All applications go to VFS.",
+   "handInSource": "https://london.mfa.gov.hu/page/vizuminformaciok",
+   "centres": [
+    {
+     "city": "London",
+     "address": "66 Wilson Street, London EC2A 2BT",
+     "hours": "Mon-Fri 08:30-17:30, collection 16:00-17:30",
+     "appointmentOnly": true,
+     "phone": "VFS: 0871 376 2101 (08:30 to 17:30), InfoUKHungary@vfsglobal.com. Embassy: visa.lon@mfa.gov.hu",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 17:30",
+      "collect": "16:00 to 17:30",
+      "phone": "0871 376 2101 (08:30 to 17:30)",
+      "email": "InfoUKHungary@vfsglobal.com"
+     }
+    },
+    {
+     "city": "Manchester",
+     "address": "50 Devonshire Street North, Manchester M12 6JH",
+     "hours": "Mon-Fri 08:30-12:30",
+     "appointmentOnly": true,
+     "phone": "VFS: 0871 376 2101 (08:30 to 17:30), InfoUKHungary@vfsglobal.com. Embassy: visa.lon@mfa.gov.hu",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 12:30",
+      "phone": "0871 376 2101 (08:30 to 17:30)",
+      "email": "InfoUKHungary@vfsglobal.com"
+     }
+    },
+    {
+     "city": "Edinburgh",
+     "address": "1 Rennie's Isle, Leith, Edinburgh EH6 6QT",
+     "hours": "Mon-Fri 08:30-12:30",
+     "appointmentOnly": true,
+     "phone": "VFS: 0871 376 2101 (08:30 to 17:30), InfoUKHungary@vfsglobal.com. Embassy: visa.lon@mfa.gov.hu",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 12:30",
+      "phone": "0871 376 2101 (08:30 to 17:30)",
+      "email": "InfoUKHungary@vfsglobal.com"
+     }
+    }
+   ],
+   "earliest": "6 months before travel",
+   "latest": "15 days before travel",
+   "processingDays": {
+    "typical": 15,
+    "max": 45,
+    "unit": "calendar days",
+    "note": "15 calendar days; can go to 45"
+   },
+   "feeEur": 90,
+   "feeNote": "€90. About £80.",
+   "childFee": "€45. About £40.",
+   "serviceFeeNote": "£29 including VAT",
+   "nationalityNotes": [
+    "Gambia: decisions take 45 days, all papers are always needed, and no multiple-entry visas. Normal €90 fee.",
+    "Guinea: since 10 July 2026 decisions take 45 days, all papers are always needed, and no multiple-entry visas."
+   ],
+   "lastChecked": "2026-12-24",
+   "sources": [
+    "https://assets.ctfassets.net/xxg4p8gt3sg6/1a5hS49OAcuTgQHqXWW2XE/d615a11b23512731bef1863cd7e65b7c/Tourism-New.pdf",
+    "https://edinburgh.mfa.gov.hu/en/visa-for-hungary",
+    "https://london.mfa.gov.hu/page/vizuminformaciok",
+    "https://visa.vfsglobal.com/gbr/en/hun/attend-centre",
+    "https://visa.vfsglobal.com/gbr/en/hun/visa-type#schengenvisa",
+    "https://www.vfsglobal.com/one-pager/hungary/uk/english/index.html",
+    "https://www.vfsglobal.com/one-pager/hungary/uk/english/pdf/Tourism-New.pdf"
+   ],
+   "verified": true,
+   "contacts": [
+    {
+     "label": "Hungarian Embassy",
+     "email": "visa.lon@mfa.gov.hu"
+    }
+   ],
+   "fees": {
+    "adult": "€90 (about £80)",
+    "child": "€45 (about £40)",
+    "centre": "£29, including VAT"
+   }
+  },
+  {
+   "country": "Croatia",
+   "iso": "HR",
+   "operator": "VFS Global",
+   "operatorShortName": "VFS Global",
+   "bookingUrl": "https://visa.vfsglobal.com/gbr/en/hrv/book-an-appointment",
+   "officialInfoUrl": "https://mvep.gov.hr/visa-information/180041",
+   "jurisdictionNote": "No. You can use London, Manchester or Edinburgh.",
+   "handInAt": "VFS Global in London, Manchester and Edinburgh.",
+   "doNotGoTo": "The embassy (only for family of EU citizens) and the honorary consulate in Edinburgh, which cannot take visas.",
+   "handInSource": "https://mvep.gov.hr/visa-information/180041",
+   "centres": [
+    {
+     "city": "London",
+     "address": "66 Wilson Street, London EC2A 2BT",
+     "hours": "Mon-Fri 08:30-16:00, collection 16:00-17:30",
+     "appointmentOnly": true,
+     "phone": "VFS +44 20 3936 9079 (08:30-17:30). Embassy, 21 Conway Street, London W1T 6BN. Phone +44 20 7387 1144 (calls Monday to Friday 9:00 to 10:00). Email croemb.london@mvep.hr",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 16:00",
+      "collect": "16:00 to 17:30",
+      "phone": "+44 20 3936 9079 (08:30 to 17:30)"
+     }
+    },
+    {
+     "city": "Manchester",
+     "address": "50 Devonshire Street North, Manchester M12 6JH",
+     "hours": "Mon-Fri 08:30-16:00, collection 16:00-17:30",
+     "appointmentOnly": true,
+     "phone": "VFS +44 20 3936 9079 (08:30-17:30). Embassy, 21 Conway Street, London W1T 6BN. Phone +44 20 7387 1144 (calls Monday to Friday 9:00 to 10:00). Email croemb.london@mvep.hr",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 16:00",
+      "collect": "16:00 to 17:30",
+      "phone": "+44 20 3936 9079 (08:30 to 17:30)"
+     }
+    },
+    {
+     "city": "Edinburgh",
+     "address": "1 Rennie's Isle, Leith, Edinburgh EH6 6QT",
+     "hours": "Mon-Fri 08:30-16:00, collection 16:00-17:30",
+     "appointmentOnly": true,
+     "phone": "VFS +44 20 3936 9079 (08:30-17:30). Embassy, 21 Conway Street, London W1T 6BN. Phone +44 20 7387 1144 (calls Monday to Friday 9:00 to 10:00). Email croemb.london@mvep.hr",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 16:00",
+      "collect": "16:00 to 17:30",
+      "phone": "+44 20 3936 9079 (08:30 to 17:30)"
+     }
+    }
+   ],
+   "earliest": "6 months before the trip",
+   "latest": "15 calendar days before the trip",
+   "processingDays": {
+    "typical": 15,
+    "max": 45,
+    "unit": "calendar days",
+    "note": "Up to 15 days; sometimes 30 to 60 days or more"
+   },
+   "feeEur": 90,
+   "feeNote": "€90. £78.28.",
+   "childFee": "Free: both the embassy and VFS say children up to 12 do not pay the visa fee",
+   "serviceFeeNote": "€33 in London, €36 in Manchester and Edinburgh",
+   "nationalityNotes": [
+    "The rule for Gambia, Ghana, Liberia, Nigeria and Sierra Leone is only for people who do NOT live in the UK. UK residents from these countries use the normal route.",
+    "Gambia: decisions take 45 days, all papers are always needed, and no multiple-entry visas. Normal €90 fee.",
+    "Guinea: since 10 July 2026 decisions take 45 days, all papers are always needed, and no multiple-entry visas."
+   ],
+   "lastChecked": "2026-12-24",
+   "sources": [
+    "https://mvep.gov.hr/consular-information-107317-257247/general-visa-information-107319-257249/257249",
+    "https://mvep.gov.hr/visa-information/180041",
+    "https://visa.vfsglobal.com/gbr/en/hrv/attend-centre",
+    "https://visa.vfsglobal.com/gbr/en/hrv/contact-us",
+    "https://visa.vfsglobal.com/gbr/en/hrv/visa-type#tourist",
+    "https://www.vfsglobal.com/one-pager/croatia/uk/english/"
+   ],
+   "verified": true,
+   "contacts": [
+    {
+     "label": "Croatian Embassy",
+     "phone": "+44 20 7387 1144 (Mon to Fri, 09:00 to 10:00)",
+     "email": "croemb.london@mvep.hr",
+     "address": "21 Conway Street, London W1T 6BN"
+    }
+   ],
+   "fees": {
+    "adult": "€90 (£78.28)",
+    "child": "Free up to age 12",
+    "centre": "€33 in London, €36 in Manchester and Edinburgh"
+   }
+  },
+  {
+   "country": "Romania",
+   "iso": "RO",
+   "operator": "No visa company. Apply online on eViza, then go in person to a Romanian consulate.",
+   "operatorShortName": "Consulate",
+   "bookingUrl": "https://eviza.mae.ro/",
+   "officialInfoUrl": "https://eviza.mae.ro/HowTo",
+   "jurisdictionNote": "Yes. Manchester consulate: Greater Manchester, Cheshire, Cumbria, Lancashire, Merseyside, Northumberland, Tyne and Wear, Durham, North Yorkshire, Yorkshire and Humber. Everyone else, including Scotland, Wales and Northern Ireland: London consulate.",
+   "handInAt": "The Romanian consulate in London or Manchester. Your home area decides which one.",
+   "doNotGoTo": "The Romanian consulate in Edinburgh. It does not take visas.",
+   "handInSource": "https://edinburgh.mae.ro/en/node/818",
+   "centres": [
+    {
+     "city": "London",
+     "address": "Consulate General of Romania, Glen House, 1st Floor, 22 Glenthorne Road, London W6 0PP",
+     "hours": "Mon-Thu 09:00-16:00, Fri 09:00-14:00",
+     "appointmentOnly": true,
+     "phone": "+44 20 8741 3252, contact@informatiiconsulare.ro",
+     "lines": {
+      "open": "Mon to Thu, 09:00 to 16:00. Fri, 09:00 to 14:00",
+      "phone": "+44 20 8741 3252",
+      "email": "contact@informatiiconsulare.ro"
+     }
+    },
+    {
+     "city": "Manchester",
+     "address": "Consulate General of Romania, 9 Cooper Street, Manchester M2 2FW",
+     "hours": "Mon-Thu 09:00-14:00 and 15:00-16:30, Fri 09:00-14:00",
+     "appointmentOnly": true,
+     "phone": "manchester.consul@mae.ro",
+     "lines": {
+      "open": "Mon to Thu, 09:00 to 14:00 and 15:00 to 16:30. Fri, 09:00 to 14:00",
+      "email": "manchester.consul@mae.ro"
+     }
+    }
+   ],
+   "earliest": "6 months before the trip.",
+   "latest": "15 days before the trip.",
+   "processingDays": {
+    "typical": 15,
+    "max": 45,
+    "unit": "calendar days",
+    "note": "Normally 15 days, up to 45 days."
+   },
+   "feeEur": 90,
+   "feeNote": "€90.",
+   "childFee": "€45.",
+   "serviceFeeNote": "No visa centre fee. You go to the consulate itself.",
+   "nationalityNotes": [
+    "Nigeria, Guinea, Guinea-Bissau, Ivory Coast, Cameroon, Mali and Liberia: you need an invitation approved by Romanian immigration, even as a tourist. Gambia, Ghana, Senegal and Sierra Leone do not.",
+    "The invitation covers visit, tourism and business visas. Approval takes 45 days (can be extended by 15); apply within 30 days of approval.",
+    "Gambia: decisions take 45 days, all papers are always needed, and no multiple-entry visas. Normal €90 fee.",
+    "Guinea: since 10 July 2026 decisions take 45 days, all papers are always needed, and no multiple-entry visas."
+   ],
+   "lastChecked": "2026-12-24",
+   "sources": [
+    "https://cglondra.mae.ro/en/node/397",
+    "https://edinburgh.mae.ro/en/node/818",
+    "https://eviza.mae.ro/HowTo",
+    "https://eviza.mae.ro/ShortStayVisa",
+    "https://eviza.mae.ro/SupportingDocuments",
+    "https://eviza.mae.ro/VisaFees",
+    "https://eviza.mae.ro/media/3252/MAREA-BRITANIE.PDF",
+    "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy/applying-schengen-visa_en",
+    "https://manchester.mae.ro/en/node/818",
+    "https://manchester.mae.ro/en/node/871"
+   ],
+   "verified": true,
+   "homeAreas": [
+    {
+     "areas": [
+      "Greater Manchester",
+      "Cheshire",
+      "Cumbria",
+      "Lancashire",
+      "Merseyside",
+      "Northumberland",
+      "Tyne and Wear",
+      "Durham",
+      "North Yorkshire",
+      "Yorkshire and Humber"
+     ],
+     "use": [
+      "Manchester"
+     ]
+    },
+    {
+     "areas": [
+      "Anywhere else in the UK"
+     ],
+     "use": [
+      "London"
+     ]
+    }
+   ],
+   "fees": {
+    "adult": "€90",
+    "child": "€45",
+    "centre": "None. You go to the consulate itself"
+   }
+  },
+  {
+   "country": "Bulgaria",
+   "iso": "BG",
+   "operator": "VFS Global. Short-stay visas only through VFS.",
+   "operatorShortName": "VFS Global",
+   "bookingUrl": "https://visa.vfsglobal.com/gbr/en/bgr/book-an-appointment",
+   "officialInfoUrl": "https://www.bgconsullondon.co.uk/visa-c-general-rules",
+   "handInAt": "VFS Global in London, Manchester and Edinburgh.",
+   "doNotGoTo": "The Bulgarian consulate. It says short-stay visas go only through VFS.",
+   "handInSource": "https://www.bgconsullondon.co.uk/visa-c-general-rules",
+   "centres": [
+    {
+     "city": "London",
+     "address": "66 Wilson Street, London EC2A 2BT",
+     "hours": "Mon-Fri 08:30-17:30, collection 16:00-17:30",
+     "appointmentOnly": true,
+     "phone": "VFS +44 20 3936 9078 (08:30-17:30). Consulate: 186-188 Queen's Gate, London SW7 5HL, +44 20 7581 3144, Consular.London@mfa.bg.",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 17:30",
+      "collect": "16:00 to 17:30",
+      "phone": "+44 20 3936 9078 (08:30 to 17:30)"
+     }
+    },
+    {
+     "city": "Manchester",
+     "address": "50 Devonshire Street North, Manchester M12 6JH",
+     "hours": "Mon-Fri 08:30-14:30, collection 16:00-17:30",
+     "appointmentOnly": true,
+     "phone": "VFS +44 20 3936 9078 (08:30-17:30). Consulate: 186-188 Queen's Gate, London SW7 5HL, +44 20 7581 3144, Consular.London@mfa.bg.",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 14:30",
+      "collect": "16:00 to 17:30",
+      "phone": "+44 20 3936 9078 (08:30 to 17:30)"
+     }
+    },
+    {
+     "city": "Edinburgh",
+     "address": "1 Rennie's Isle, Leith, Edinburgh EH6 6QT",
+     "hours": "Mon-Fri 08:30-14:30, collection 16:00-17:30",
+     "appointmentOnly": true,
+     "phone": "VFS +44 20 3936 9078 (08:30-17:30). Consulate: 186-188 Queen's Gate, London SW7 5HL, +44 20 7581 3144, Consular.London@mfa.bg.",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 14:30",
+      "collect": "16:00 to 17:30",
+      "phone": "+44 20 3936 9078 (08:30 to 17:30)"
+     }
+    }
+   ],
+   "earliest": "6 months before the trip.",
+   "latest": "15 days before the trip.",
+   "processingDays": {
+    "typical": 15,
+    "max": 45,
+    "unit": "calendar days",
+    "note": "At least 15 calendar days; add 2 days from Manchester, Cardiff or Edinburgh."
+   },
+   "feeEur": 90,
+   "feeNote": "€90 / £77",
+   "childFee": "Free under 12.",
+   "serviceFeeNote": "£29.70",
+   "nationalityNotes": [
+    "Gambia: decisions take 45 days, all papers are always needed, and no multiple-entry visas. Normal €90 fee.",
+    "Guinea: since 10 July 2026 decisions take 45 days, all papers are always needed, and no multiple-entry visas."
+   ],
+   "lastChecked": "2026-12-24",
+   "sources": [
+    "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy/applying-schengen-visa_en",
+    "https://visa.vfsglobal.com/gbr/en/bgr/attend-centre",
+    "https://visa.vfsglobal.com/gbr/en/bgr/contact-us",
+    "https://visa.vfsglobal.com/gbr/en/bgr/visa-type#touristvisit",
+    "https://www.bgconsullondon.co.uk/tourist-visa-bulgaria",
+    "https://www.bgconsullondon.co.uk/visa-c-general-rules",
+    "https://www.vfsglobal.com/one-pager/bulgaria/uk/english/"
+   ],
+   "verified": true,
+   "contacts": [
+    {
+     "label": "Bulgarian Consulate",
+     "phone": "+44 20 7581 3144",
+     "email": "Consular.London@mfa.bg",
+     "address": "186-188 Queen's Gate, London SW7 5HL"
+    }
+   ],
+   "fees": {
+    "adult": "€90 (£77)",
+    "child": "Free under 12",
+    "centre": "£29.70"
+   }
+  },
+  {
+   "country": "Lithuania",
+   "iso": "LT",
+   "operator": "VFS Global (VF Services (UK) Ltd).",
+   "operatorShortName": "VFS Global",
+   "bookingUrl": "https://visa.vfsglobal.com/gbr/en/ltu/book-an-appointment",
+   "officialInfoUrl": "https://uk.mfa.lt/en/consular-services/coming-to-lithuania/visas/147",
+   "handInAt": "VFS Global in London, Manchester, Edinburgh and Cardiff.",
+   "doNotGoTo": "The Lithuanian embassy, unless you are family of an EU citizen.",
+   "handInSource": "https://uk.mfa.lt/en/consular-services/coming-to-lithuania/visas/147",
+   "centres": [
+    {
+     "city": "London",
+     "address": "66 Wilson Street, London EC2A 2BT",
+     "hours": "Mon-Fri 08:30-15:00, collection 16:00-17:30",
+     "appointmentOnly": true,
+     "phone": "VFS +44 20 3966 5403 (Mon-Fri 08:30-17:30). Embassy +44 20 7592 2840, konsulinis.uk@urm.lt.",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 15:00",
+      "collect": "16:00 to 17:30",
+      "phone": "+44 20 3966 5403 (Mon to Fri, 08:30 to 17:30)"
+     }
+    },
+    {
+     "city": "Manchester",
+     "address": "50 Devonshire Street North, Manchester M12 6JH",
+     "hours": "Mon-Fri 08:30-15:00",
+     "appointmentOnly": true,
+     "phone": "VFS +44 20 3966 5403 (Mon-Fri 08:30-17:30). Embassy +44 20 7592 2840, konsulinis.uk@urm.lt.",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 15:00",
+      "phone": "+44 20 3966 5403 (Mon to Fri, 08:30 to 17:30)"
+     }
+    },
+    {
+     "city": "Edinburgh",
+     "address": "1 Rennie's Isle, Leith, Edinburgh EH6 6QT",
+     "hours": "Mon-Fri 08:30-15:00",
+     "appointmentOnly": true,
+     "phone": "VFS +44 20 3966 5403 (Mon-Fri 08:30-17:30). Embassy +44 20 7592 2840, konsulinis.uk@urm.lt.",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 15:00",
+      "phone": "+44 20 3966 5403 (Mon to Fri, 08:30 to 17:30)"
+     }
+    },
+    {
+     "city": "Cardiff",
+     "address": "19 Newport Road, Cardiff CF24 0AA",
+     "hours": "Mon-Fri 08:30-15:00",
+     "appointmentOnly": true,
+     "phone": "VFS +44 20 3966 5403 (Mon-Fri 08:30-17:30). Embassy +44 20 7592 2840, konsulinis.uk@urm.lt.",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 15:00",
+      "phone": "+44 20 3966 5403 (Mon to Fri, 08:30 to 17:30)"
+     }
+    }
+   ],
+   "earliest": "6 months before the trip.",
+   "latest": "15 calendar days before the trip.",
+   "processingDays": {
+    "typical": 15,
+    "max": 45,
+    "unit": "calendar days",
+    "note": "15 days, up to 45."
+   },
+   "feeEur": 90,
+   "feeNote": "€90 (age 12+), paid in GBP at the day's rate.",
+   "childFee": "€45.",
+   "serviceFeeNote": "€21.50. Free for children under 12.",
+   "nationalityNotes": [
+    "Nigeria is on the list where other Schengen countries are consulted first. Gambia, Ghana, Sierra Leone and Guinea are not.",
+    "Gambia: decisions take 45 days, all papers are always needed, and no multiple-entry visas. Normal €90 fee.",
+    "Guinea: since 10 July 2026 decisions take 45 days, all papers are always needed, and no multiple-entry visas."
+   ],
+   "lastChecked": "2026-12-24",
+   "sources": [
+    "https://keliauk.urm.lt/en/entry-to-lithuania/visas/prior-consultations",
+    "https://uk.mfa.lt/en/coming-to-lithuania/visas/documents-to-be-submitted/152",
+    "https://uk.mfa.lt/en/consular-services/coming-to-lithuania/visas/147",
+    "https://uk.mfa.lt/en/visas/documents-to-be-submitted/other-applicants/155",
+    "https://visa.vfsglobal.com/gbr/en/ltu/attend-centre",
+    "https://visa.vfsglobal.com/gbr/en/ltu/contact-us",
+    "https://visa.vfsglobal.com/gbr/en/ltu/visa-type",
+    "https://www.vfsglobal.com/one-pager/Lithuania/uk/visa-services/english/"
+   ],
+   "verified": true,
+   "contacts": [
+    {
+     "label": "Lithuanian Embassy",
+     "phone": "+44 20 7592 2840",
+     "email": "konsulinis.uk@urm.lt"
+    }
+   ],
+   "fees": {
+    "adult": "€90 (age 12 and over), paid in £ at the day's rate",
+    "child": "€45",
+    "centre": "€21.50. Free under 12"
+   }
+  },
+  {
+   "country": "Latvia",
+   "iso": "LV",
+   "operator": "VFS Global.",
+   "operatorShortName": "VFS Global",
+   "bookingUrl": "https://visa.vfsglobal.com/gbr/en/lva/book-an-appointment",
+   "officialInfoUrl": "https://www.mfa.gov.lv/en/applying-visa",
+   "jurisdictionNote": "UK residents may use London, Manchester or Edinburgh.",
+   "handInAt": "VFS Global in London, Manchester and Edinburgh.",
+   "doNotGoTo": "The Latvian embassy, for tourist visas.",
+   "handInSource": "https://visa.vfsglobal.com/gbr/en/lva/attend-centre",
+   "centres": [
+    {
+     "city": "London",
+     "address": "66 Wilson Street, London EC2A 2BT",
+     "hours": "Mon-Fri 08:30-17:30, collection 16:00-17:30",
+     "appointmentOnly": true,
+     "phone": "VFS: +44 20 3793 8627 (Mon-Fri 08:30-17:30), InfoUKLatvia@vfsglobal.com. Embassy: consulate.uk@mfa.gov.lv",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 17:30",
+      "collect": "16:00 to 17:30",
+      "phone": "+44 20 3793 8627 (Mon to Fri, 08:30 to 17:30)",
+      "email": "InfoUKLatvia@vfsglobal.com"
+     }
+    },
+    {
+     "city": "Manchester",
+     "address": "50 Devonshire Street North, Manchester M12 6JH",
+     "hours": "Mon-Fri 08:30-14:30",
+     "appointmentOnly": true,
+     "phone": "VFS: +44 20 3793 8627 (Mon-Fri 08:30-17:30), InfoUKLatvia@vfsglobal.com. Embassy: consulate.uk@mfa.gov.lv",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 14:30",
+      "phone": "+44 20 3793 8627 (Mon to Fri, 08:30 to 17:30)",
+      "email": "InfoUKLatvia@vfsglobal.com"
+     }
+    },
+    {
+     "city": "Edinburgh",
+     "address": "1 Rennie's Isle, Leith, Edinburgh EH6 6QT",
+     "hours": "Mon-Fri 08:30-14:30",
+     "appointmentOnly": true,
+     "phone": "VFS: +44 20 3793 8627 (Mon-Fri 08:30-17:30), InfoUKLatvia@vfsglobal.com. Embassy: consulate.uk@mfa.gov.lv",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 14:30",
+      "phone": "+44 20 3793 8627 (Mon to Fri, 08:30 to 17:30)",
+      "email": "InfoUKLatvia@vfsglobal.com"
+     }
+    }
+   ],
+   "earliest": "6 months before the trip.",
+   "latest": "15 days before the trip.",
+   "processingDays": {
+    "typical": 15,
+    "max": 45,
+    "unit": "calendar days",
+    "note": "At least 10 working days, or 15 for some nationalities; up to 45 days. Add 2 days from Manchester, Edinburgh or Cardiff."
+   },
+   "feeEur": 90,
+   "feeNote": "€90.",
+   "childFee": "€45.",
+   "serviceFeeNote": "£29.55",
+   "nationalityNotes": [
+    "Nigerian adults must also fill in a questionnaire. Gambia, Ghana, Sierra Leone and Guinea are not on that list (Cameroon and Mali are).",
+    "Nigerian applications get an extra check with other countries. Gambia, Ghana, Sierra Leone and Guinea are not on that list.",
+    "Gambia: decisions take 45 days, all papers are always needed, and no multiple-entry visas. Normal €90 fee.",
+    "Guinea: since 10 July 2026 decisions take 45 days, all papers are always needed, and no multiple-entry visas."
+   ],
+   "lastChecked": "2026-12-24",
+   "sources": [
+    "https://visa.vfsglobal.com/gbr/en/lva/attend-centre",
+    "https://www.mfa.gov.lv/en/applying-visa",
+    "https://www.mfa.gov.lv/en/documents-required-apply-visa",
+    "https://www.mfa.gov.lv/en/prior-consultation-0",
+    "https://www.mfa.gov.lv/en/visa-application-fees",
+    "https://www.vfsglobal.com/one-pager/latvia/uk/english/"
+   ],
+   "verified": true,
+   "contacts": [
+    {
+     "label": "Latvian Embassy",
+     "email": "consulate.uk@mfa.gov.lv"
+    }
+   ],
+   "fees": {
+    "adult": "€90",
+    "child": "€45",
+    "centre": "£29.55"
+   }
+  },
+  {
+   "country": "Luxembourg",
+   "iso": "LU",
+   "operator": "No visa company. The Embassy of Luxembourg in London takes the applications itself.",
+   "operatorShortName": "Embassy",
+   "officialInfoUrl": "https://mae.gouvernement.lu/en/missions-diplomatiques/missions-diplomatiques-et-consulaires-luxembourgeoises/royaume-uni.html",
+   "representationNote": "No. Luxembourg handles its own applications in the UK.",
+   "jurisdictionNote": "All UK applicants use the London embassy.",
+   "handInAt": "The embassy itself, 27 Wilton Crescent, London SW1X 8SD.",
+   "doNotGoTo": "The honorary consulate in Edinburgh.",
+   "handInSource": "https://londres.mae.lu/en/service_citoyens.html",
+   "centres": [
+    {
+     "city": "London",
+     "address": "Embassy of Luxembourg, 27 Wilton Crescent, London SW1X 8SD",
+     "hours": "Mon-Fri 09:00-16:00, collection 15:00-16:00",
+     "appointmentOnly": true,
+     "phone": "+44 20 7235 6961, londres.consulat@mae.etat.lu",
+     "lines": {
+      "open": "Mon to Fri, 09:00 to 16:00",
+      "collect": "15:00 to 16:00",
+      "phone": "+44 20 7235 6961",
+      "email": "londres.consulat@mae.etat.lu"
+     }
+    }
+   ],
+   "earliest": "6 months before the trip.",
+   "latest": "15 calendar days before the trip.",
+   "processingDays": {
+    "typical": 15,
+    "max": 45,
+    "unit": "calendar days",
+    "note": "15 calendar days; up to 45 if more papers are needed."
+   },
+   "feeEur": 90,
+   "feeNote": "€90.",
+   "childFee": "€45.",
+   "serviceFeeNote": "No visa centre fee. You go to the embassy itself.",
+   "nationalityNotes": [
+    "Gambia: decisions take 45 days, all papers are always needed, and no multiple-entry visas. Normal €90 fee.",
+    "Guinea: since 10 July 2026 decisions take 45 days, all papers are always needed, and no multiple-entry visas."
+   ],
+   "lastChecked": "2026-12-24",
+   "sources": [
+    "https://eviza.mae.ro/media/3252/MAREA-BRITANIE.PDF",
+    "https://guichet.public.lu/en/citoyens/immigration/moins-3-mois/ressortissant-tiers/entree-visa.html",
+    "https://londres.mae.lu/en/service_citoyens.html",
+    "https://mae.gouvernement.lu/en/missions-diplomatiques/missions-diplomatiques-et-consulaires-luxembourgeoises/royaume-uni.html",
+    "https://mae.gouvernement.lu/en/services-aux-citoyens/visa-immigration.html"
+   ],
+   "verified": true,
+   "bookingNote": "No online booking. Email londres.consulat@mae.etat.lu for an appointment.",
+   "fees": {
+    "adult": "€90",
+    "child": "€45",
+    "centre": "None. You go to the embassy itself"
+   }
+  },
+  {
+   "country": "Portugal",
+   "iso": "PT",
+   "operator": "VFS Global, acting for the Consulates of Portugal in London and Manchester",
+   "operatorShortName": "VFS Global",
+   "bookingUrl": "https://visa.vfsglobal.com/gbr/en/prt/book-an-appointment",
+   "officialInfoUrl": "https://visa.vfsglobal.com/gbr/en/prt/news/walk-in-days",
+   "jurisdictionNote": "Yes. Your county decides: London for the south and east. Manchester or Edinburgh for the north, the Midlands, Scotland and Northern Ireland. If you live in Wales, ask VFS first.",
+   "handInAt": "VFS Global in London, Manchester and Edinburgh. Your county decides which one.",
+   "doNotGoTo": "The Portuguese consulates, for tourist visas.",
+   "handInSource": "https://visa.vfsglobal.com/gbr/en/prt/attend-centre",
+   "centres": [
+    {
+     "city": "London",
+     "address": "66 Wilson Street, London EC2A 2BT",
+     "hours": "Mon-Fri Hand in 08:30-13:00, collection 16:00-17:30",
+     "appointmentOnly": true,
+     "phone": "VFS +44 20 3966 6482 (Mon-Fri 08:30-17:30).",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 13:00",
+      "collect": "16:00 to 17:30",
+      "phone": "+44 20 3966 6482 (Mon to Fri, 08:30 to 17:30)"
+     }
+    },
+    {
+     "city": "Manchester",
+     "address": "50 Devonshire Street North, Manchester M12 6JH",
+     "hours": "Mon-Fri 08:30-12:00",
+     "appointmentOnly": true,
+     "phone": "VFS +44 20 3966 6482 (Mon-Fri 08:30-17:30).",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 12:00",
+      "phone": "+44 20 3966 6482 (Mon to Fri, 08:30 to 17:30)"
+     }
+    },
+    {
+     "city": "Edinburgh",
+     "address": "1 Rennie's Isle, Leith, Edinburgh EH6 6QT",
+     "hours": "Mon-Fri 08:30-12:00",
+     "appointmentOnly": true,
+     "phone": "VFS +44 20 3966 6482 (Mon-Fri 08:30-17:30).",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 12:00",
+      "phone": "+44 20 3966 6482 (Mon to Fri, 08:30 to 17:30)"
+     }
+    }
+   ],
+   "earliest": "6 months before travel",
+   "latest": "15 days before planned entry; later only in justified cases",
+   "processingDays": {
+    "typical": 15,
+    "max": 45,
+    "unit": "calendar days",
+    "note": "15 days, up to 45 days if more examination or documents are needed"
+   },
+   "feeEur": 90,
+   "feeNote": "€90",
+   "childFee": "€45",
+   "serviceFeeNote": "£32.85 including VAT",
+   "nationalityNotes": [
+    "Gambia: the fee is €90. The visa centre page still shows the old €120, which the EU cancelled in 2024. If you are asked for more, show them the EU decision.",
+    "Gambia: decisions take 45 days, all papers are always needed, and no multiple-entry visas. Normal €90 fee.",
+    "Guinea: since 10 July 2026 decisions take 45 days, all papers are always needed, and no multiple-entry visas."
+   ],
+   "news": [
+    "Since November 2026, people who can prove at least 3 past Schengen visas can walk in without an appointment in London on Wednesdays, 08:30-12:30, if there is space. Not on bank holidays, 23 or 30 December."
+   ],
+   "lastChecked": "2026-12-24",
+   "sources": [
+    "https://assets.ctfassets.net/xxg4p8gt3sg6/4ylDepYKTLMipzpkh3Ygwc/1cb53117e1c856406a104dde99ba22e4/SCHENGEN-VISA-GENERAL-CHECKLIST-Oct-2026.pdf",
+    "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32024D1231",
+    "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en",
+    "https://visa.vfsglobal.com/gbr/en/prt/attend-centre",
+    "https://visa.vfsglobal.com/gbr/en/prt/news/walk-in-days",
+    "https://visa.vfsglobal.com/one-pager/portugal/uk/english/",
+    "https://visa.vfsglobal.com/one-pager/portugal/uk/english/index.html",
+    "https://visa.vfsglobal.com/one-pager/portugal/uk/english/pdf/County-Port-Lond1.pdf",
+    "https://vistos.mne.gov.pt/en/short-stay-visas-schengen/general-information/biometric-identifiers",
+    "https://www2.gov.pt/en/servicos/pedir-um-visto-schengen-de-curta-duracao"
+   ],
+   "verified": true,
+   "fees": {
+    "adult": "€90",
+    "child": "€45",
+    "centre": "£32.85, including VAT"
+   }
+  },
+  {
+   "country": "Netherlands",
+   "iso": "NL",
+   "operator": "VFS Global",
+   "operatorShortName": "VFS Global",
+   "bookingUrl": "https://visa.vfsglobal.com/gbr/en/nld/book-an-appointment",
+   "officialInfoUrl": "https://www.netherlandsworldwide.nl/countries/united-kingdom/travel/applying-for-a-short-stay-schengen-visa",
+   "jurisdictionNote": "Must live in the UK",
+   "handInAt": "VFS Global in London, Manchester, Edinburgh and Birmingham.",
+   "doNotGoTo": "The Dutch embassy. It is only for diplomatic and official passports.",
+   "handInSource": "https://www.netherlandsworldwide.nl/visa-the-netherlands/schengen-visa/apply-united-kingdom",
+   "centres": [
+    {
+     "city": "London",
+     "address": "66 Wilson Street, London EC2A 2BT",
+     "hours": "Mon-Fri 08:30-14:30, collection 16:00-17:30",
+     "appointmentOnly": true,
+     "phone": "VFS +44 20 3966 5836.",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 14:30",
+      "collect": "16:00 to 17:30",
+      "phone": "+44 20 3966 5836"
+     }
+    },
+    {
+     "city": "Manchester",
+     "address": "50 Devonshire Street North, Manchester M12 6JH",
+     "hours": "Mon-Fri 08:30-14:30",
+     "appointmentOnly": true,
+     "phone": "VFS +44 20 3966 5836.",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 14:30",
+      "phone": "+44 20 3966 5836"
+     }
+    },
+    {
+     "city": "Edinburgh",
+     "address": "1 Rennie's Isle, Leith, Edinburgh EH6 6QT",
+     "hours": "Mon-Fri 08:30-14:30",
+     "appointmentOnly": true,
+     "phone": "VFS +44 20 3966 5836.",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 14:30",
+      "phone": "+44 20 3966 5836"
+     }
+    },
+    {
+     "city": "Birmingham",
+     "address": "2nd Floor, 5-14 South Road, Smethwick, Birmingham B67 7BN",
+     "hours": "Mon-Fri 08:30-14:30, collection 15:00-16:30",
+     "appointmentOnly": true,
+     "phone": "VFS +44 20 3966 5836.",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 14:30",
+      "collect": "15:00 to 16:30",
+      "phone": "+44 20 3966 5836"
+     }
+    }
+   ],
+   "earliest": "6 months before travel (9 months for seafarers)",
+   "latest": "At least 15 calendar days before travel",
+   "processingDays": {
+    "typical": 15,
+    "max": 45,
+    "unit": "calendar days",
+    "note": "18 to 21 calendar days, up to 45 for some (Dutch government)"
+   },
+   "feeEur": 90,
+   "feeNote": "€90.00",
+   "childFee": "€45.00",
+   "serviceFeeNote": "£28",
+   "nationalityNotes": [
+    "Gambia: decisions take 45 days, all papers are always needed, and no multiple-entry visas. Normal €90 fee.",
+    "Guinea: since 10 July 2026 decisions take 45 days, all papers are always needed, and no multiple-entry visas."
+   ],
+   "lastChecked": "2026-12-24",
+   "sources": [
+    "https://ind.nl/en/short-stay/short-stay-holiday-or-business-visa",
+    "https://visa.vfsglobal.com/gbr/en/nld/attend-centre",
+    "https://visa.vfsglobal.com/gbr/en/nld/visa-type#tourist",
+    "https://visa.vfsglobal.com/one-pager/netherlands/uk/english/",
+    "https://visa.vfsglobal.com/one-pager/netherlands/uk/english/pdf/checklist-visa-application-Tourism.pdf",
+    "https://www.netherlandsworldwide.nl/consular-fees/united-kingdom",
+    "https://www.netherlandsworldwide.nl/countries/united-kingdom/travel/applying-for-a-short-stay-schengen-visa",
+    "https://www.netherlandsworldwide.nl/visa-the-netherlands/checklist-schengen-visa-tourism/united-kingdom",
+    "https://www.netherlandsworldwide.nl/visa-the-netherlands/schengen-visa/apply-united-kingdom",
+    "https://www.netherlandsworldwide.nl/visa-the-netherlands/waiting-time-after-visa-application"
+   ],
+   "verified": true,
+   "fees": {
+    "adult": "€90",
+    "child": "€45",
+    "centre": "£28"
+   }
+  },
+  {
+   "country": "Greece",
+   "iso": "GR",
+   "operator": "Global Visa Center World (GVCW)",
+   "operatorShortName": "GVCW",
+   "bookingUrl": "https://uk-gr.gvcworld.eu/",
+   "officialInfoUrl": "https://www.mfa.gr/uk/en/services/visas/",
+   "jurisdictionNote": "No. You can use any of the three.",
+   "handInAt": "Global Visa Center World (GVCW) in London, Manchester and Edinburgh.",
+   "doNotGoTo": "The Greek consulate, unless you are family of an EU citizen.",
+   "handInSource": "https://uk-gr.gvcworld.eu/en/choose-your-location",
+   "centres": [
+    {
+     "city": "London",
+     "address": "66 Wilson Street, London EC2A 2BT",
+     "hours": "Submission 09:00-13:00 Mon-Fri. Passport collection 16:00-17:00 Mon-Fri.",
+     "appointmentOnly": true,
+     "phone": "+44 20 3966 3215 (new number). London email info.ukgr@gvc24assist.eu; Manchester and Edinburgh info.ukgr@gvcworld.eu",
+     "lines": {
+      "handIn": "Mon to Fri, 09:00 to 13:00",
+      "collect": "Mon to Fri, 16:00 to 17:00",
+      "phone": "+44 20 3966 3215",
+      "email": "info.ukgr@gvc24assist.eu"
+     }
+    },
+    {
+     "city": "Manchester",
+     "address": "50 Devonshire Street North, Manchester M12 6JH",
+     "hours": "Submission 09:00-14:00 Mon-Fri. Passports returned by courier only. Allow 5 extra days.",
+     "appointmentOnly": true,
+     "phone": "+44 20 3966 3215 (new number). London email info.ukgr@gvc24assist.eu; Manchester and Edinburgh info.ukgr@gvcworld.eu",
+     "lines": {
+      "handIn": "Mon to Fri, 09:00 to 14:00",
+      "extra": "Passports come back by courier only. Allow 5 extra days.",
+      "phone": "+44 20 3966 3215",
+      "email": "info.ukgr@gvcworld.eu"
+     }
+    },
+    {
+     "city": "Edinburgh",
+     "address": "1 Rennie's Isle, Leith, Edinburgh EH6 6QT",
+     "hours": "Submission 09:00-14:00 Mon-Fri. Passports returned by courier only. Allow 5 extra days.",
+     "appointmentOnly": true,
+     "phone": "+44 20 3966 3215 (new number). London email info.ukgr@gvc24assist.eu; Manchester and Edinburgh info.ukgr@gvcworld.eu",
+     "lines": {
+      "handIn": "Mon to Fri, 09:00 to 14:00",
+      "extra": "Passports come back by courier only. Allow 5 extra days.",
+      "phone": "+44 20 3966 3215",
+      "email": "info.ukgr@gvcworld.eu"
+     }
+    }
+   ],
+   "earliest": "6 months before (visa centre)",
+   "latest": "15 calendar days before",
+   "processingDays": {
+    "typical": 15,
+    "max": 45,
+    "unit": "calendar days",
+    "note": "15 calendar days, up to 45. Manchester and Edinburgh add about 5 days."
+   },
+   "feeEur": 90,
+   "feeNote": "€90 / £76.50",
+   "childFee": "Free under 12.",
+   "serviceFeeNote": "€30 including VAT per application",
+   "nationalityNotes": [
+    "Some nationalities need prior consultation with other states: up to 7 days, and at least 3 weeks in total.",
+    "Gambia: decisions take 45 days, all papers are always needed, and no multiple-entry visas. Normal €90 fee.",
+    "Guinea: since 10 July 2026 decisions take 45 days, all papers are always needed, and no multiple-entry visas."
+   ],
+   "lastChecked": "2026-12-24",
+   "sources": [
+    "https://uk-gr.gvcworld.eu/",
+    "https://uk-gr.gvcworld.eu/en/choose-your-location",
+    "https://uk-gr.gvcworld.eu/en/news/new-uk-gvcw-call-centre-number-442039663215",
+    "https://uk-gr.gvcworld.eu/en/visa-info-tourism",
+    "https://uk-gr.gvcworld.eu/sites/default/files/paragraph/files/CHECKLIST11MARCHTOURISM2026.pdf",
+    "https://www.mfa.gr/uk/en/services/visas/"
+   ],
+   "verified": true,
+   "fees": {
+    "adult": "€90 (£76.50)",
+    "child": "Free under 12",
+    "centre": "€30, including VAT"
+   }
+  },
+  {
+   "country": "Spain",
+   "iso": "ES",
+   "operator": "BLS International",
+   "operatorShortName": "BLS International",
+   "bookingUrl": "https://uk.blsspainvisa.com/",
+   "officialInfoUrl": "https://www.exteriores.gob.es/Consulados/londres/en/ServiciosConsulares/Paginas/Consular/Visados-Schengen.aspx",
+   "jurisdictionNote": "Yes. They refuse you at the wrong centre. London: Bedfordshire, Berkshire, Bristol, Buckinghamshire, Cambridgeshire, Cornwall, Devon, Dorset, East Sussex, Essex, Gloucestershire, Greater London, Guernsey, Hampshire, Hertfordshire, Isle of Wight, Isles of Scilly, Jersey, Kent, Norfolk, Oxfordshire, Somerset, Suffolk, Surrey, West Sussex, Wiltshire. Manchester: Cheshire, Derbyshire, East Riding of Yorkshire, Greater Manchester, Herefordshire, Isle of Man, Lancashire, Leicestershire, Lincolnshire, Merseyside, North Yorkshire, Northamptonshire, Nottinghamshire, Rutland, Shropshire, South Yorkshire, Staffordshire, Wales, Warwickshire, West Midlands, West Yorkshire, Worcestershire. Edinburgh: Cleveland, Cumbria, Darlington, Durham, Hartlepool, Middlesbrough, Northern Ireland, Northumberland, Redcar, Scotland, Stockton on Tees, Tyne and Wear.",
+   "handInAt": "BLS International in London, Manchester and Edinburgh. Your county decides which one.",
+   "doNotGoTo": "The Spanish consulates.",
+   "handInSource": "https://uk.blsspainvisa.com/",
+   "centres": [
+    {
+     "city": "London",
+     "address": "Spain Visa Application Centre, 20 St Andrew Street, London EC4A 3AG",
+     "hours": "Visa submission 08:30-13:30 Mon-Fri; helpline 09:00-17:00 Mon-Fri",
+     "appointmentOnly": true,
+     "phone": "+44 20 3807 0750, 09:00-17:00 Mon-Fri. Emails info.lhr@, info.man@, info.edi@blshelpline.com",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 13:30",
+      "phone": "+44 20 3807 0750 (Mon to Fri, 09:00 to 17:00)",
+      "email": "info.lhr@blshelpline.com"
+     }
+    },
+    {
+     "city": "Manchester",
+     "address": "BLS International Services Ltd, Unit 1, 205 Chapel Street, Salford, Manchester M3 5PF",
+     "hours": "Visa submission 08:30-13:30; helpline 09:00-17:00 Mon-Fri",
+     "appointmentOnly": true,
+     "phone": "+44 20 3807 0750, 09:00-17:00 Mon-Fri. Emails info.lhr@, info.man@, info.edi@blshelpline.com",
+     "lines": {
+      "handIn": "08:30 to 13:30",
+      "phone": "+44 20 3807 0750 (Mon to Fri, 09:00 to 17:00)",
+      "email": "info.man@blshelpline.com"
+     }
+    },
+    {
+     "city": "Edinburgh",
+     "address": "6 Dock Place, Suite 1A, First Floor Office, Edinburgh EH6 6LU",
+     "hours": "Visa submission 08:30-12:30 Mon-Fri; helpline 09:00-17:00 Mon-Fri",
+     "appointmentOnly": true,
+     "phone": "+44 20 3807 0750, 09:00-17:00 Mon-Fri. Emails info.lhr@, info.man@, info.edi@blshelpline.com",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 12:30",
+      "phone": "+44 20 3807 0750 (Mon to Fri, 09:00 to 17:00)",
+      "email": "info.edi@blshelpline.com"
+     }
+    }
+   ],
+   "earliest": "6 months before travel",
+   "latest": "15 days before travel",
+   "processingDays": {
+    "typical": 15,
+    "max": 45,
+    "unit": "calendar days",
+    "note": "15 calendar days, up to 45"
+   },
+   "feeEur": 90,
+   "feeNote": "£75.30 from 1 January 2027 (£79 until 31 December 2026).",
+   "childFee": "£37.65 from 1 January 2027 (£39.50 until then).",
+   "serviceFeeNote": "£14.15 from 1 January 2027 (£14.85 until then).",
+   "nationalityNotes": [
+    "Gambia: decisions take 45 days, all papers are always needed, and no multiple-entry visas. Normal €90 fee.",
+    "Guinea: since 10 July 2026 decisions take 45 days, all papers are always needed, and no multiple-entry visas."
+   ],
+   "lastChecked": "2026-12-24",
+   "sources": [
+    "https://uk.blsspainvisa.com/",
+    "https://uk.blsspainvisa.com/edinburgh/contact.php",
+    "https://uk.blsspainvisa.com/london/assets/images/pdf/checklists/checklist-tourism.pdf",
+    "https://uk.blsspainvisa.com/london/contact.php",
+    "https://uk.blsspainvisa.com/london/tourist_type_visa.php",
+    "https://uk.blsspainvisa.com/manchester/contact.php",
+    "https://www.exteriores.gob.es/Consulados/edimburgo/en/ServiciosConsulares/PublishingImages/Paginas/Consular/Visados-Schengen/Schengen%20checklist.pdf",
+    "https://www.exteriores.gob.es/Consulados/londres/en/ServiciosConsulares/Paginas/Consular/Visados-Schengen.aspx",
+    "https://www.exteriores.gob.es/Consulados/londres/es/Comunicacion/Noticias/PublishingImages/Paginas/Articulos/Tasas-Consulares/Listado%20precios%2001-01-2027.pdf"
+   ],
+   "verified": true,
+   "homeAreas": [
+    {
+     "areas": [
+      "Bedfordshire",
+      "Berkshire",
+      "Bristol",
+      "Buckinghamshire",
+      "Cambridgeshire",
+      "Cornwall",
+      "Devon",
+      "Dorset",
+      "East Sussex",
+      "Essex",
+      "Gloucestershire",
+      "Greater London",
+      "Guernsey",
+      "Hampshire",
+      "Hertfordshire",
+      "Isle of Wight",
+      "Isles of Scilly",
+      "Jersey",
+      "Kent",
+      "Norfolk",
+      "Oxfordshire",
+      "Somerset",
+      "Suffolk",
+      "Surrey",
+      "West Sussex",
+      "Wiltshire"
+     ],
+     "use": [
+      "London"
+     ]
+    },
+    {
+     "areas": [
+      "Cheshire",
+      "Derbyshire",
+      "East Riding of Yorkshire",
+      "Greater Manchester",
+      "Herefordshire",
+      "Isle of Man",
+      "Lancashire",
+      "Leicestershire",
+      "Lincolnshire",
+      "Merseyside",
+      "North Yorkshire",
+      "Northamptonshire",
+      "Nottinghamshire",
+      "Rutland",
+      "Shropshire",
+      "South Yorkshire",
+      "Staffordshire",
+      "Wales",
+      "Warwickshire",
+      "West Midlands",
+      "West Yorkshire",
+      "Worcestershire"
+     ],
+     "use": [
+      "Manchester"
+     ]
+    },
+    {
+     "areas": [
+      "Cleveland",
+      "Cumbria",
+      "Darlington",
+      "Durham",
+      "Hartlepool",
+      "Middlesbrough",
+      "Northern Ireland",
+      "Northumberland",
+      "Redcar",
+      "Scotland",
+      "Stockton on Tees",
+      "Tyne and Wear"
+     ],
+     "use": [
+      "Edinburgh"
+     ]
+    }
+   ],
+   "fees": {
+    "adult": {
+     "now": "£79",
+     "next": "£75.30",
+     "from": "2027-01-01"
+    },
+    "child": {
+     "now": "£39.50",
+     "next": "£37.65",
+     "from": "2027-01-01"
+    },
+    "centre": {
+     "now": "£14.85",
+     "next": "£14.15",
+     "from": "2027-01-01"
+    }
+   }
+  },
+  {
+   "country": "Belgium",
+   "iso": "BE",
+   "operator": "TLScontact",
+   "operatorShortName": "TLScontact",
+   "bookingUrl": "https://visas-be.tlscontact.com/visa/gb/gbLON2be/home",
+   "officialInfoUrl": "https://unitedkingdom.diplomatie.belgium.be/en/travel-belgium/visa-belgium",
+   "handInAt": "TLScontact in London, Manchester and Edinburgh.",
+   "doNotGoTo": "The Belgian embassy. It answers questions by email only.",
+   "handInSource": "https://unitedkingdom.diplomatie.belgium.be/en/travel-belgium/visa-belgium/useful-links",
+   "centres": [
+    {
+     "city": "London",
+     "address": "18 Ryeland Boulevard (Ram Quarter), Wandsworth, London SW18 1UN",
+     "hours": "Mon-Fri excluding public holidays. Submission of visa application upon appointment 08:30-14:00. Without appointment, for passport return and instructions, 08:30-16:30.",
+     "appointmentOnly": true,
+     "phone": "TLScontact +44 20 3892 1483, Mon-Fri 08:00-17:00.",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 14:00, by appointment",
+      "collect": "Mon to Fri, 08:30 to 16:30, no appointment needed",
+      "extra": "Closed on public holidays.",
+      "phone": "+44 20 3892 1483 (Mon to Fri, 08:00 to 17:00)"
+     }
+    },
+    {
+     "city": "Manchester",
+     "address": "1 Portland Street, Manchester M1 3BE",
+     "hours": "Mon-Fri excluding public holidays. Visa application submission 07:30-16:00, by appointment. Passport return and instructions 13:00-16:00, without appointment.",
+     "appointmentOnly": true,
+     "phone": "TLScontact +44 20 3892 1483, Mon-Fri 08:00-17:00.",
+     "lines": {
+      "handIn": "Mon to Fri, 07:30 to 16:00, by appointment",
+      "collect": "Mon to Fri, 13:00 to 16:00, no appointment needed",
+      "extra": "Closed on public holidays.",
+      "phone": "+44 20 3892 1483 (Mon to Fri, 08:00 to 17:00)"
+     }
+    },
+    {
+     "city": "Edinburgh",
+     "address": "Argyle House, 3 Lady Lawson Street, Edinburgh EH3 9DR",
+     "hours": "Mon-Fri excluding public holidays 08:30-13:30, 'subject to change at short notice'. Submission by appointment; passport return and instructions without appointment in the same hours.",
+     "appointmentOnly": true,
+     "phone": "TLScontact +44 20 3892 1483, Mon-Fri 08:00-17:00.",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 13:30, by appointment",
+      "collect": "Mon to Fri, 08:30 to 13:30, no appointment needed",
+      "extra": "Closed on public holidays. The hours can change at short notice.",
+      "phone": "+44 20 3892 1483 (Mon to Fri, 08:00 to 17:00)"
+     }
+    }
+   ],
+   "earliest": "6 months before you travel.",
+   "latest": "15 days before you travel.",
+   "processingDays": {
+    "typical": 15,
+    "max": 45,
+    "unit": "calendar days",
+    "note": "Normal period 15 days; 45 days for Gambian, Somali and Guinean nationals."
+   },
+   "feeEur": 90,
+   "feeNote": "£81.00 (€90)",
+   "childFee": "£40.50 (€45)",
+   "serviceFeeNote": "£34.70 per application",
+   "nationalityNotes": [
+    "Gambia: normal €90 fee, 45 days wait. Children under 12 and family of EU citizens are excepted.",
+    "Guinea and Somalia: since 10 July 2026, 45 days, all papers, and only single-entry visas.",
+    "Gambia: decisions take 45 days, all papers are always needed, and no multiple-entry visas. Normal €90 fee.",
+    "Guinea: since 10 July 2026 decisions take 45 days, all papers are always needed, and no multiple-entry visas."
+   ],
+   "lastChecked": "2026-12-24",
+   "sources": [
+    "https://static.tlscontact.com/media/gb/tlscontact_documents_list_gb2be_en_tourism_cultural.pdf",
+    "https://storage.visas-be.tlscontact.com/visa-be/eccd535b-7b2a-4acf-9dc0-8fbb7e84c4a9.pdf",
+    "https://unitedkingdom.diplomatie.belgium.be/en/travel-belgium/visa-belgium",
+    "https://unitedkingdom.diplomatie.belgium.be/en/travel-belgium/visa-belgium/important-information",
+    "https://unitedkingdom.diplomatie.belgium.be/en/travel-belgium/visa-belgium/useful-links",
+    "https://visas-be.tlscontact.com/en-us/country/gb/vac/gbEDI2be/address-opening-hours",
+    "https://visas-be.tlscontact.com/en-us/country/gb/vac/gbLON2be/address-opening-hours",
+    "https://visas-be.tlscontact.com/en-us/country/gb/vac/gbLON2be/application-fees",
+    "https://visas-be.tlscontact.com/en-us/country/gb/vac/gbLON2be/application-process",
+    "https://visas-be.tlscontact.com/en-us/country/gb/vac/gbLON2be/contact",
+    "https://visas-be.tlscontact.com/en-us/country/gb/vac/gbMNC2be/address-opening-hours"
+   ],
+   "verified": true,
+   "fees": {
+    "adult": "£81 (€90)",
+    "child": "£40.50 (€45)",
+    "centre": "£34.70"
+   }
+  },
+  {
+   "country": "Germany",
+   "iso": "DE",
+   "operator": "TLScontact",
+   "operatorShortName": "TLScontact",
+   "bookingUrl": "https://visas-de.tlscontact.com/en-us/country/gb/vac/gbLON2de/application-process",
+   "officialInfoUrl": "https://uk.diplo.de/uk-en/02/visa",
+   "jurisdictionNote": "Yes. If you live in Scotland, use Edinburgh. If you live in England, Wales or Northern Ireland, use London or Manchester.",
+   "handInAt": "TLScontact in London, Manchester and Edinburgh. Your home address decides which one.",
+   "doNotGoTo": "The German embassy or consulate, for tourist visas.",
+   "handInSource": "https://uk.diplo.de/uk-en/02/visa",
+   "centres": [
+    {
+     "city": "London",
+     "address": "18 Ryeland Boulevard (Ram Quarter / Ram Street), Wandsworth, London SW18 1UN",
+     "hours": "Submission by appointment: Prime Time 07:30-08:30, Standard 08:30-16:00 Mon-Fri. Passport return 08:30-16:30 Mon-Fri, no appointment needed.",
+     "appointmentOnly": true,
+     "phone": "+44 20 3892 1481, Mon-Fri 07:00-16:00.",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 16:00, by appointment. Prime Time slots 07:30 to 08:30",
+      "collect": "Mon to Fri, 08:30 to 16:30, no appointment needed",
+      "phone": "+44 20 3892 1481 (Mon to Fri, 07:00 to 16:00)"
+     }
+    },
+    {
+     "city": "Manchester",
+     "address": "1 Portland Street, Manchester M1 3BE",
+     "hours": "Submission Mon-Fri 07:30-16:00 (07:30-08:00 premium appointments only). Collection Mon-Fri 13:00-16:00.",
+     "appointmentOnly": true,
+     "phone": "+44 20 3892 1481, Mon-Fri 07:00-16:00.",
+     "lines": {
+      "handIn": "Mon to Fri, 07:30 to 16:00 (07:30 to 08:00 premium appointments only)",
+      "collect": "Mon to Fri, 13:00 to 16:00",
+      "phone": "+44 20 3892 1481 (Mon to Fri, 07:00 to 16:00)"
+     }
+    },
+    {
+     "city": "Edinburgh",
+     "address": "Argyle House, 3 Lady Lawson Street, Edinburgh EH3 9DR",
+     "hours": "Submission Monday, Wednesday and Thursday only, 08:30-13:30. Collection Mon-Fri 08:30-13:30.",
+     "appointmentOnly": true,
+     "phone": "+44 20 3892 1481, Mon-Fri 07:00-16:00.",
+     "lines": {
+      "handIn": "Mon, Wed and Thu only, 08:30 to 13:30",
+      "collect": "Mon to Fri, 08:30 to 13:30",
+      "phone": "+44 20 3892 1481 (Mon to Fri, 07:00 to 16:00)"
+     }
+    }
+   ],
+   "earliest": "6 months before travel",
+   "latest": "15 days before you travel.",
+   "processingDays": {
+    "typical": 15,
+    "max": 45,
+    "unit": "calendar days",
+    "note": "15 working days, plus 2-3 working days for passport return. Longer over Christmas and New Year."
+   },
+   "feeEur": 90,
+   "feeNote": "€90. About £75.70.",
+   "childFee": "€45 / £37.90",
+   "serviceFeeNote": "£27.40 (€32)",
+   "nationalityNotes": [
+    "Gambian and Russian nationals: usually 45 days.",
+    "Gambia: decisions take 45 days, all papers are always needed, and no multiple-entry visas. Normal €90 fee.",
+    "Guinea: since 10 July 2026 decisions take 45 days, all papers are always needed, and no multiple-entry visas."
+   ],
+   "lastChecked": "2026-12-24",
+   "sources": [
+    "https://static.tlscontact.com/media/gb/list_of_documents_short_stay_tourist_visa.pdf",
+    "https://uk.diplo.de/uk-en/02/visa",
+    "https://uk.diplo.de/uk-en/02/visa-faq-2442852",
+    "https://visas-de.tlscontact.com/en-us/country/gb/vac/gbEDI2de/address-opening-hours",
+    "https://visas-de.tlscontact.com/en-us/country/gb/vac/gbLON2de/address-opening-hours",
+    "https://visas-de.tlscontact.com/en-us/country/gb/vac/gbLON2de/application-fees",
+    "https://visas-de.tlscontact.com/en-us/country/gb/vac/gbLON2de/application-process",
+    "https://visas-de.tlscontact.com/en-us/country/gb/vac/gbLON2de/contact",
+    "https://visas-de.tlscontact.com/en-us/country/gb/vac/gbMNC2de/address-opening-hours",
+    "https://uk.diplo.de/uk-en/02/change-of-consular-districts-2680174"
+   ],
+   "verified": true,
+   "homeAreas": [
+    {
+     "areas": [
+      "England",
+      "Wales",
+      "Northern Ireland"
+     ],
+     "use": [
+      "London",
+      "Manchester"
+     ]
+    },
+    {
+     "areas": [
+      "Scotland"
+     ],
+     "use": [
+      "Edinburgh"
+     ]
+    }
+   ],
+   "fees": {
+    "adult": "€90 (about £75.70)",
+    "child": "€45 (£37.90)",
+    "centre": "£27.40 (€32)"
+   }
+  },
+  {
+   "country": "France",
+   "iso": "FR",
+   "operator": "TLScontact",
+   "operatorShortName": "TLScontact",
+   "bookingUrl": "https://france-visas.gouv.fr/en/demande-de-visa",
+   "officialInfoUrl": "https://france-visas.gouv.fr/en/royaume-uni",
+   "jurisdictionNote": "No home-area rule. Any UK resident may use any of the three centres.",
+   "handInAt": "TLScontact in London, Manchester and Edinburgh.",
+   "doNotGoTo": "The French consulate.",
+   "handInSource": "https://france-visas.gouv.fr/en/royaume-uni",
+   "centres": [
+    {
+     "city": "London",
+     "address": "18 Ryeland Boulevard (Ram Quarter), Wandsworth, London SW18 1UN",
+     "hours": "Submission by appointment Mon-Fri 07:30-15:30; Sat 09:30-13:30 premium and added-value slots only. Collection Mon-Fri 08:30-16:30.",
+     "appointmentOnly": true,
+     "phone": "+44 20 3892 1485, Mon-Fri 08:00-17:00.",
+     "lines": {
+      "handIn": "Mon to Fri, 07:30 to 15:30, by appointment. Sat 09:30 to 13:30, premium and added-value slots only",
+      "collect": "Mon to Fri, 08:30 to 16:30",
+      "phone": "+44 20 3892 1485 (Mon to Fri, 08:00 to 17:00)"
+     }
+    },
+    {
+     "city": "Manchester",
+     "address": "1 Portland Street, Manchester M1 3BE",
+     "hours": "Submission by appointment Mon-Fri 07:30-16:00; Sat 08:30-15:00 premium and added-value slots only. Collection Mon-Fri 13:00-16:00.",
+     "appointmentOnly": true,
+     "phone": "+44 20 3892 1485, Mon-Fri 08:00-17:00.",
+     "lines": {
+      "handIn": "Mon to Fri, 07:30 to 16:00, by appointment. Sat 08:30 to 15:00, premium and added-value slots only",
+      "collect": "Mon to Fri, 13:00 to 16:00",
+      "phone": "+44 20 3892 1485 (Mon to Fri, 08:00 to 17:00)"
+     }
+    },
+    {
+     "city": "Edinburgh",
+     "address": "Argyle House, 3 Lady Lawson Street, Edinburgh EH3 9DR",
+     "hours": "Submission by appointment Mon-Fri 08:30-16:00. Collection Mon-Fri 08:30-13:30. Closed weekends.",
+     "appointmentOnly": true,
+     "phone": "+44 20 3892 1485, Mon-Fri 08:00-17:00.",
+     "lines": {
+      "handIn": "Mon to Fri, 08:30 to 16:00, by appointment",
+      "collect": "Mon to Fri, 08:30 to 13:30",
+      "extra": "Closed at weekends.",
+      "phone": "+44 20 3892 1485 (Mon to Fri, 08:00 to 17:00)"
+     }
+    }
+   ],
+   "earliest": "180 days before travel",
+   "latest": "Two weeks before you travel. Aim for 20 working days.",
+   "processingDays": {
+    "typical": 15,
+    "max": 45,
+    "unit": "calendar days",
+    "note": "2 to 15 working days once at the London consulate."
+   },
+   "feeEur": 90,
+   "feeNote": "€90",
+   "childFee": "€45",
+   "serviceFeeNote": "€40 for a short stay, at every centre.",
+   "nationalityNotes": [
+    "Gambia: decisions take 45 days, all papers are always needed, and no multiple-entry visas. Normal €90 fee.",
+    "Guinea: since 10 July 2026 decisions take 45 days, all papers are always needed, and no multiple-entry visas."
+   ],
+   "lastChecked": "2026-12-24",
+   "sources": [
+    "https://france-visas.gouv.fr/documents/d/france-visas/frais-de-visa-anglais",
+    "https://france-visas.gouv.fr/en/royaume-uni",
+    "https://france-visas.gouv.fr/en/web/france-visas/faq",
+    "https://home-affairs.ec.europa.eu/document/download/97f68496-caf8-47b0-8017-bdd4aad90303_en?filename=handbook-annex_25_EN+%281%29.pdf",
+    "https://uk.diplomatie.gouv.fr/en/applying-for-a-visa",
+    "https://visas-fr.tlscontact.com/en-us/country/gb/vac/gbLON2fr",
+    "https://www.mfa.gr/media/sites/2/2025/07/List_of_supporting_documents_UK_en.pdf"
+   ],
+   "verified": true,
+   "fees": {
+    "adult": "€90",
+    "child": "€45",
+    "centre": "€40"
+   }
+  }
+ ],
+ "countries": {
+  "IT": {
+   "country": "Italy",
+   "operator": "VFS Global",
+   "sourceVersion": "https://conslondra.esteri.it/en/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/tourism/ (no update date on page)",
+   "overrides": {
+    "application_form": "Signed printout of the Schengen form.",
+    "photo": "Passport-style, full front, white background, not older than 6 months.",
+    "passport": "Original plus one copy, valid 3 months beyond return, two blank pages.",
+    "uk_residence": "UK residence permit or eVisa with share code, original and copy, valid at least 1 month after you return.",
+    "funds": "Last 3 months of personal UK bank statements, one account showing salary, pension or Universal Credit. No daily amount is given.",
+    "travel": "Return tickets fully paid, bought from the airline, train or ferry company.",
+    "accommodation": "Hotel booking for the whole trip with every name on it, or an original invitation letter from a host in Italy.",
+    "insurance": "Medical, hospital and repatriation cover of at least €30,000, issued in the UK or a Schengen country.",
+    "occupation": "Employees: Employer letter not older than 1 month, plus recent payslips. Self-employed: Recent signed letter from an accountant, banker or solicitor. Students: Recent signed letter from a UK school, college or university. No job or sponsored: Dependent children give parents' last 3 months of bank statements; a sponsoring spouse gives their documents."
+   },
+   "extras": [
+    "Children under 18: Full birth certificate, written consent of both parents, copies of both parents' passports, school letter. Notarised consent if a parent is not there in person.",
+    "Translations: Foreign certificates must be translated into English or Italian and legalised.",
+    "Copies: Printed originals plus a photocopy where asked.",
+    "Cover letter: Yes.",
+    "Other things to know: Everyone, including babies, must attend in person.",
+    "Other things to know: The visa centre takes card (no American Express). Cash only in London."
+   ]
+  },
+  "CH": {
+   "country": "Switzerland",
+   "operator": "VFS Global",
+   "sourceVersion": "https://www.vfsglobal.com/one-pager/switzerland/uk/english/pdf/Toursim-Checklist-oct-2025.pdf (file name says Oct 2025; no date printed inside). Embassy copy: https://www.schweiz-vereinigteskoenigreich.eda.admin.ch/dam/en/eda-cms/xLDLSy1Kvg7o/uk-tourist-visa_EN.pdf",
+   "overrides": {
+    "application_form": "One form, fully completed and signed.",
+    "photo": "One passport-size photo, not more than 6 months old, plain light background.",
+    "passport": "Passport plus copy, issued within 10 years, valid more than 3 months beyond the visa, two blank pages.",
+    "uk_residence": "Residence permit valid more than 1 month after leaving Schengen, plus Home Office share code.",
+    "funds": "UK bank statements for at least the past 3 months, not more than 1 week old. No daily amount is given.",
+    "travel": "Confirmed reservation of return ticket to the UK, or onward travel.",
+    "accommodation": "Hotel booking with name and confirmation number.",
+    "insurance": "At least €30,000 for emergency medical and repatriation, UK or Schengen insurer.",
+    "occupation": "Employees: Employment letter not more than 1 week old. Self-employed: Letter from accountant, banker or solicitor, not more than 1 week old. Students: UK enrolment letter not more than 1 week old. No job or sponsored: Benefits or pension: official letter not more than 1 month old. Sponsored: sponsor's bank statements, employment letter, passport copy, proof of relationship."
+   },
+   "extras": [
+    "Children under 18: Form signed by both parents, birth certificate, school certificate, consent of both parents if travelling alone or with one parent.",
+    "Trip plan: If visiting several Schengen countries, show all transport and accommodation.",
+    "Translations: Into German, French, Italian or English.",
+    "Copies: Copy of the passport (with signature page) and of the UK permit.",
+    "Fingerprints: Fingerprints every 59 months, from age 12. Under-12s need not attend.",
+    "Other things to know: Visa fee by card only, no American Express."
+   ]
+  },
+  "LI": {
+   "country": "Liechtenstein",
+   "operator": "VFS Global",
+   "sourceVersion": "Use Switzerland's checklist (see the Switzerland rows).",
+   "overrides": {
+    "application_form": "One form, fully completed and signed.",
+    "photo": "One passport-size photo, not more than 6 months old, plain light background.",
+    "passport": "Passport plus copy, issued within 10 years, valid more than 3 months beyond the visa, two blank pages.",
+    "uk_residence": "Residence permit valid more than 1 month after leaving Schengen, plus Home Office share code.",
+    "funds": "UK bank statements for at least the past 3 months, not more than 1 week old. No daily amount is given.",
+    "travel": "Confirmed reservation of return ticket to the UK, or onward travel.",
+    "accommodation": "Hotel booking with name and confirmation number.",
+    "insurance": "At least €30,000 for emergency medical and repatriation, UK or Schengen insurer.",
+    "occupation": "Employees: Employment letter not more than 1 week old. Self-employed: Letter from accountant, banker or solicitor, not more than 1 week old. Students: UK enrolment letter not more than 1 week old. No job or sponsored: Benefits or pension: official letter not more than 1 month old. Sponsored: sponsor's bank statements, employment letter, passport copy, proof of relationship."
+   },
+   "extras": [
+    "Children under 18: Form signed by both parents, birth certificate, school certificate, consent of both parents if travelling alone or with one parent.",
+    "Trip plan: If visiting several Schengen countries, show all transport and accommodation.",
+    "Translations: Into German, French, Italian or English.",
+    "Copies: Copy of the passport (with signature page) and of the UK permit.",
+    "Fingerprints: Fingerprints every 59 months, from age 12. Under-12s need not attend.",
+    "Other things to know: Visa fee by card only, no American Express."
+   ]
+  },
+  "AT": {
+   "country": "Austria",
+   "operator": "VFS Global",
+   "sourceVersion": "https://www.vfsglobal.com/one-pager/austria/uk/english/index.html (Tourist section; no date on page)",
+   "overrides": {
+    "application_form": "Fill in online, print and sign. Handwritten forms are refused.",
+    "photo": "One recent colour photo, not older than 6 months, plain white or off-white background.",
+    "passport": "Signed, 2 blank pages, valid 90 days beyond return.",
+    "uk_residence": "UK residence permit valid at least 1 month beyond return.",
+    "funds": "Latest 3 months of UK current account statements. No amount per day given.",
+    "travel": "Confirmed return tickets in the applicant's name.",
+    "accommodation": "Confirmed booking with name and travel dates.",
+    "insurance": "At least €30,000, including getting you home, valid in all Schengen countries for the whole stay. From November to April it must cover winter sports.",
+    "occupation": "Employees: Employer letter less than 10 days old plus last 3 payslips. Self-employed: Signed letter less than 10 days old (accountant, solicitor, bank manager or tax office), or a Companies House certificate. Students: UK university, college or school letter less than 10 days old. No job or sponsored: On benefits: Jobcentre or Pension Service letter. Not on benefits: cover letter about your finances. Spouse sponsor: signed letter and documents."
+   },
+   "extras": [
+    "Children under 18: Full birth certificate, written consent of both parents, copies of both passports.",
+    "Old visas: Copies of Schengen visas from the last 3 years, if any.",
+    "Translations: Marriage certificate from outside the EU: translation by a UK certified translator if not in English.",
+    "Copies: Bring originals, hand in photocopies.",
+    "Fingerprints: Fingerprints from age 12.",
+    "Cover letter: Only in some cases: no job and no benefits, a husband or wife who pays, or a driver who is not you.",
+    "Other things to know: Apply in person by appointment, children too.",
+    "Other things to know: Pay by cash (not in Manchester or Edinburgh) or card."
+   ]
+  },
+  "MT": {
+   "country": "Malta",
+   "operator": "VFS Global",
+   "sourceVersion": "https://www.vfsglobal.com/one-pager/malta/uk/english/index.html (Tourist section; no date on page)",
+   "fundsPerDay": 48,
+   "fundsCurrency": "GBP",
+   "overrides": {
+    "application_form": "Original form, printed and signed.",
+    "photo": "One recent colour photo, not more than 6 months old, light background, glued to the form.",
+    "passport": "2 blank pages, valid 90 days beyond return.",
+    "uk_residence": "UK residence permit valid at least 1 month beyond return.",
+    "funds": "Latest 3 months of UK bank statements, with at least £48 per day of stay.",
+    "travel": "Fully paid flight tickets, with proof of payment. A reservation is not enough.",
+    "accommodation": "Confirmed reservation with name and dates.",
+    "insurance": "At least €30,000 medical and repatriation, valid in all Schengen.",
+    "occupation": "Employees: Signed employer letter less than 1 month old, or last 3 months of payslips. Self-employed: Signed letter less than 1 month old. Students: Signed letter less than 1 month old. No job or sponsored: On benefits or retired: Jobcentre or Pension Service letter. Married: spouse or registered partner may sponsor."
+   },
+   "extras": [
+    "Children under 18: Full birth certificate, written consent of both parents, copies of both passports.",
+    "Trip plan: If visiting several countries: proof of transport between them.",
+    "Old visas: Copies of Schengen visas from the last 3 years in an old passport.",
+    "Translations: Marriage certificate from outside the EU, not in English: UK certified translation.",
+    "Copies: Bring originals, hand in photocopies unless an original is asked for.",
+    "Fingerprints: Digital face photo and fingerprints are taken.",
+    "Cover letter: Only in some cases: someone else drives, a husband or wife pays, or the hotel is in another person's name.",
+    "Other things to know: Bring a card. In London bring cash too.",
+    "Other things to know: Apply in person by appointment."
+   ]
+  },
+  "SI": {
+   "country": "Slovenia",
+   "operator": "VFS Global",
+   "sourceVersion": "https://www.vfsglobal.com/one-pager/slovenia/uk/english/pdf/checklist-short-stay-2023.pdf (file name says 2023; no date printed)",
+   "overrides": {
+    "application_form": "Completed, dated and signed.",
+    "photo": "One recent passport-size photo.",
+    "passport": "Valid 3 months beyond the stay, issued in the last 10 years, 2 blank pages, plus copy of details page.",
+    "uk_residence": "UK residence permit valid at least 1 month after leaving Schengen; share code accepted.",
+    "funds": "UK bank statements for at least the last 3 months. No amount per day given.",
+    "travel": "Reserved ticket to Slovenia and return ticket to the UK, or proof of onward travel.",
+    "accommodation": "Proof of accommodation.",
+    "insurance": "At least €30,000.",
+    "occupation": "Employees: Recent signed employer letter plus 3 months of payslips. Self-employed: Recent signed letter from accountant, banker or solicitor, plus self-assessment form. Students: Recent signed letter from a UK school, college or university. No job or sponsored: Spouse sponsor: marriage certificate, their bank statements, statement of support. Parent sponsor: proof of relationship, bank statements, statement."
+   },
+   "extras": [
+    "Children under 18: Birth certificate, both parents' passports, notarised consent if travelling alone or with one parent, school certificate.",
+    "Trip plan: Full itinerary if visiting several Schengen countries.",
+    "Old visas: Copies of old passports' details page and Schengen visas with stamps.",
+    "Translations: Documents must be in English or Slovenian.",
+    "Copies: Bring originals, hand in photocopies.",
+    "Fingerprints: Fingerprints are taken, unless you are under 12 or gave them in the last 59 months.",
+    "Other things to know: Pay by cash (not in Manchester or Edinburgh) or card.",
+    "Other things to know: Apply in person by appointment."
+   ]
+  },
+  "SE": {
+   "country": "Sweden",
+   "operator": "VFS Global",
+   "sourceVersion": "https://www.vfsglobal.com/one-pager/sweden/uk/english/pdf/checklist.pdf (dated 10 January 2023)",
+   "fundsPerDay": 40,
+   "fundsCurrency": "GBP",
+   "overrides": {
+    "application_form": "Signed form in English (no. 119031) or Swedish (no. 118031). Fill in online on the VFS portal, then download, sign and upload the form.",
+    "photo": "One colour photo, under 6 months old. You only need it if you are under 12, or gave fingerprints in the last 59 months.",
+    "passport": "Signed, 2 blank pages, valid at least 90 days after return.",
+    "uk_residence": "UK permit valid at least 1 month after leaving Schengen.",
+    "funds": "Last 3 months of UK bank statements showing name, address and end balance. At least £40 per day of stay, on top of travel and hotel costs.",
+    "travel": "Reserved return ticket to the UK, with your name and dates.",
+    "accommodation": "Confirmed hotel booking for the full stay.",
+    "insurance": "At least €30,000, whole Schengen area and whole stay.",
+    "occupation": "Employees: Signed employer letter less than 1 month old, plus last 3 payslips. Self-employed: Letter from an accountant, banker or solicitor. Students: Letter from the UK school, college or university. No job or sponsored: A husband, wife or registered partner can sponsor."
+   },
+   "extras": [
+    "Children under 18: Signed and dated consent of both parents, plus full birth certificate.",
+    "Translations: A marriage certificate from outside the EU needs a certified translation if not in English or Swedish.",
+    "Copies: Copy of the passport data page and both sides of the residence permit.",
+    "Fingerprints: Given in person at VFS. If given for a Schengen visa in the last 59 months, the passport can be posted or dropped off.",
+    "Other things to know: Fees can be paid by cash (not in Edinburgh) or card."
+   ]
+  },
+  "DK": {
+   "country": "Denmark",
+   "operator": "VFS Global",
+   "sourceVersion": "https://um.dk/media/plpievny/tourism-uk-checklist-declaration-july-2026.pdf (July 2026)",
+   "fundsCurrency": "GBP",
+   "overrides": {
+    "application_form": "Apply online at ApplyVisa; print and sign its cover letter.",
+    "photo": "Photo no older than 6 months.",
+    "passport": "Issued within 10 years, 2 blank pages, signed, valid 3 months after the stay.",
+    "uk_residence": "UK residence must be valid 1 month after the trip (share code accepted).",
+    "funds": "Original UK bank statements, last 3 months. About £40-60 per day",
+    "travel": "Reserved return tickets, or enough money to buy them. The embassy says do not buy before the decision.",
+    "accommodation": "Proof of accommodation, or enough money for it.",
+    "insurance": "Travel and medical insurance for the travel dates and the whole Schengen area.",
+    "occupation": "Employees: Employer letter with salary and job, plus 3 months of payslips. Self-employed: Accountant letter with yearly salary drawn, plus self-assessment form. Students: Letter confirming enrolment. No job or sponsored: Sponsored by husband or wife: marriage certificate, sponsor letter and their bank statements."
+   },
+   "extras": [
+    "Children under 18: Birth certificate. If the child travels alone or with one parent: written consent of both parents, both parents' passports and a UK school letter.",
+    "Trip plan: Yes: day-by-day plan in Denmark.",
+    "Old visas: Previous passport if you have it, with all old Schengen visas and stamps.",
+    "Copies: Colour copy of the UK residence permit.",
+    "Fingerprints: Fingerprints and photo at VFS. Not needed again if given in the last 59 months.",
+    "Cover letter: The ApplyVisa cover letter, printed and signed. No personal cover letter is listed.",
+    "Other things to know: Sign the checklist declaration. The embassy may phone for an interview."
+   ]
+  },
+  "NO": {
+   "country": "Norway",
+   "operator": "VFS Global",
+   "sourceVersion": "https://www.vfsglobal.com/one-pager/norway/uk/english/pdf/uk-checklist-common-new-version-2.1.pdf (revised 12 May 2025)",
+   "fundsPerDay": 500,
+   "fundsCurrency": "NOK",
+   "overrides": {
+    "application_form": "Signed print-out of the form from the UDI online portal.",
+    "photo": "One photo, under 6 months old, not edited.",
+    "passport": "Issued in the last 10 years, valid at least 3 months after the trip.",
+    "uk_residence": "UK status valid at least 1 month after leaving Schengen, shown with a share code.",
+    "funds": "At least NOK 500 per day Last 3 months of UK bank statements",
+    "travel": "Reserved round-trip ticket to the UK, or proof of onward travel.",
+    "accommodation": "Confirmed hotel bookings for the full stay.",
+    "insurance": "At least €30,000, whole trip, whole Schengen area.",
+    "occupation": "Employees: Employer letter plus last 3 months of payslips. Self-employed: Letter from an accountant, banker or solicitor. Students: Letter from the UK school, college or university, plus 3 months of bank statements. No job or sponsored: If your spouse or parents support you, give their bank statements."
+   },
+   "extras": [
+    "Children under 18: Birth certificate. If the child travels alone or with one parent: consent, both parents' passports and a British school certificate.",
+    "Copies: Copies are accepted unless the checklist says otherwise.",
+    "Fingerprints: Photo and 10 fingerprints in person the first time. Earlier fingerprints can be reused if under 59 months old.",
+    "Other things to know: VFS advises applying at least 4 weeks before departure."
+   ]
+  },
+  "FI": {
+   "country": "Finland",
+   "operator": "VFS Global",
+   "sourceVersion": "Finland's own online checklist for the UK, tourism.",
+   "fundsPerDay": 50,
+   "fundsCurrency": "EUR",
+   "overrides": {
+    "application_form": "Schengen form, completed, dated and signed.",
+    "photo": "One colour photo under 6 months old, white or light background.",
+    "passport": "Valid at least 3 months after the trip, issued in the last 10 years, 2 blank pages.",
+    "uk_residence": "UK residence permit or share code, valid at least 1 month after you leave the Schengen area.",
+    "funds": "At least €50 per day UK bank statements for the last 3 months, showing the balance, and a credit card statement.",
+    "travel": "Reserved return ticket, or proof of onward travel.",
+    "accommodation": "Confirmed hotel booking for the full stay, or proof you have enough money for it.",
+    "insurance": "At least €30,000, whole Schengen area.",
+    "occupation": "Employees: Recent employer letter and payslips for the last 3 months. Self-employed: Recent letter from an accountant, banker or solicitor showing yearly pay, and a self-assessment form. Students: Recent signed letter from school, college or university with type of study, hours and attendance. No job or sponsored: If your spouse supports you: marriage certificate and the spouse's bank statement."
+   },
+   "extras": [
+    "Children under 18: Under 18 travelling alone or with one parent: birth certificate and both parents' written consent.",
+    "Trip plan: Only if visiting several countries: a travel schedule.",
+    "Translations: Into English, Finnish or Swedish.",
+    "Copies: Bring originals and hand in copies.",
+    "Other things to know: The embassy may ask for an interview."
+   ]
+  },
+  "IS": {
+   "country": "Iceland",
+   "operator": "VFS Global",
+   "sourceVersion": "https://www.vfsglobal.com/one-pager/iceland/uk/english/pdf/Checklist-LON-23-5-2025.pdf (May 2025)",
+   "fundsPerDay": 8000,
+   "fundsCurrency": "ISK",
+   "overrides": {
+    "application_form": "Schengen application form, signed. You also register online with Iceland and show the confirmation email.",
+    "photo": "One photo, under 6 months old, white background.",
+    "passport": "Valid at least 3 months after the trip, issued in the last 10 years, 2 blank pages.",
+    "uk_residence": "Share code. UK status valid at least 1 month after you leave the Schengen area.",
+    "funds": "UK bank statements for the last 3 months, every page stamped and signed by the bank. At least ISK 8,000 a day in a hotel, or ISK 4,000 if someone else pays.",
+    "travel": "Round-trip flight reservation with a valid booking code (PNR) and name.",
+    "accommodation": "Hotel booking or holiday home rental.",
+    "insurance": "At least €30,000, valid in all Schengen countries.",
+    "occupation": "Employees: Employer letter and last 3 months of payslips. Self-employed: Letter from an accountant, banker or solicitor. Students: Letter from the UK school, college or university. No job or sponsored: Unemployed: proof of a sponsor or of enough money."
+   },
+   "extras": [
+    "Children under 18: Birth certificate. If the child travels alone or with one parent: both parents' passports, consent and a British school certificate.",
+    "Trip plan: Only if visiting more than one Schengen country: proof of travel between them.",
+    "Old visas: Hand in expired passports that hold visa stickers.",
+    "Other things to know: Getting a VFS appointment can take several days."
+   ]
+  },
+  "EE": {
+   "country": "Estonia",
+   "operator": "VFS Global",
+   "sourceVersion": "https://www.vfsglobal.com/one-pager/estonia/uk/english/pdf/EST_Tourism.pdf (no date on it)",
+   "fundsPerDay": 70,
+   "fundsCurrency": "EUR",
+   "overrides": {
+    "application_form": "Fill in online, print, date and sign.",
+    "photo": "One colour photo under 6 months old, plain light background.",
+    "passport": "Valid at least 3 months after the trip, issued within 10 years, 2 blank pages.",
+    "uk_residence": "UK status valid at least 1 month after leaving Schengen.",
+    "funds": "UK bank statements for the last 3 months. You should be able to show €70 per person per day.",
+    "travel": "Confirmed return ticket to the UK, or proof of onward travel. Ask first if a reservation is enough.",
+    "accommodation": "Proof of accommodation, or of enough money for it. Bookings must show all guests' names.",
+    "insurance": "At least €30,000, whole Schengen area.",
+    "occupation": "Employees: Signed employer letter with pay and job, and payslips for the last 3 months. Self-employed: Letter from an accountant, banker or solicitor. Students: Letter from the UK school, college or university. No job or sponsored: If a spouse or parent supports you: proof of relationship, their bank statements and a support statement."
+   },
+   "extras": [
+    "Children under 18: Under 18: birth certificate. If alone or with one parent: written consent, both parents' passports and a UK school certificate.",
+    "Translations: Foreign documents must be translated into Estonian or English.",
+    "Copies: Bring originals, hand in photocopies only.",
+    "Fingerprints: Taken when you apply. Not taken again if given less than 59 months ago.",
+    "Other things to know: Documents must not be older than 1 month."
+   ]
+  },
+  "PL": {
+   "country": "Poland",
+   "operator": "Embassy",
+   "sourceVersion": "On the embassy's visa page. No date on it.",
+   "overrides": {
+    "application_form": "Fill in online in e-Konsulat, print and sign",
+    "photo": "One colour photo, 3.5 x 4.5 cm, no more than 6 months old",
+    "passport": "Valid at least 3 months after return, issued in the last 10 years, 2 blank visa pages",
+    "uk_residence": "UK residence permit valid at least 1 month after the visa expires",
+    "funds": "Printed bank statements for the last 3 months, or credit card statements. No daily amount is given.",
+    "travel": "Printed return ticket reservation to the UK, or proof of onward travel.",
+    "accommodation": "Printed confirmed hotel bookings, or a letter from your host",
+    "insurance": "At least €30,000 cover, valid in the whole Schengen area for the whole stay, with your name on it",
+    "occupation": "Employees: Printed employer letter, latest payslip, or tax return. Self-employed: Tax return. Students: Printed letter from the university proving student status. No job or sponsored: Sponsored by husband/wife: marriage certificate, their bank statement and a support declaration. Sponsored by parents: birth certificate, their bank statement and a support declaration."
+   },
+   "extras": [
+    "Children under 18: Original birth certificate, passports of both parents/guardians, and form signed by parents/guardian",
+    "Trip plan: For tourism: all tour details",
+    "Copies: Everything must be on paper; phone or digital versions are refused",
+    "Fingerprints: Photo and fingerprints. Children under 12 do not give fingerprints.",
+    "Other things to know: Apply in person. Do not reuse papers from an earlier application. Asking for a refusal to be looked at again costs £79."
+   ]
+  },
+  "CZ": {
+   "country": "Czech Republic",
+   "operator": "VFS Global",
+   "sourceVersion": "Checklist is the Tourist section of https://www.vfsglobal.com/one-pager/czechrepublic/uk/ (no date shown; its form file is named Apr 2026). The embassy also uses the EU list for the UK: https://mzv.gov.cz/file/6185933/Harmonized_list___UK.pdf",
+   "fundsPerDay": 54,
+   "fundsCurrency": "GBP",
+   "overrides": {
+    "application_form": "Fill in, print and sign the Schengen visa form",
+    "photo": "One recent colour photo, no more than 6 months old",
+    "passport": "Signed, 2 blank pages, valid 90 days after return, issued in the last 10 years",
+    "uk_residence": "UK residence permit valid at least 1 month after return. A UK visitor visa is not accepted. A share code is accepted as digital proof.",
+    "funds": "Last 3 months of UK current account statements, with at least £54 per day of stay",
+    "travel": "Confirmed return tickets with your name and dates.",
+    "accommodation": "Confirmed booking (hotel, hostel, camping) with your name on it",
+    "insurance": "At least €30,000 for medical emergency and repatriation",
+    "occupation": "Employees: Original, recent, signed employer letter on headed paper, plus last 3 months' payslips Self-employed: Original signed letter on headed paper, plus last tax return or HMRC letter Students: Original, recent, signed letter from the UK school, college or university No job or sponsored: On benefits or pension: letter from Jobcentre or Pension Service. No benefits: cover letter explaining your money. Sponsored by husband, wife or registered partner: marriage certificate, their passport and their signed letter."
+   },
+   "extras": [
+    "Children under 18: Birth certificate, copies of parents' passports, and signed, dated consent from both parents",
+    "Trip plan: A full travel plan only if you visit more than one Schengen country",
+    "Old visas: Copies of Schengen visas from the last 3 years, if you have any",
+    "Translations: Birth or marriage certificates not in English or Czech need a certified UK translation",
+    "Copies: Bring originals; hand in photocopies",
+    "Cover letter: Only asked for if you have no job and no benefits",
+    "Other things to know: The embassy can ask for more than the list"
+   ]
+  },
+  "SK": {
+   "country": "Slovakia",
+   "operator": "VFS Global",
+   "sourceVersion": "Visa centre tourist checklist, February 2026.",
+   "fundsPerDay": 56,
+   "fundsCurrency": "EUR",
+   "overrides": {
+    "application_form": "Fill in online at https://ezov.mzv.sk/ , print and sign",
+    "photo": "One passport-size photo, 3.5 x 4.5 cm, light background, under 3 months old.",
+    "passport": "Issued in the last 10 years, 2 blank pages, valid 3 months after the visa ends",
+    "uk_residence": "eVisa proof of status, valid at least 3 months after you leave the Schengen area. A share code alone is not enough.",
+    "funds": "UK bank statements for the last 3 months, not older than 1 month. €56 per person per day.",
+    "travel": "Return ticket fully paid.",
+    "accommodation": "Fully paid booking for the whole stay, confirmed by the Slovak hotel, with all guests' names.",
+    "insurance": "At least €30,000, whole stay, whole Schengen area, in your passport name.",
+    "occupation": "Employees: Original employer letter under 30 days old, and payslips for the last 3 months. Self-employed: Company certificate, 3 months of business bank statements, latest tax return, and an accountant's letter under 30 days old. Sole traders: HMRC letter with your tax number and latest tax return. Students: Original school letter under 30 days old, signed by the head of department. No job or sponsored: Sponsored: sponsor letter, with an invitation checked by the Slovak foreign police and proof of the sponsor's money. Nothing for unemployed people."
+   },
+   "extras": [
+    "Children under 18: Form and consent letter signed by both parents, both parents' passports, original birth certificate (legalised if from outside the EU), and a parent's bank statement.",
+    "Old visas: Copies of Schengen visas from the last 3 years.",
+    "Copies: Bring originals and photocopies",
+    "Fingerprints: Fingerprints taken when you apply. Under 12s do not give them.",
+    "Cover letter: Recommended, not required.",
+    "Other things to know: Slovakia must be your main destination"
+   ]
+  },
+  "HU": {
+   "country": "Hungary",
+   "operator": "VFS Global",
+   "sourceVersion": "https://www.vfsglobal.com/one-pager/hungary/uk/english/pdf/Tourism-New.pdf (no date on it)",
+   "overrides": {
+    "application_form": "Fill in English and sign",
+    "photo": "Two recent passport photos, 35 x 45 mm.",
+    "passport": "Signed, 2 blank pages, issued in the last 10 years, valid 90 days after the trip, plus a photocopy.",
+    "uk_residence": "UK residence permit valid at least 1 month after you leave the Schengen area, or a share code.",
+    "funds": "UK bank statements for at least 3 months, latest balance within 30 days of the appointment. No daily amount shown.",
+    "travel": "Reserved return ticket to the UK, or proof of onward travel.",
+    "accommodation": "Confirmed hotel booking for the whole stay",
+    "insurance": "At least €30,000, for the whole Schengen stay",
+    "occupation": "Employees: Signed employer letter from the last 30 days, plus last 3 months' payslips Self-employed: Signed letter from an accountant, banker or solicitor under 30 days old, and a self-assessment form. Students: Signed letter from the UK school, college or university No job or sponsored: On benefits or pension: official proof. Supported by husband/wife: marriage certificate and support statement. Supported by parent: proof of relationship."
+   },
+   "extras": [
+    "Children under 18: Birth certificate. If the child travels alone or with one parent: both parents' passports, consent and a British school certificate.",
+    "Old visas: Copies of Schengen visas from the last 3 years",
+    "Copies: Bring originals; hand in photocopies unless an original is asked for",
+    "Fingerprints: Fingerprints and a digital photo are taken",
+    "Cover letter: Only if you go by car and the driver is not you",
+    "Other things to know: Papers must be no older than 1 month. By car: licence, car papers, car insurance and return ferry tickets. Card payment (no Amex); cash in London only."
+   ]
+  },
+  "HR": {
+   "country": "Croatia",
+   "operator": "VFS Global",
+   "sourceVersion": "Visa centre tourist page. No date on it.",
+   "fundsPerDay": 70,
+   "fundsCurrency": "EUR",
+   "overrides": {
+    "application_form": "Fill in online at https://crovisa.mvep.hr , print and sign",
+    "photo": "One recent colour photo, no more than 6 months old, white or off-white background, ICAO standard",
+    "passport": "Issued in the last 10 years, 2 blank pages, valid 3 months after you leave",
+    "uk_residence": "UK residence permit valid at least 1 month after return",
+    "funds": "Bank statements for the last 3 months. €70 per day, or €30 per day with a paid package.",
+    "travel": "Return ticket, or a reservation of one",
+    "accommodation": "Booking of hotel or other place, or a tourist voucher, in your name",
+    "insurance": "At least €30,000, whole Schengen area, whole stay",
+    "occupation": "Employees: Letter of employment Students: Student letter or certificate of school attendance"
+   },
+   "extras": [
+    "Children under 18: Legal guardian applies for the child. Birth certificate needed. Notarised consent is suggested.",
+    "Trip plan: Day-by-day plan with accommodation for the whole stay",
+    "Old visas: Copy all old visas, valid and expired, and used passport pages",
+    "Translations: You may be asked for certified translations",
+    "Copies: Give copies of every paper you hand in",
+    "Fingerprints: Fingerprints taken when you apply. Some people do not have to give them.",
+    "Other things to know: Bring both a card and cash. The visa fee is paid by card. The visa centre fee may be cash only, in pounds."
+   ]
+  },
+  "RO": {
+   "country": "Romania",
+   "operator": "Consulate",
+   "sourceVersion": "EU harmonised list for the UK, adopted 6 September 2021, published on the Romanian eViza site.",
+   "overrides": {
+    "application_form": "Fill in online on eViza, upload documents, wait for the file to be marked valid, then sign it at the appointment.",
+    "photo": "One colour photo, 35 x 45 mm, under 6 months old, face 70-80% of the picture.",
+    "passport": "Valid 3 months after you leave, issued in the last 10 years, 2 blank pages.",
+    "uk_residence": "UK residence permit valid at least 1 month after you leave the Schengen area.",
+    "funds": "UK bank statements for at least the last 3 months, showing the balance. No amount per day is given.",
+    "travel": "A reserved return ticket to the UK (a reservation is accepted).",
+    "accommodation": "Confirmed hotel booking for the full stay, or proof of enough money to pay for it; or a tour booking confirmation.",
+    "insurance": "Travel medical insurance of at least €30,000 for the whole stay.",
+    "occupation": "Employees: Recent signed employer letter plus payslips for the last 3 months. Self-employed: Recent letter from an accountant, banker or solicitor, plus self-assessment form. Students: Recent signed letter from the UK school, college or university."
+   },
+   "extras": [
+    "Children under 18: Birth certificate. If the child travels alone or with one parent: consent, both parents' passports and a British school certificate.",
+    "Copies: Bring supporting documents in original and copy.",
+    "Fingerprints: Fingerprints in person if never given or given more than 59 months ago.",
+    "Other things to know: Pay the visa fee at the appointment."
+   ]
+  },
+  "BG": {
+   "country": "Bulgaria",
+   "operator": "VFS Global",
+   "sourceVersion": "Consulate tourist list: https://www.bgconsullondon.co.uk/tourist-visa-bulgaria ; VFS list: https://www.vfsglobal.com/one-pager/bulgaria/uk/english/ . No dates shown.",
+   "fundsPerDay": 50,
+   "fundsCurrency": "EUR",
+   "fundsMinimum": 500,
+   "overrides": {
+    "application_form": "Filled in, in English, signed in two places.",
+    "photo": "One recent colour photo, under 6 months old, plain light background.",
+    "passport": "Valid 3 months after you leave, 2 blank pages, issued in the last 10 years.",
+    "uk_residence": "UK residence permit valid at least 1 month after return. UK visitor visa not accepted.",
+    "funds": "Bank statements for 3 months. €50 a day, and at least €500.",
+    "travel": "Confirmed, paid tickets in and out.",
+    "accommodation": "Hotel booking fully paid, in your name.",
+    "insurance": "At least €30,000, valid in all Schengen states.",
+    "occupation": "Employees: Recent signed employer letter plus 3 months of payslips. Self-employed: Recent letter from an accountant, banker or solicitor, and tax papers (self-assessment form or a tax office letter). Students: Recent original signed letter from the UK school, college or university. No job or sponsored: Letter confirming unemployment or pension. If your spouse pays: signed letter of support from the spouse."
+   },
+   "extras": [
+    "Children under 18: Consent signed by both parents, birth certificate (original, copy, certified translation) and both parents' passports.",
+    "Old visas: Copies of earlier visas (Bulgarian, Schengen, UK, US).",
+    "Translations: Certified translation of the child's birth certificate. No other rule given.",
+    "Copies: Copies of passport data pages and earlier visas. Bring originals, hand in copies.",
+    "Fingerprints: Fingerprints are taken when you apply; some people are exempt.",
+    "Cover letter: Only a driver's letter, if someone else drives.",
+    "Other things to know: Everyone, including children under 12, must apply in person by appointment. Documents under 1 month old."
+   ]
+  },
+  "LT": {
+   "country": "Lithuania",
+   "operator": "VFS Global",
+   "sourceVersion": "https://uk.mfa.lt/en/coming-to-lithuania/visas/documents-to-be-submitted/152 and https://uk.mfa.lt/en/visas/documents-to-be-submitted/other-applicants/155 , both updated 27 May 2026.",
+   "fundsPerDay": 40,
+   "fundsCurrency": "EUR",
+   "overrides": {
+    "application_form": "Fill in online at migracija.lt, print and sign.",
+    "photo": "One colour photo, light background, 35 x 45 mm, under 1 month old.",
+    "passport": "Valid 3 months after you leave, 2 blank pages, issued in the last 10 years.",
+    "uk_residence": "UK residence permit and copy, valid 3 months after return, or a share code printout.",
+    "funds": "Last 3 months of UK current account statements; at least €40 (about £34) per day. Cash not accepted.",
+    "travel": "Confirmed and fully paid return ticket.",
+    "accommodation": "Confirmed hotel booking in your name for the full stay.",
+    "insurance": "At least €30,000, valid in all Schengen states.",
+    "occupation": "Employees: Original signed employer letter, under 1 month old, plus 3 months of payslips. Work contracts not accepted. Self-employed: Letter from an accountant, banker or solicitor, plus a tax authority letter. Students: Original signed letter from the UK school, college or university, under 1 month old, with study type, hours and attendance. No job or sponsored: Benefit letter. If your spouse pays: marriage certificate and spouse's bank statements."
+   },
+   "extras": [
+    "Children under 18: Both parents sign the form; original birth certificate and parents' passports.",
+    "Trip plan: No separate plan. Your papers must cover the whole trip.",
+    "Translations: Child custody papers need a certified translation. No other rule for tourists.",
+    "Copies: Bank statements: original and copy. Web printouts must show the web address.",
+    "Other things to know: Travelling by car: paid ferry tickets showing all ports."
+   ]
+  },
+  "LV": {
+   "country": "Latvia",
+   "operator": "VFS Global",
+   "sourceVersion": "https://www.vfsglobal.com/one-pager/latvia/uk/english/ (tourist section). No date shown.",
+   "fundsPerDay": 14,
+   "fundsCurrency": "EUR",
+   "overrides": {
+    "application_form": "Online form, printed and signed. The application number starts with E203.",
+    "photo": "One recent colour photo, under 6 months old, light background.",
+    "passport": "Signed, 2 blank pages, valid 90 days after return, issued in the last 10 years.",
+    "uk_residence": "UK residence permit valid at least 1 month after return. UK visitor visa not accepted.",
+    "funds": "UK bank statements for the last 3 months. At least €14 a day for stays up to 30 days.",
+    "travel": "Confirmed return tickets with name and dates; if an agency paid, also a receipt or invoice.",
+    "accommodation": "Confirmed hotel, hostel or camping booking with name, dates and address.",
+    "insurance": "At least €30,000 for medical emergency and return home, for the whole stay.",
+    "occupation": "Employees: Original signed employer letter, under 1 month old, plus last 3 months of payslips. Self-employed: Original letter under 1 month old from an accountant, solicitor, bank manager or Companies House. Students: Original signed school or university letter, under 1 month old. No job or sponsored: On benefits: Jobcentre or Pension Service letter. Not on benefits: cover letter explaining your money. A spouse can sponsor."
+   },
+   "extras": [
+    "Children under 18: Full birth certificate, signed consent of both parents, and both parents' original passports (or a notarised copy).",
+    "Trip plan: No separate plan in the tourist list; travel and hotel papers must cover the whole trip.",
+    "Old visas: Copies of Schengen visas from the last 3 years.",
+    "Translations: Marriage certificate from outside the EU not in English, Latvian or Russian: certified translation made in the UK. No other rule given.",
+    "Copies: Bring originals; hand in photocopies.",
+    "Fingerprints: Fingerprints from age 12.",
+    "Cover letter: Only in some cases: no job and no benefits, a husband or wife who pays, or a driver who is not you.",
+    "Other things to know: Apply in person by appointment. Some people are called to a video interview in London, Manchester or Edinburgh (£35). No cash in Manchester or Edinburgh."
+   ]
+  },
+  "LU": {
+   "country": "Luxembourg",
+   "operator": "Embassy",
+   "sourceVersion": "Luxembourg has no list of its own for the UK. This is the general EU list for people applying in the UK.",
+   "overrides": {
+    "application_form": "Schengen application form, from the embassy website.",
+    "photo": "2 recent identical photos.",
+    "passport": "Valid 3 months after the visa ends.",
+    "uk_residence": "UK residence permit valid at least 1 month after you leave the Schengen area.",
+    "funds": "UK bank statements for at least the last 3 months. No daily amount is given.",
+    "travel": "A reserved return ticket to the UK.",
+    "accommodation": "Hotel booking for the full stay, or proof of enough money to pay for it.",
+    "insurance": "Health insurance for the whole trip.",
+    "occupation": "Employees: Recent signed employer letter plus payslips for the last 3 months. Self-employed: Recent letter from an accountant, banker or solicitor, plus self-assessment form. Students: Recent signed letter from the UK school, college or university. No job or sponsored: A Luxembourg resident can sign a legalised support statement."
+   },
+   "extras": [
+    "Children under 18: Birth certificate. If alone or with one parent: parents' consent, both parents' passports and a UK school certificate.",
+    "Translations: Papers not in English, French or German need a sworn translation.",
+    "Fingerprints: Fingerprints and photo; first-time applicants must come in person.",
+    "Other things to know: No walk-ins."
+   ]
+  },
+  "PT": {
+   "country": "Portugal",
+   "operator": "VFS Global",
+   "sourceVersion": "Visa centre general checklist, October 2026.",
+   "fundsPerDay": 40,
+   "fundsCurrency": "EUR",
+   "overrides": {
+    "application_form": "Fill in and sign the Schengen form. For a child, the parents or legal guardian sign.",
+    "photo": "One recent passport-size photo, full face, light background.",
+    "passport": "Valid 3 months after you leave, 2 blank pages, issued in the last 10 years. Original and copy.",
+    "uk_residence": "UK permit, card or share code, valid at least 1 month after you return. Original and copy.",
+    "funds": "Bank statements for the last 3 months, balance under 1 month old. €75 for each entry plus €40 a day.",
+    "travel": "Return ticket reservation with invoices, showing your name and dates.",
+    "accommodation": "Proof for the whole stay (hotel, hostel, camping, etc.), or a Term of Responsibility from a host.",
+    "insurance": "At least €30,000, including medical emergency and repatriation.",
+    "occupation": "Employees: Signed employer letter under 3 months old, and payslips for the last 3 months. Self-employed: Letter from an accountant or solicitor under 3 months old, and your latest tax return. Students: Signed enrolment letter under 3 months old. No job or sponsored: No job and no benefits: cover letter about your money, plus proof of funds or a sponsor. Sponsor: a signed Term of Responsibility."
+   },
+   "extras": [
+    "Children under 18: Full birth certificate, signed consent of the parents, and both parents' passports.",
+    "Trip plan: No separate plan. Mention your route in the cover letter if you have one.",
+    "Old visas: Photocopy of earlier Schengen visas, if any.",
+    "Translations: If not in English or Portuguese, a certified translator in the UK must translate it.",
+    "Copies: Bring originals to show, and hand in photocopies.",
+    "Fingerprints: 10 fingerprints the first time. Reused for 59 months. Under 12s do not give them.",
+    "Cover letter: Yes. A personal statement giving the reason for the trip.",
+    "Other things to know: Portugal can ask for more papers or an interview. Cash is taken only in London."
+   ]
+  },
+  "NL": {
+   "country": "Netherlands",
+   "operator": "VFS Global",
+   "sourceVersion": "Dutch government tourist checklist for the UK, last changed 4 November 2025.",
+   "fundsPerDay": 55,
+   "fundsCurrency": "EUR",
+   "overrides": {
+    "application_form": "Complete the form online, then print and sign it. It must carry the unique code.",
+    "photo": "Colour, 3.5 x 4.5 cm, white or light background. Not needed if the visa centre takes a digital photo.",
+    "passport": "Signed, valid 3 months after you leave, 2 blank pages, not more than 10 years old.",
+    "uk_residence": "UK permit, or printed eVisa with share code, valid at least 1 month after you leave the Schengen area. Original and colour copy.",
+    "funds": "Bank statements for the last 3 months. €55 per person per day is the border amount.",
+    "travel": "A reserved return ticket to the UK, or proof of onward travel. The PDF says 'reserved'. Neither text says it must be paid.",
+    "accommodation": "Hotel reservation for the whole trip, or tour confirmation.",
+    "insurance": "At least €30,000 in medical costs, including repatriation.",
+    "occupation": "Employees: Signed employer letter with job, pay and UK company number, and payslips for the last 3 months. Self-employed: Recent signed letter from an accountant, banker or solicitor, and a self-assessment form. Students: Recent signed letter from the UK school, college or university with type of study, weekly hours and attendance. No job or sponsored: Marriage certificate, spouse's UK bank statements for 3 months, and a signed support statement."
+   },
+   "extras": [
+    "Children under 18: Birth certificate. If a parent is not travelling: consent form, both parents' passports and a UK school certificate.",
+    "Trip plan: Show your travel plans with the travel reservation. No separate itinerary form is named.",
+    "Translations: Official documents from abroad must be legalised and translated into Dutch, English, French or German.",
+    "Copies: All copies must be in colour.",
+    "Fingerprints: Taken at the appointment. Not needed if you applied in person in the past 59 months.",
+    "Other things to know: Most people, including babies and children, must go in person."
+   ]
+  },
+  "GR": {
+   "country": "Greece",
+   "operator": "GVCW",
+   "sourceVersion": "GVCW tourism checklist. File name says 11 March 2026; printed version is still 2.0, 25/06/2022.",
+   "overrides": {
+    "application_form": "Completed and signed by the applicant; details exactly as in the passport.",
+    "photo": "Bring 2 photos, 3.5 x 4 cm, under 6 months old.",
+    "passport": "Signed, valid 3 months after you leave, two blank pages next to each other, issued in the last 10 years.",
+    "uk_residence": "eVisa copy and share code, valid at least 30 days after leaving Schengen. A UK visitor visa is not accepted.",
+    "funds": "Personal current account, last 3 months (90 days), closing balance under 30 days old, £40 per day of stay.",
+    "travel": "Fully paid return tickets. The embassy's EU list says reserved, but the visa centre wants paid.",
+    "accommodation": "Confirmed booking with name, dates, address and contact details; separate proof for each Schengen country visited.",
+    "insurance": "€30,000 minimum, full name shown, all Schengen states, whole stay; repatriation, medical, hospital and death.",
+    "occupation": "Employees: Employer letter under 90 days old with HR stamp and signature, plus 3 months of payslips. Self-employed: Last tax return, or a self-employment letter under 90 days old. Students: Letter from school, college or university, under 30 days old, addressed to the Mission. No job or sponsored: Unemployed or retired: letter under 30 days old from Job Centre or pension service. Sponsors: immediate family only."
+   },
+   "extras": [
+    "Children under 18: Form signed by both parents, full birth certificate, passports of parents, consent certified by the Greek Embassy under 30 days old.",
+    "Trip plan: Full itinerary for the entire stay, with destinations and dates.",
+    "Old visas: Copies of Schengen visas from the last 3 years, with stamps.",
+    "Translations: Documents not in English or Greek need a certified translator in the UK.",
+    "Copies: Bring originals plus one photocopy of each.",
+    "Fingerprints: Ten fingerprints and a photo, in person. Under 12s exempt. Can be reused within 59 months.",
+    "Cover letter: No general cover letter. A signed joint-travel letter is needed if the hotel booking is in another person's name.",
+    "Other things to know: By car: licence copy, registration, insurance and paid ferry or Eurotunnel tickets showing the car registration."
+   ]
+  },
+  "ES": {
+   "country": "Spain",
+   "operator": "BLS International",
+   "sourceVersion": "London: BLS tourism checklist, no date.",
+   "fundsPerDay": 107,
+   "fundsCurrency": "GBP",
+   "fundsMinimum": 960,
+   "overrides": {
+    "application_form": "Official form, all sections completed and signed.",
+    "photo": "One recent colour passport photo, white or light background. For London it must be under 1 month old.",
+    "passport": "Valid 3 months after leaving, 2 blank pages, issued in last 10 years; original plus one copy of the photo page.",
+    "uk_residence": "Printed proof of immigration status plus share code. Edinburgh: C-visit visa holders cannot apply.",
+    "funds": "Bank statements for the last 3 months, or a notarised sponsor letter. £107 a day, at least £960 per person.",
+    "travel": "Return ticket booking (flight, train, bus or cruise).",
+    "accommodation": "Hotel booking, property lease, police invitation letter (carta de invitación) or private invitation signed at the consulate.",
+    "insurance": "€30,000 minimum, Schengen area, repatriation, whole stay.",
+    "occupation": "Employees: Letter from your employer, dated and signed. Edinburgh also wants job, salary and start date. Self-employed: Trade licence, proof of tax paid last year and accountant or solicitor letter (Edinburgh). Students: Signed letter from school or university. No job or sponsored: Notarised sponsorship letter can replace bank statements."
+   },
+   "extras": [
+    "Children under 18: Birth or adoption certificate, copies of parents passports and visas; notarised authorisation if a parent is not travelling. Children must attend in person.",
+    "Old visas: Copies of previous Schengen visas.",
+    "Translations: Papers from outside the UK and EU must be legalised, and translated into Spanish if not in English or Spanish.",
+    "Copies: One photocopy of the passport photo page, UK status and old Schengen visas.",
+    "Fingerprints: Fingerprints and photo. Under 12s, and people fingerprinted in the last 59 months, are exempt from fingerprints.",
+    "Other things to know: The London consulate moves into bigger premises from 12 January 2027."
+   ]
+  },
+  "BE": {
+   "country": "Belgium",
+   "operator": "TLScontact",
+   "sourceVersion": "TLScontact UK \"Tourism\" list, no date. An older-looking version is still online at https://static.tlscontact.com/media/gb/tlscontact_documents_list_gb2be_en_tourism_cultural.pdf",
+   "overrides": {
+    "application_form": "VisaOnWeb form with barcode, completed and signed.",
+    "photo": "Two colour photos, 3.5 x 4.5 cm, plain white background, under 3 months old.",
+    "passport": "Issued under 10 years ago, valid more than 3 months after the visa ends, two facing blank pages.",
+    "uk_residence": "Original and copy; valid 1 month after leaving Schengen (tourism list).",
+    "funds": "UK bank statements for at least the last 3 months showing the balance. No daily amount on the list.",
+    "travel": "RESERVED return ticket to the UK, or proof of onward travel.",
+    "accommodation": "Confirmed hotel booking for the full stay.",
+    "insurance": "€30,000 minimum; repatriation, emergency care and death; EHIC not accepted.",
+    "occupation": "Employees: Signed employer letter plus 3 months of payslips. Self-employed: Letter from accountant, banker or solicitor plus self-assessment form. Students: Signed letter from UK school, college or university. No job or sponsored: Support from spouse or parent: proof of relationship, their statements and a signed statement of support."
+   },
+   "extras": [
+    "Children under 18: Birth certificate, both parents passports, parental consent.",
+    "Trip plan: Documents about the itinerary or travel programme (other tourism list).",
+    "Translations: English, French, Dutch or German.",
+    "Copies: Copy of passport photo page; original and copy of UK permit.",
+    "Fingerprints: Taken at the TLScontact centre on the day.",
+    "Other things to know: Evidence of ties to home country is asked for (family, job, property)."
+   ]
+  },
+  "DE": {
+   "country": "Germany",
+   "operator": "TLScontact",
+   "sourceVersion": "TLScontact \"Short-stay tourist visa (less than 90 days) list of documents\". No date.",
+   "fundsPerDay": 40,
+   "fundsCurrency": "GBP",
+   "overrides": {
+    "application_form": "VIDEX online form, printed, signed in black ink in three places.",
+    "photo": "35 x 45 mm, under 3 months old, white or off-white background.",
+    "passport": "Issued in the last 10 years, valid 3 months after the trip.",
+    "uk_residence": "UK residence permit valid 1 month after the trip. Embassy also accepts share code / UKVI account.",
+    "funds": "UK bank statements for 3 months; balance at least £40 per day.",
+    "travel": "Reserved return ticket (flight, ferry or train), confirmed with your name and dates. A fully refundable ticket may be the safer choice, because a visa is never guaranteed.",
+    "accommodation": "Confirmed accommodation with name, dates and address for the full stay.",
+    "insurance": "€30,000 minimum, all Schengen states.",
+    "occupation": "Employees: Employment letter. Self-employed: Accountant, banker or solicitor letter with income, plus self-assessment form. Students: Letter from school, college or university. No job or sponsored: Universal Credit, pension or benefits letter. Sponsor: spouse, parent or adult child."
+   },
+   "extras": [
+    "Children under 18: One form per child, signed by both parents; birth certificate and parents passports.",
+    "Translations: Needed into German or English if not in German, English, Spanish or French.",
+    "Copies: Originals together with photocopies.",
+    "Fingerprints: In person from age 12.",
+    "Other things to know: All documents must be under 1 month old."
+   ]
+  },
+  "FR": {
+   "country": "France",
+   "operator": "TLScontact",
+   "sourceVersion": "France makes a personal list for each person on its website. This is the general EU list for people applying in the UK.",
+   "fundsPerDay": 65,
+   "fundsCurrency": "EUR",
+   "overrides": {
+    "photo": "Passport photo, 35 to 40 mm wide.",
+    "uk_residence": "UK residence permit valid at least 1 month after leaving Schengen.",
+    "funds": "€65 a day with a hotel booking, €32.50 with an official host paper, €120 with no hotel booking. UK bank statements for at least the last 3 months showing the balance.",
+    "travel": "Return ticket reservation to the UK, or proof of onward travel.",
+    "accommodation": "Tourists: confirmed hotel booking for the full stay, or a tour booking.",
+    "insurance": "€30,000 minimum.",
+    "occupation": "Employees: Signed employer letter (position, salary, UK registration number) plus 3 months of payslips. Self-employed: Letter from accountant, banker or solicitor plus a self-assessment form. Students: Signed letter from UK school, college or university: studies, weekly hours, attendance. No job or sponsored: Support from spouse or parent: their statements and a signed statement of support.",
+    "passport": "Valid at least 3 months after you leave the Schengen area.",
+    "application_form": "Fill it in online at france-visas.gouv.fr. The site then gives you your own document list."
+   },
+   "extras": [
+    "Children under 18: Under 18: birth certificate; if alone or with one parent, both parents passports, consent and school certificate.",
+    "Fingerprints: Over 12: in person, photo and 10 fingerprints; can be reused within 59 months. Under 12: a parent may apply for them.",
+    "Other things to know: Bring documents in the order of your France-Visas list. If something is missing you can postpone, or sign a statement and submit."
+   ]
+  }
+ }
+}
