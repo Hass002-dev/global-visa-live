@@ -905,6 +905,12 @@ window.addEventListener('scroll', () => {
             ' Schengen visa. Where should I apply?';
     }
 
+    /* On a confirmed route the person already knows where to apply, so the message asks for help preparing. */
+    function waConfirmedMessage(origin, state) {
+        return 'Hello GVJ, I live in ' + inSentence(origin) + '. I checked where to apply for a ' + state +
+            ' visa. Can you help me prepare my application?';
+    }
+
     /* Small flag pictures for the 29 Schengen countries, saved in assets/flags (flag-icons, MIT licence). */
     var FLAG_CODES = { Austria: 'at', Belgium: 'be', Bulgaria: 'bg', Croatia: 'hr', 'Czech Republic': 'cz', Denmark: 'dk', Estonia: 'ee', Finland: 'fi', France: 'fr', Germany: 'de', Greece: 'gr', Hungary: 'hu', Iceland: 'is', Italy: 'it', Latvia: 'lv', Liechtenstein: 'li', Lithuania: 'lt', Luxembourg: 'lu', Malta: 'mt', Netherlands: 'nl', Norway: 'no', Poland: 'pl', Portugal: 'pt', Romania: 'ro', Slovakia: 'sk', Slovenia: 'si', Spain: 'es', Sweden: 'se', Switzerland: 'ch' };
     function flagSrc(stateName) {
@@ -996,7 +1002,7 @@ window.addEventListener('scroll', () => {
         html += waFeeLines(originName) + waPassportNote(originName);
         var booking = first ? safeLink(first.bookingLink, 'Book your appointment', 'ds-btn') : '';
         html += booking;
-        html += whatsappButton(waMessage(originName, route.state), 'Get help from us on WhatsApp', 'ds-btn-line');
+        html += whatsappButton(waConfirmedMessage(originName, route.state), 'Get help from us on WhatsApp', 'ds-btn-line');
         html += waReportNote(originName, route.state);
         var sources = sourceLinks(route.sources);
         html += '<p class="ds-foot">' +
@@ -1484,6 +1490,25 @@ window.addEventListener('scroll', () => {
             : 'Hello GVJ, I think something on the routing page is out of date. Here is what I found: ';
         reportLink.href = whatsappLink(message);
     }
+
+    /* The route on screen, for the analytics label: "Ghana to France" or "UK to Spain". */
+    function routeLabel() {
+        var from = region === 'uk' ? 'UK' : originSelect.value;
+        return from + ' to ' + stateSelect.value;
+    }
+
+    /* The WhatsApp buttons inside an answer are built after the page loads, so one listener on the
+       answer box sends the same whatsapp_click event as the footer and floating buttons. */
+    results.addEventListener('click', function (event) {
+        var link = event.target.closest('a[href^="' + WHATSAPP_BASE + '"]');
+        if (!link || typeof gtag !== 'function') return;
+        var isReport = link.textContent.indexOf('Tell us on WhatsApp') !== -1;
+        gtag('event', 'whatsapp_click', {
+            'page_location': window.location.href,
+            'page_title': document.title,
+            'button_location': (isReport ? 'checker_report: ' : 'checker_answer: ') + routeLabel()
+        });
+    });
 
     function render() {
         updateReportLink();
